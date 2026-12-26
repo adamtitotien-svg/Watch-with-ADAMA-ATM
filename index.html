@@ -661,6 +661,7 @@
         <span>Auto-publish scores.json via SCORE_DISPATCH_URL</span>
       </label>
       <div class="modal-actions">
+        <button id="btnResetZero" class="btn-outline" type="button" onclick="resetStandingsToZero()">Reset 0-0</button>
         <button id="btnUndoMatch" class="btn-outline" type="button" onclick="undoLastMatch()" disabled>Undo Last Match</button>
         <button class="btn-outline" type="button" onclick="closeAdmin()">Cancel</button>
         <button class="btn-save" type="button" onclick="saveScore()">Update</button>
@@ -797,8 +798,8 @@
       }
     ];
 
-    const STORAGE_KEY = 'atm_tournaments_v10';
-    const MATCH_HISTORY_KEY = 'atm_match_history_v10';
+    const STORAGE_KEY = 'atm_tournaments_v11';
+    const MATCH_HISTORY_KEY = 'atm_match_history_v11';
 
     let tournaments = JSON.parse(localStorage.getItem(STORAGE_KEY)) || DEFAULT_TOURNAMENTS;
     let matchHistory = JSON.parse(localStorage.getItem(MATCH_HISTORY_KEY)) || [];
@@ -1164,6 +1165,28 @@
       renderLineupsTab();
       updateUndoButtonState();
       closeAdmin();
+    }
+
+    function resetStandingsToZero() {
+      tournaments.forEach(t => {
+        t.teams.forEach(team => {
+          team.stats = { p: 0, w: 0, d: 0, l: 0, gd: 0, pts: 0 };
+        });
+      });
+
+      matchHistory = [];
+      saveTournaments();
+      saveMatchHistory();
+
+      document.getElementById('homeScoreDisplay').textContent = '0';
+      document.getElementById('awayScoreDisplay').textContent = '0';
+      document.getElementById('inHomeScore').value = '0';
+      document.getElementById('inAwayScore').value = '0';
+      document.getElementById('syncStatus').textContent = 'Standings and scoreboard reset to 0-0.';
+
+      updateUndoButtonState();
+      renderStandings();
+      renderLineupsTab();
     }
 
     function parsePlayerLine(line, index) {
