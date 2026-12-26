@@ -352,7 +352,7 @@
       border-top: 2px solid rgba(255, 255, 255, 0.45);
     }
     .pitch-row { display: flex; justify-content: space-around; align-items: center; z-index: 1; }
-    .player-node { text-align: center; width: 68px; }
+    .player-node { text-align: center; width: 78px; }
     .jersey {
       width: 30px;
       height: 30px;
@@ -373,6 +373,9 @@
       padding: 2px 5px;
       border-radius: 4px;
       color: var(--muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     .roster-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
@@ -408,12 +411,12 @@
       border-radius: 14px;
       padding: 18px;
       width: 100%;
-      max-width: 390px;
+      max-width: 440px;
       max-height: 90vh;
       overflow-y: auto;
     }
     .modal label { display: block; font-size: 12px; color: var(--muted); margin-top: 10px; }
-    .modal input, .modal select {
+    .modal input, .modal select, .modal textarea {
       width: 100%;
       padding: 8px 10px;
       margin-top: 4px;
@@ -422,8 +425,17 @@
       background: var(--card-light);
       color: #fff;
     }
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--text);
+    }
+    .checkbox-row input { width: auto; margin: 0; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
     .btn-save {
       background: var(--green-mid);
       color: #fff;
@@ -490,7 +502,7 @@
     <section id="home" class="view active">
       <div class="match-hero">
         <div class="match-meta">
-          <span>Luach Akook Yiew Peace Tournament • Juba</span>
+          <span id="heroTournamentLabel">Luach Akook Yiew Peace Tournament • Juba</span>
           <span class="live-badge"><span class="live-dot"></span> <span id="statusText">LIVE</span></span>
         </div>
         <div class="scoreboard">
@@ -523,77 +535,24 @@
 
     <section id="lineups" class="view">
       <div class="card">
-        <h2><span>Match Lineup Formation</span><small style="color:var(--muted);">4-3-3 vs 4-3-3</small></h2>
-        <div class="pitch">
-          <div class="pitch-row"><div class="player-node"><div class="jersey home">1</div><div class="p-name">GK</div></div></div>
-          <div class="pitch-row">
-            <div class="player-node"><div class="jersey home">2</div><div class="p-name">DEF</div></div>
-            <div class="player-node"><div class="jersey home">4</div><div class="p-name">DEF</div></div>
-            <div class="player-node"><div class="jersey home">5</div><div class="p-name">DEF</div></div>
-            <div class="player-node"><div class="jersey home">3</div><div class="p-name">DEF</div></div>
+        <h2>
+          <span>Match Lineup Formation</span>
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <select id="lineupTournamentSelect" class="select-input" onchange="onLineupTournamentChange()"></select>
+            <button class="btn-outline" onclick="openLineupModal()">Edit Lineups</button>
           </div>
-          <div class="pitch-row">
-            <div class="player-node"><div class="jersey home">6</div><div class="p-name">MID</div></div>
-            <div class="player-node"><div class="jersey home">8</div><div class="p-name">MID</div></div>
-            <div class="player-node"><div class="jersey home">10</div><div class="p-name">MID</div></div>
-          </div>
-          <div class="pitch-row">
-            <div class="player-node"><div class="jersey home">7</div><div class="p-name">FWD</div></div>
-            <div class="player-node"><div class="jersey home">9</div><div class="p-name">FWD</div></div>
-            <div class="player-node"><div class="jersey home">11</div><div class="p-name">FWD</div></div>
-          </div>
-          <div class="pitch-row" style="margin-top:14px;">
-            <div class="player-node"><div class="jersey away">11</div><div class="p-name">FWD</div></div>
-            <div class="player-node"><div class="jersey away">9</div><div class="p-name">FWD</div></div>
-            <div class="player-node"><div class="jersey away">7</div><div class="p-name">FWD</div></div>
-          </div>
-          <div class="pitch-row">
-            <div class="player-node"><div class="jersey away">10</div><div class="p-name">MID</div></div>
-            <div class="player-node"><div class="jersey away">8</div><div class="p-name">MID</div></div>
-            <div class="player-node"><div class="jersey away">6</div><div class="p-name">MID</div></div>
-          </div>
-          <div class="pitch-row">
-            <div class="player-node"><div class="jersey away">3</div><div class="p-name">DEF</div></div>
-            <div class="player-node"><div class="jersey away">5</div><div class="p-name">DEF</div></div>
-            <div class="player-node"><div class="jersey away">4</div><div class="p-name">DEF</div></div>
-            <div class="player-node"><div class="jersey away">2</div><div class="p-name">DEF</div></div>
-          </div>
-          <div class="pitch-row"><div class="player-node"><div class="jersey away">1</div><div class="p-name">GK</div></div></div>
-        </div>
+        </h2>
+        <div class="pitch" id="pitchContainer"></div>
       </div>
 
       <div class="roster-grid">
         <div class="card">
-          <h2 style="color:#60a5fa;">Alier Geng — Squad List</h2>
-          <ul class="roster-list">
-            <li><span><span class="p-num">1</span>—</span><span>Adam</span></li>
-            <li><span><span class="p-num">2</span>—</span><span>DEF</span></li>
-            <li><span><span class="p-num">4</span>—</span><span>DEF</span></li>
-            <li><span><span class="p-num">5</span>—</span><span>DEF</span></li>
-            <li><span><span class="p-num">3</span>—</span><span>DEF</span></li>
-            <li><span><span class="p-num">6</span>—</span><span>MID</span></li>
-            <li><span><span class="p-num">8</span>—</span><span>MID</span></li>
-            <li><span><span class="p-num">10</span>—</span><span>MID</span></li>
-            <li><span><span class="p-num">7</span>—</span><span>FWD</span></li>
-            <li><span><span class="p-num">9</span>—</span><span>FWD</span></li>
-            <li><span><span class="p-num">11</span>—</span><span>FWD</span></li>
-          </ul>
+          <h2 style="color:#60a5fa;"><span id="homeRosterTitle">Alier Geng — Squad List</span></h2>
+          <ul class="roster-list" id="homeRosterList"></ul>
         </div>
         <div class="card">
-          <h2 style="color:#f87171;">Ric Football — Squad List</h2>
-          <ul class="roster-list">
-            <li><span><span class="p-num">1</span>—</span><span>GK</span></li>
-            <li><span><span class="p-num">2</span>—</span><span>DEF</span></li>
-            <li><span><span class="p-num">4</span>—</span><span>DEF</span></li>
-            <li><span><span class="p-num">5</span>—</span><span>DEF</span></li>
-            <li><span><span class="p-num">3</span>—</span><span>DEF</span></li>
-            <li><span><span class="p-num">6</span>—</span><span>MID</span></li>
-            <li><span><span class="p-num">8</span>—</span><span>MID</span></li>
-            <li><span><span class="p-num">10</span>—</span><span>MID</span></li>
-            <li><span><span class="p-num">7</span>—</span><span>FWD</span></li>
-            <li><span><span class="p-num">9</span>—</span><span>FWD</span></li>
-            <li><span><span class="p-num">11</span>—</span><span>FWD</span></li>
-          </ul>
+          <h2 style="color:#f87171;"><span id="awayRosterTitle">Ric Football — Squad List</span></h2>
+          <ul class="roster-list" id="awayRosterList"></ul>
         </div>
       </div>
     </section>
@@ -665,15 +624,43 @@
   <div id="adminModal" class="modal-backdrop">
     <div class="modal">
       <h3>Quick Score Update</h3>
-      <label>Home Team Name</label><input id="inHomeName" type="text" value="Alier Geng" />
-      <label>Home Score</label><input id="inHomeScore" type="number" value="0" />
-      <label>Away Team Name</label><input id="inAwayName" type="text" value="Ric Football" />
-      <label>Away Score</label><input id="inAwayScore" type="number" value="0" />
+      <label>Tournament</label>
+      <select id="inTournamentSelect" onchange="populateAdminTeamSelects()"></select>
+      <label>Home Team</label>
+      <select id="inHomeSelect" onchange="syncHomeTeamName()"></select>
+      <input id="inHomeName" type="text" value="Alier Geng" style="margin-top:6px;" />
+      <label>Home Score</label><input id="inHomeScore" type="number" min="0" value="0" />
+      <label>Away Team</label>
+      <select id="inAwaySelect" onchange="syncAwayTeamName()"></select>
+      <input id="inAwayName" type="text" value="Ric Football" style="margin-top:6px;" />
+      <label>Away Score</label><input id="inAwayScore" type="number" min="0" value="0" />
       <label>Status</label><input id="inStatus" type="text" value="LIVE" />
       <label>Match Time / Note</label><input id="inTime" type="text" value="3:00 PM • 26 Dec 2026" />
+      <label class="checkbox-row">
+        <input id="inUpdateStandings" type="checkbox" checked />
+        <span>Automatically update Standings (P, W, D, L, GD, Pts)</span>
+      </label>
       <div class="modal-actions">
         <button class="btn-outline" onclick="closeAdmin()">Cancel</button>
         <button class="btn-save" onclick="saveScore()">Update</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="lineupModal" class="modal-backdrop">
+    <div class="modal">
+      <h3>Edit Match Lineups</h3>
+      <label>Tournament</label>
+      <select id="luTournamentSelect" onchange="populateLineupModalTeams()"></select>
+      <label>Home Team</label>
+      <select id="luHomeSelect" onchange="loadLineupTextarea('home')"></select>
+      <textarea id="luHomePlayers" rows="6" placeholder="1 Deng (GK)&#10;2 M. Lual&#10;..."></textarea>
+      <label>Away Team</label>
+      <select id="luAwaySelect" onchange="loadLineupTextarea('away')"></select>
+      <textarea id="luAwayPlayers" rows="6" placeholder="1 Chol (GK)&#10;2 A. Deng&#10;..."></textarea>
+      <div class="modal-actions">
+        <button class="btn-outline" onclick="closeLineupModal()">Cancel</button>
+        <button class="btn-save" onclick="saveLineups()">Save Lineups</button>
       </div>
     </div>
   </div>
@@ -684,6 +671,7 @@
       <label>Team Name</label><input id="inTeamName" type="text" placeholder="e.g. Alier Geng" />
       <label>Short Code (2-3 letters)</label><input id="inTeamCode" type="text" placeholder="e.g. AG" maxlength="3" />
       <label>Image Filename (optional)</label><input id="inTeamImage" type="text" placeholder="e.g. ALIER GENG.jpg" />
+      <label>Players (one per line, optional)</label><textarea id="inTeamPlayers" rows="4" placeholder="1 Deng (GK)&#10;9 M. Atem"></textarea>
       <div class="modal-actions">
         <button class="btn-outline" onclick="closeTeamModal()">Cancel</button>
         <button class="btn-save" onclick="saveTournamentTeam()">Save Team</button>
@@ -720,6 +708,8 @@
 
   <script>
     const FACEBOOK_URL = 'https://facebook.com/YOUR_PAGE_HERE';
+    const POSITIONS = ['GK', 'DEF', 'DEF', 'DEF', 'DEF', 'MID', 'MID', 'MID', 'FWD', 'FWD', 'FWD'];
+    const NUMBERS = ['1', '2', '4', '5', '3', '6', '8', '10', '7', '9', '11'];
 
     const DEFAULT_TOURNAMENTS = [
       {
@@ -727,8 +717,26 @@
         name: 'Luach Akook Yiew Peace Tournament',
         city: 'Juba',
         teams: [
-          { name: 'Alier Geng', code: 'AG', image: 'ALIER GENG.jpg', players: [], stats: { p: 0, w: 0, d: 0, l: 0, gd: 0, pts: 0 } },
-          { name: 'Ric Football', code: 'RC', image: 'RIC FOOTBALL.jpg', players: [], stats: { p: 0, w: 0, d: 0, l: 0, gd: 0, pts: 0 } },
+          {
+            name: 'Alier Geng',
+            code: 'AG',
+            image: 'ALIER GENG.jpg',
+            players: [
+              '1 Deng (GK)', '2 M. Lual', '4 A. Garang', '5 P. Mabior', '3 J. Kuol',
+              '6 D. Akot', '8 S. Mayik', '10 E. Wol', '7 T. Chol', '9 M. Atem', '11 K. Bol'
+            ],
+            stats: { p: 0, w: 0, d: 0, l: 0, gd: 0, pts: 0 }
+          },
+          {
+            name: 'Ric Football',
+            code: 'RC',
+            image: 'RIC FOOTBALL.jpg',
+            players: [
+              '1 Chol (GK)', '2 A. Deng', '4 B. Nhial', '5 R. Majok', '3 G. Mach',
+              '6 L. Gai', '8 N. Kur', '10 S. Dut', '7 M. Ayuel', '9 P. Jok', '11 D. Thon'
+            ],
+            stats: { p: 0, w: 0, d: 0, l: 0, gd: 0, pts: 0 }
+          },
           { name: 'Achuil Lith FC', code: 'AL', image: 'ACHUIL LITH FC.jpg', players: [], stats: { p: 0, w: 0, d: 0, l: 0, gd: 0, pts: 0 } },
           { name: 'Kogga F.F.', code: 'KG', image: 'KOGGA F.F.jpg', players: [], stats: { p: 0, w: 0, d: 0, l: 0, gd: 0, pts: 0 } },
           { name: 'Kuech Atong Football', code: 'KA', image: 'KUECH ATONG FOOTBALL.jpg', players: [], stats: { p: 0, w: 0, d: 0, l: 0, gd: 0, pts: 0 } },
@@ -753,14 +761,21 @@
       }
     ];
 
-    const STORAGE_KEY = 'atm_tournaments_v9';
+    const STORAGE_KEY = 'atm_tournaments_v10';
     let tournaments = JSON.parse(localStorage.getItem(STORAGE_KEY)) || DEFAULT_TOURNAMENTS;
     let activeTournamentId = null;
     let selectedStandingsId = tournaments[0]?.id || 'luach-akook-yiew';
+    let activeMatchTournamentId = tournaments[0]?.id || 'luach-akook-yiew';
+    let activeHomeTeamName = 'Alier Geng';
+    let activeAwayTeamName = 'Ric Football';
 
     function ensureStats(team) {
       team.stats = team.stats || { p: 0, w: 0, d: 0, l: 0, gd: 0, pts: 0 };
       return team.stats;
+    }
+
+    function saveTournaments() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(tournaments));
     }
 
     function applyFacebookLinks() {
@@ -777,11 +792,9 @@
 
       if (id === 'leagues') backToLeagues();
       if (id === 'standings') renderStandings();
+      if (id === 'lineups') renderLineupsTab();
       window.location.hash = id;
     }
-
-    function openAdmin() { document.getElementById('adminModal').classList.add('open'); }
-    function closeAdmin() { document.getElementById('adminModal').classList.remove('open'); }
 
     function setBadge(elId, team) {
       const el = document.getElementById(elId);
@@ -791,25 +804,223 @@
         : (team.code || team.name.slice(0, 2).toUpperCase());
     }
 
-    function saveScore() {
-      const homeName = document.getElementById('inHomeName').value;
-      const awayName = document.getElementById('inAwayName').value;
-      document.getElementById('homeNameDisplay').textContent = homeName;
-      document.getElementById('homeScoreDisplay').textContent = document.getElementById('inHomeScore').value;
-      document.getElementById('awayNameDisplay').textContent = awayName;
-      document.getElementById('awayScoreDisplay').textContent = document.getElementById('inAwayScore').value;
-      document.getElementById('statusText').textContent = document.getElementById('inStatus').value;
-      document.getElementById('matchTimeDisplay').textContent = document.getElementById('inTime').value;
+    function openAdmin() {
+      const tSel = document.getElementById('inTournamentSelect');
+      tSel.innerHTML = tournaments.map(t => `<option value="${t.id}" ${t.id === activeMatchTournamentId ? 'selected' : ''}>${t.name}</option>`).join('');
+      populateAdminTeamSelects();
+      document.getElementById('adminModal').classList.add('open');
+    }
 
-      const allTeams = tournaments.flatMap(t => t.teams);
-      const hMatch = allTeams.find(t => t.name.toLowerCase() === homeName.trim().toLowerCase());
-      const aMatch = allTeams.find(t => t.name.toLowerCase() === awayName.trim().toLowerCase());
+    function closeAdmin() { document.getElementById('adminModal').classList.remove('open'); }
+
+    function populateAdminTeamSelects() {
+      const tId = document.getElementById('inTournamentSelect').value;
+      const t = tournaments.find(item => item.id === tId) || tournaments[0];
+      const hSel = document.getElementById('inHomeSelect');
+      const aSel = document.getElementById('inAwaySelect');
+      const options = t.teams.map((team, idx) => `<option value="${idx}">${team.name}</option>`).join('');
+      hSel.innerHTML = options || '<option value="">Custom</option>';
+      aSel.innerHTML = options || '<option value="">Custom</option>';
+
+      const hIdx = t.teams.findIndex(team => team.name.toLowerCase() === activeHomeTeamName.toLowerCase());
+      const aIdx = t.teams.findIndex(team => team.name.toLowerCase() === activeAwayTeamName.toLowerCase());
+      if (hIdx >= 0) hSel.value = String(hIdx);
+      if (aIdx >= 0) aSel.value = String(aIdx);
+    }
+
+    function syncHomeTeamName() {
+      const t = tournaments.find(item => item.id === document.getElementById('inTournamentSelect').value);
+      const team = t?.teams[Number(document.getElementById('inHomeSelect').value)];
+      if (team) document.getElementById('inHomeName').value = team.name;
+    }
+
+    function syncAwayTeamName() {
+      const t = tournaments.find(item => item.id === document.getElementById('inTournamentSelect').value);
+      const team = t?.teams[Number(document.getElementById('inAwaySelect').value)];
+      if (team) document.getElementById('inAwayName').value = team.name;
+    }
+
+    function applyMatchToStandings(tournament, homeName, homeScore, awayName, awayScore) {
+      const homeTeam = tournament.teams.find(t => t.name.toLowerCase() === homeName.toLowerCase());
+      const awayTeam = tournament.teams.find(t => t.name.toLowerCase() === awayName.toLowerCase());
+      if (!homeTeam || !awayTeam || homeTeam === awayTeam) return false;
+
+      const hs = ensureStats(homeTeam);
+      const as = ensureStats(awayTeam);
+
+      hs.p += 1;
+      as.p += 1;
+      hs.gd += (homeScore - awayScore);
+      as.gd += (awayScore - homeScore);
+
+      if (homeScore > awayScore) {
+        hs.w += 1; hs.pts += 3;
+        as.l += 1;
+      } else if (awayScore > homeScore) {
+        as.w += 1; as.pts += 3;
+        hs.l += 1;
+      } else {
+        hs.d += 1; hs.pts += 1;
+        as.d += 1; as.pts += 1;
+      }
+      return true;
+    }
+
+    function saveScore() {
+      const tId = document.getElementById('inTournamentSelect').value;
+      const tournament = tournaments.find(item => item.id === tId) || tournaments[0];
+      activeMatchTournamentId = tournament.id;
+      selectedStandingsId = tournament.id;
+
+      const homeName = document.getElementById('inHomeName').value.trim() || 'Home';
+      const awayName = document.getElementById('inAwayName').value.trim() || 'Away';
+      const homeScore = Number(document.getElementById('inHomeScore').value || 0);
+      const awayScore = Number(document.getElementById('inAwayScore').value || 0);
+
+      activeHomeTeamName = homeName;
+      activeAwayTeamName = awayName;
+
+      document.getElementById('heroTournamentLabel').textContent = `${tournament.name} • ${tournament.city}`;
+      document.getElementById('homeNameDisplay').textContent = homeName;
+      document.getElementById('homeScoreDisplay').textContent = String(homeScore);
+      document.getElementById('awayNameDisplay').textContent = awayName;
+      document.getElementById('awayScoreDisplay').textContent = String(awayScore);
+      document.getElementById('statusText').textContent = document.getElementById('inStatus').value.trim() || 'LIVE';
+      document.getElementById('matchTimeDisplay').textContent = document.getElementById('inTime').value.trim();
+
+      const hMatch = tournament.teams.find(t => t.name.toLowerCase() === homeName.toLowerCase());
+      const aMatch = tournament.teams.find(t => t.name.toLowerCase() === awayName.toLowerCase());
       setBadge('homeBadge', hMatch || { name: homeName });
       setBadge('awayBadge', aMatch || { name: awayName });
+
+      if (document.getElementById('inUpdateStandings').checked) {
+        applyMatchToStandings(tournament, homeName, homeScore, awayName, awayScore);
+      }
+
+      saveTournaments();
+      renderStandings();
+      renderLineupsTab();
       closeAdmin();
     }
 
-    function saveTournaments() { localStorage.setItem(STORAGE_KEY, JSON.stringify(tournaments)); }
+    function parsePlayerLine(line, index) {
+      const cleaned = (line || '').trim();
+      if (!cleaned) return { num: NUMBERS[index] || String(index + 1), name: POSITIONS[index] || 'PLY', pos: POSITIONS[index] || 'PLY' };
+      const match = cleaned.match(/^(\d+)\s+(.+)$/);
+      const num = match ? match[1] : (NUMBERS[index] || String(index + 1));
+      const rest = match ? match[2] : cleaned;
+      const posMatch = rest.match(/\((GK|DEF|MID|FWD)\)$/i);
+      const pos = posMatch ? posMatch[1].toUpperCase() : (POSITIONS[index] || 'PLY');
+      const name = posMatch ? rest.replace(/\s*\((GK|DEF|MID|FWD)\)$/i, '').trim() : rest;
+      return { num, name, pos, raw: cleaned };
+    }
+
+    function renderPitchRow(players, side, startIdx, count, reverse = false) {
+      const slice = players.slice(startIdx, startIdx + count);
+      const items = reverse ? [...slice].reverse() : slice;
+      return `<div class="pitch-row">${items.map((p, i) => {
+        const realIdx = reverse ? (startIdx + count - 1 - i) : (startIdx + i);
+        const parsed = parsePlayerLine(p, realIdx);
+        return `<div class="player-node"><div class="jersey ${side}">${parsed.num}</div><div class="p-name">${parsed.name}</div></div>`;
+      }).join('')}</div>`;
+    }
+
+    function renderRosterList(elId, team) {
+      const el = document.getElementById(elId);
+      const players = team.players?.length ? team.players : [];
+      if (!players.length) {
+        el.innerHTML = `<li style="color:var(--muted);">No players added yet. Tap <strong>Edit Lineups</strong>.</li>`;
+        return;
+      }
+      el.innerHTML = players.map((p, idx) => {
+        const parsed = parsePlayerLine(p, idx);
+        return `<li><span><span class="p-num">${parsed.num}</span>${parsed.name}</span><span>${parsed.pos}</span></li>`;
+      }).join('');
+    }
+
+    function renderLineupsTab() {
+      const sel = document.getElementById('lineupTournamentSelect');
+      sel.innerHTML = tournaments.map(t => `<option value="${t.id}" ${t.id === activeMatchTournamentId ? 'selected' : ''}>${t.name}</option>`).join('');
+      const t = tournaments.find(item => item.id === activeMatchTournamentId) || tournaments[0];
+      const homeTeam = t.teams.find(team => team.name.toLowerCase() === activeHomeTeamName.toLowerCase()) || t.teams[0] || { name: activeHomeTeamName, players: [] };
+      const awayTeam = t.teams.find(team => team.name.toLowerCase() === activeAwayTeamName.toLowerCase()) || t.teams[1] || { name: activeAwayTeamName, players: [] };
+
+      const hPlayers = homeTeam.players || [];
+      const aPlayers = awayTeam.players || [];
+
+      document.getElementById('pitchContainer').innerHTML = `
+        ${renderPitchRow(hPlayers, 'home', 0, 1)}
+        ${renderPitchRow(hPlayers, 'home', 1, 4)}
+        ${renderPitchRow(hPlayers, 'home', 5, 3)}
+        ${renderPitchRow(hPlayers, 'home', 8, 3)}
+        <div style="margin-top:14px; display:flex; flex-direction:column; gap:18px;">
+          ${renderPitchRow(aPlayers, 'away', 8, 3, true)}
+          ${renderPitchRow(aPlayers, 'away', 5, 3, true)}
+          ${renderPitchRow(aPlayers, 'away', 1, 4, true)}
+          ${renderPitchRow(aPlayers, 'away', 0, 1)}
+        </div>
+      `;
+
+      document.getElementById('homeRosterTitle').textContent = `${homeTeam.name} — Squad List`;
+      document.getElementById('awayRosterTitle').textContent = `${awayTeam.name} — Squad List`;
+      renderRosterList('homeRosterList', homeTeam);
+      renderRosterList('awayRosterList', awayTeam);
+    }
+
+    function onLineupTournamentChange() {
+      activeMatchTournamentId = document.getElementById('lineupTournamentSelect').value;
+      const t = tournaments.find(item => item.id === activeMatchTournamentId);
+      if (t?.teams[0]) activeHomeTeamName = t.teams[0].name;
+      if (t?.teams[1]) activeAwayTeamName = t.teams[1].name;
+      renderLineupsTab();
+    }
+
+    function openLineupModal() {
+      const sel = document.getElementById('luTournamentSelect');
+      sel.innerHTML = tournaments.map(t => `<option value="${t.id}" ${t.id === activeMatchTournamentId ? 'selected' : ''}>${t.name}</option>`).join('');
+      populateLineupModalTeams();
+      document.getElementById('lineupModal').classList.add('open');
+    }
+
+    function closeLineupModal() { document.getElementById('lineupModal').classList.remove('open'); }
+
+    function populateLineupModalTeams() {
+      const t = tournaments.find(item => item.id === document.getElementById('luTournamentSelect').value) || tournaments[0];
+      const opts = t.teams.map((team, idx) => `<option value="${idx}">${team.name}</option>`).join('');
+      document.getElementById('luHomeSelect').innerHTML = opts;
+      document.getElementById('luAwaySelect').innerHTML = opts;
+      const hIdx = Math.max(0, t.teams.findIndex(team => team.name.toLowerCase() === activeHomeTeamName.toLowerCase()));
+      const aIdx = Math.max(0, t.teams.findIndex(team => team.name.toLowerCase() === activeAwayTeamName.toLowerCase()));
+      document.getElementById('luHomeSelect').value = String(hIdx);
+      document.getElementById('luAwaySelect').value = String(aIdx);
+      loadLineupTextarea('home');
+      loadLineupTextarea('away');
+    }
+
+    function loadLineupTextarea(side) {
+      const t = tournaments.find(item => item.id === document.getElementById('luTournamentSelect').value) || tournaments[0];
+      const idx = Number(document.getElementById(side === 'home' ? 'luHomeSelect' : 'luAwaySelect').value || 0);
+      const team = t.teams[idx];
+      document.getElementById(side === 'home' ? 'luHomePlayers' : 'luAwayPlayers').value = (team?.players || []).join('\n');
+    }
+
+    function saveLineups() {
+      const t = tournaments.find(item => item.id === document.getElementById('luTournamentSelect').value) || tournaments[0];
+      const hIdx = Number(document.getElementById('luHomeSelect').value || 0);
+      const aIdx = Number(document.getElementById('luAwaySelect').value || 0);
+      if (t.teams[hIdx]) {
+        t.teams[hIdx].players = document.getElementById('luHomePlayers').value.split('\n').map(s => s.trim()).filter(Boolean);
+        activeHomeTeamName = t.teams[hIdx].name;
+      }
+      if (t.teams[aIdx]) {
+        t.teams[aIdx].players = document.getElementById('luAwayPlayers').value.split('\n').map(s => s.trim()).filter(Boolean);
+        activeAwayTeamName = t.teams[aIdx].name;
+      }
+      activeMatchTournamentId = t.id;
+      saveTournaments();
+      closeLineupModal();
+      renderLineupsTab();
+    }
 
     function renderLeagues() {
       const container = document.getElementById('leaguesList');
@@ -853,6 +1064,7 @@
                 </div>
                 <button class="btn-outline" onclick="loadTeamIntoScoreboard('${t.id}', ${idx})">Set Home</button>
               </div>
+              ${team.players?.length ? `<div style="margin-top:8px; font-size:12px; color:var(--muted);">${team.players.join(' • ')}</div>` : ''}
             </div>
           `).join('')
         : `<p style="color:var(--muted); font-size:13px;">No teams added yet. Click <strong>+ Add Team</strong>.</p>`;
@@ -988,11 +1200,13 @@
       if (!name) return;
       const code = (document.getElementById('inTeamCode').value.trim() || name.slice(0, 2)).toUpperCase();
       const image = document.getElementById('inTeamImage').value.trim();
-      t.teams.push({ name, code, image, players: [], stats: { p: 0, w: 0, d: 0, l: 0, gd: 0, pts: 0 } });
+      const players = document.getElementById('inTeamPlayers').value.split('\n').map(s => s.trim()).filter(Boolean);
+      t.teams.push({ name, code, image, players, stats: { p: 0, w: 0, d: 0, l: 0, gd: 0, pts: 0 } });
       saveTournaments();
       document.getElementById('inTeamName').value = '';
       document.getElementById('inTeamCode').value = '';
       document.getElementById('inTeamImage').value = '';
+      document.getElementById('inTeamPlayers').value = '';
       closeTeamModal();
       openTournament(t.id);
       renderStandings();
@@ -1002,9 +1216,13 @@
       const t = tournaments.find(item => item.id === tournamentId);
       const team = t?.teams[teamIndex];
       if (!team) return;
+      activeMatchTournamentId = tournamentId;
+      activeHomeTeamName = team.name;
+      document.getElementById('heroTournamentLabel').textContent = `${t.name} • ${t.city}`;
       document.getElementById('homeNameDisplay').textContent = team.name;
       document.getElementById('inHomeName').value = team.name;
       setBadge('homeBadge', team);
+      renderLineupsTab();
       showTab('home');
     }
 
@@ -1012,6 +1230,7 @@
       applyFacebookLinks();
       renderLeagues();
       renderStandings();
+      renderLineupsTab();
       const hash = window.location.hash.replace('#', '');
       if (['home', 'lineups', 'standings', 'leagues', 'photos'].includes(hash)) showTab(hash);
     });
