@@ -199,6 +199,10 @@
       cursor: pointer;
       text-decoration: none;
     }
+    .btn-outline:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
 
     .card {
       background: var(--card);
@@ -632,8 +636,8 @@
       <label>Home Score</label><input id="inHomeScore" type="number" min="0" value="0" />
       <label>Away Team</label>
       <select id="inAwaySelect" onchange="syncAwayTeamName()"></select>
-      <input id="inAwayName" type="text" value="ACHUIL LITH FC" style="margin-top:6px;" />
-      <label>Away Score</label><input id="inAwayScore" type="9" min="0" value="0" />
+      <input id="inAwayName" type="text" value="Ric Football" style="margin-top:6px;" />
+      <label>Away Score</label><input id="inAwayScore" type="number" min="0" value="0" />
       <label>Status</label><input id="inStatus" type="text" value="LIVE" />
       <label>Match Time / Note</label><input id="inTime" type="text" value="3:00 PM • 26 Dec 2026" />
       <label class="checkbox-row">
@@ -641,8 +645,9 @@
         <span>Automatically update Standings (P, W, D, L, GD, Pts)</span>
       </label>
       <div class="modal-actions">
-        <button class="btn-outline" onclick="closeAdmin()">Cancel</button>
-        <button class="btn-save" onclick="saveScore()">Update</button>
+        <button id="btnUndoMatch" class="btn-outline" type="button" onclick="undoLastMatch()" disabled>Undo Last Match</button>
+        <button class="btn-outline" type="button" onclick="closeAdmin()">Cancel</button>
+        <button class="btn-save" type="button" onclick="saveScore()">Update</button>
       </div>
     </div>
   </div>
@@ -659,8 +664,8 @@
       <select id="luAwaySelect" onchange="loadLineupTextarea('away')"></select>
       <textarea id="luAwayPlayers" rows="6" placeholder="1 Chol (GK)&#10;2 A. Deng&#10;..."></textarea>
       <div class="modal-actions">
-        <button class="btn-outline" onclick="closeLineupModal()">Cancel</button>
-        <button class="btn-save" onclick="saveLineups()">Save Lineups</button>
+        <button class="btn-outline" type="button" onclick="closeLineupModal()">Cancel</button>
+        <button class="btn-save" type="button" onclick="saveLineups()">Save Lineups</button>
       </div>
     </div>
   </div>
@@ -673,8 +678,8 @@
       <label>Image Filename (optional)</label><input id="inTeamImage" type="text" placeholder="e.g. ALIER GENG.jpg" />
       <label>Players (one per line, optional)</label><textarea id="inTeamPlayers" rows="4" placeholder="1 Deng (GK)&#10;9 M. Atem"></textarea>
       <div class="modal-actions">
-        <button class="btn-outline" onclick="closeTeamModal()">Cancel</button>
-        <button class="btn-save" onclick="saveTournamentTeam()">Save Team</button>
+        <button class="btn-outline" type="button" onclick="closeTeamModal()">Cancel</button>
+        <button class="btn-save" type="button" onclick="saveTournamentTeam()">Save Team</button>
       </div>
     </div>
   </div>
@@ -693,8 +698,8 @@
         <div><label>Pts</label><input id="stPts" type="number" min="0" value="0" /></div>
       </div>
       <div class="modal-actions">
-        <button class="btn-outline" onclick="closeStandingsModal()">Cancel</button>
-        <button class="btn-save" onclick="saveStandingsRow()">Save Row</button>
+        <button class="btn-outline" type="button" onclick="closeStandingsModal()">Cancel</button>
+        <button class="btn-save" type="button" onclick="saveStandingsRow()">Save Row</button>
       </div>
     </div>
   </div>
@@ -722,17 +727,17 @@
             code: 'AG',
             image: 'ALIER GENG.jpg',
             players: [
-              '1 adam(GK)', '2 M. Lual', '4 A. Garang', '5 P. Mabior', '3 J. Kuol',
+              '1 Deng (GK)', '2 M. Lual', '4 A. Garang', '5 P. Mabior', '3 J. Kuol',
               '6 D. Akot', '8 S. Mayik', '10 E. Wol', '7 T. Chol', '9 M. Atem', '11 K. Bol'
             ],
             stats: { p: 0, w: 0, d: 0, l: 0, gd: 0, pts: 0 }
           },
           {
-            name:ACHUIL LITH FC'',
-            code:AL '',
-            image: 'ACHUIL LITH FC.jpg',
+            name: 'Ric Football',
+            code: 'RC',
+            image: 'RIC FOOTBALL.jpg',
             players: [
-              '1 ADau (GK)', '2 A. Deng', '4 B. Nhial', '5 R. Majok', '3 G. Mach',
+              '1 Chol (GK)', '2 A. Deng', '4 B. Nhial', '5 R. Majok', '3 G. Mach',
               '6 L. Gai', '8 N. Kur', '10 S. Dut', '7 M. Ayuel', '9 P. Jok', '11 D. Thon'
             ],
             stats: { p: 0, w: 0, d: 0, l: 0, gd: 0, pts: 0 }
@@ -762,7 +767,10 @@
     ];
 
     const STORAGE_KEY = 'atm_tournaments_v10';
+    const MATCH_HISTORY_KEY = 'atm_match_history_v10';
+
     let tournaments = JSON.parse(localStorage.getItem(STORAGE_KEY)) || DEFAULT_TOURNAMENTS;
+    let matchHistory = JSON.parse(localStorage.getItem(MATCH_HISTORY_KEY)) || [];
     let activeTournamentId = null;
     let selectedStandingsId = tournaments[0]?.id || 'luach-akook-yiew';
     let activeMatchTournamentId = tournaments[0]?.id || 'luach-akook-yiew';
@@ -776,6 +784,19 @@
 
     function saveTournaments() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(tournaments));
+    }
+
+    function saveMatchHistory() {
+      localStorage.setItem(MATCH_HISTORY_KEY, JSON.stringify(matchHistory.slice(-15)));
+    }
+
+    function updateUndoButtonState() {
+      const btn = document.getElementById('btnUndoMatch');
+      if (!btn) return;
+      btn.disabled = matchHistory.length === 0;
+      btn.title = matchHistory.length
+        ? `Undo ${matchHistory[matchHistory.length - 1].label}`
+        : 'No match updates to undo';
     }
 
     function applyFacebookLinks() {
@@ -808,6 +829,7 @@
       const tSel = document.getElementById('inTournamentSelect');
       tSel.innerHTML = tournaments.map(t => `<option value="${t.id}" ${t.id === activeMatchTournamentId ? 'selected' : ''}>${t.name}</option>`).join('');
       populateAdminTeamSelects();
+      updateUndoButtonState();
       document.getElementById('adminModal').classList.add('open');
     }
 
@@ -876,6 +898,28 @@
       const awayName = document.getElementById('inAwayName').value.trim() || 'Away';
       const homeScore = Number(document.getElementById('inHomeScore').value || 0);
       const awayScore = Number(document.getElementById('inAwayScore').value || 0);
+      const didSyncStandings = document.getElementById('inUpdateStandings').checked;
+
+      if (didSyncStandings) {
+        matchHistory.push({
+          label: `${homeName} ${homeScore}-${awayScore} ${awayName}`,
+          tournamentId: tournament.id,
+          previousTournaments: JSON.parse(JSON.stringify(tournaments)),
+          previousScoreboard: {
+            tournamentLabel: document.getElementById('heroTournamentLabel').textContent,
+            homeName: document.getElementById('homeNameDisplay').textContent,
+            homeScore: document.getElementById('homeScoreDisplay').textContent,
+            awayName: document.getElementById('awayNameDisplay').textContent,
+            awayScore: document.getElementById('awayScoreDisplay').textContent,
+            status: document.getElementById('statusText').textContent,
+            time: document.getElementById('matchTimeDisplay').textContent,
+            activeMatchTournamentId,
+            activeHomeTeamName,
+            activeAwayTeamName
+          }
+        });
+        saveMatchHistory();
+      }
 
       activeHomeTeamName = homeName;
       activeAwayTeamName = awayName;
@@ -893,13 +937,48 @@
       setBadge('homeBadge', hMatch || { name: homeName });
       setBadge('awayBadge', aMatch || { name: awayName });
 
-      if (document.getElementById('inUpdateStandings').checked) {
+      if (didSyncStandings) {
         applyMatchToStandings(tournament, homeName, homeScore, awayName, awayScore);
       }
 
       saveTournaments();
       renderStandings();
       renderLineupsTab();
+      updateUndoButtonState();
+      closeAdmin();
+    }
+
+    function undoLastMatch() {
+      const last = matchHistory.pop();
+      if (!last) return;
+
+      tournaments = last.previousTournaments;
+      saveTournaments();
+      saveMatchHistory();
+
+      const prev = last.previousScoreboard;
+      activeMatchTournamentId = prev.activeMatchTournamentId;
+      activeHomeTeamName = prev.activeHomeTeamName;
+      activeAwayTeamName = prev.activeAwayTeamName;
+      selectedStandingsId = last.tournamentId || tournaments[0]?.id;
+
+      document.getElementById('heroTournamentLabel').textContent = prev.tournamentLabel;
+      document.getElementById('homeNameDisplay').textContent = prev.homeName;
+      document.getElementById('homeScoreDisplay').textContent = prev.homeScore;
+      document.getElementById('awayNameDisplay').textContent = prev.awayName;
+      document.getElementById('awayScoreDisplay').textContent = prev.awayScore;
+      document.getElementById('statusText').textContent = prev.status;
+      document.getElementById('matchTimeDisplay').textContent = prev.time;
+
+      const t = tournaments.find(item => item.id === activeMatchTournamentId) || tournaments[0];
+      const hMatch = t?.teams.find(team => team.name.toLowerCase() === prev.homeName.toLowerCase());
+      const aMatch = t?.teams.find(team => team.name.toLowerCase() === prev.awayName.toLowerCase());
+      setBadge('homeBadge', hMatch || { name: prev.homeName });
+      setBadge('awayBadge', aMatch || { name: prev.awayName });
+
+      renderStandings();
+      renderLineupsTab();
+      updateUndoButtonState();
       closeAdmin();
     }
 
@@ -1228,6 +1307,7 @@
 
     window.addEventListener('DOMContentLoaded', () => {
       applyFacebookLinks();
+      updateUndoButtonState();
       renderLeagues();
       renderStandings();
       renderLineupsTab();
