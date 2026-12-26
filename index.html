@@ -1,867 +1,197 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Watch with ADAMA ATM — Live Scores & Lineups</title>
-  <style>
-    :root {
-      --green-dark: #0b4a26;
-      --green-mid: #116634;
-      --accent: #facc15;
-      --bg: #0e1411;
-      --card: #161f1a;
-      --card-light: #1f2b24;
-      --text: #f3f7f4;
-      --muted: #9eb3a6;
-      --live: #ef4444;
-      --fb: #1877f2;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      padding-bottom: 76px;
-    }
-
-    /* Header */
-    header {
-      background: linear-gradient(135deg, var(--green-dark), #07331a);
-      padding: 14px 16px;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.4);
-    }
-
-    .header-top {
-      max-width: 900px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .brand-logo {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      background: var(--accent);
-      color: #0b2e19;
-      font-weight: 900;
-      display: grid;
-      place-items: center;
-      font-size: 14px;
-      letter-spacing: -0.5px;
-    }
-
-    .brand h1 {
-      font-size: 17px;
-      font-weight: 800;
-      line-height: 1.1;
-    }
-
-    .brand span {
-      font-size: 11px;
-      color: var(--accent);
-      font-weight: 600;
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .fb-btn {
-      background: var(--fb);
-      color: #fff;
-      text-decoration: none;
-      padding: 7px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      transition: opacity 0.2s;
-    }
-
-    .fb-btn:hover { opacity: 0.9; }
-
-    .gear-btn {
-      background: rgba(255,255,255,0.12);
-      border: none;
-      color: #fff;
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      cursor: pointer;
-      font-size: 16px;
-    }
-
-    /* Top Tabs */
-    .tabs {
-      max-width: 900px;
-      margin: 12px auto 0;
-      display: flex;
-      gap: 16px;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-    .tabs::-webkit-scrollbar { display: none; }
-
-    .tab-btn {
-      background: none;
-      border: none;
-      color: #b7d2c1;
-      font-weight: 700;
-      font-size: 13px;
-      padding: 6px 2px 10px;
-      cursor: pointer;
-      white-space: nowrap;
-      border-bottom: 3px solid transparent;
-    }
-
-    .tab-btn.active {
-      color: var(--accent);
-      border-bottom-color: var(--accent);
-    }
-
-    /* Main container */
-    main {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 16px;
-    }
-
-    .view { display: none; }
-    .view.active { display: block; }
-
-    /* Live Match Card */
-    .match-hero {
-      background: linear-gradient(160deg, var(--green-mid), var(--card));
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 16px;
-      padding: 18px;
-      margin-bottom: 16px;
-    }
-
-    .match-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 14px;
-    }
-
-    .live-badge {
-      background: var(--live);
-      color: #fff;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-weight: 800;
-      font-size: 11px;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .live-dot {
-      width: 6px;
-      height: 6px;
-      background: #fff;
-      border-radius: 50%;
-      animation: pulse 1.2s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.3; }
-    }
-
-    .scoreboard {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      text-align: center;
-      gap: 10px;
-    }
-
-    .team-badge {
-      width: 54px;
-      height: 54px;
-      border-radius: 50%;
-      background: rgba(255,255,255,0.1);
-      border: 2px solid rgba(255,255,255,0.2);
-      margin: 0 auto 8px;
-      display: grid;
-      place-items: center;
-      font-weight: 900;
-      font-size: 16px;
-    }
-
-    .team-name {
-      font-weight: 800;
-      font-size: 15px;
-    }
-
-    .score-box {
-      font-size: 36px;
-      font-weight: 900;
-      letter-spacing: 2px;
-    }
-
-    .match-time {
-      font-size: 12px;
-      color: var(--accent);
-      font-weight: 700;
-      margin-top: 4px;
-    }
-
-    .hero-actions {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      margin-top: 16px;
-      flex-wrap: wrap;
-    }
-
-    .btn-outline {
-      background: rgba(255,255,255,0.08);
-      color: var(--text);
-      border: 1px solid rgba(255,255,255,0.15);
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      text-decoration: none;
-    }
-
-    /* Section Card */
-    .card {
-      background: var(--card);
-      border: 1px solid rgba(255,255,255,0.06);
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 14px;
-    }
-
-    .card h2 {
-      font-size: 15px;
-      margin-bottom: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    /* Standings Table */
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-    }
-
-    th {
-      text-align: left;
-      color: #4ade80;
-      font-size: 11px;
-      padding: 8px 4px;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
-    }
-
-    td {
-      padding: 10px 4px;
-      border-bottom: 1px solid rgba(255,255,255,0.05);
-    }
-
-    th.num, td.num { text-align: center; width: 32px; }
-
-    .pos {
-      display: inline-grid;
-      place-items: center;
-      width: 22px;
-      height: 22px;
-      border-radius: 6px;
-      background: var(--card-light);
-      font-size: 11px;
-      font-weight: 800;
-    }
-    .pos.top1 { background: #2563eb; }
-    .pos.top2 { background: #16a34a; }
-
-    /* Fixtures */
-    .fixture-item {
-      background: var(--card-light);
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 10px;
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      gap: 8px;
-      font-size: 14px;
-      font-weight: 700;
-    }
-
-    .fixture-time {
-      background: var(--green-dark);
-      color: var(--accent);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      text-align: center;
-    }
-
-    /* Football Pitch Lineup */
-    .pitch {
-      background: linear-gradient(180deg, #1b7a3d 0%, #156231 50%, #1b7a3d 100%);
-      border: 2px solid rgba(255,255,255,0.65);
-      border-radius: 12px;
-      padding: 16px 8px;
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .pitch::before {
-      content: "";
-      position: absolute;
-      top: 50%;
-      left: 0;
-      right: 0;
-      border-top: 2px solid rgba(255,255,255,0.45);
-    }
-
-    .pitch-row {
-      display: flex;
-      justify-content: space-around;
-      align-items: center;
-      z-index: 1;
-    }
-
-    .player-node {
-      text-align: center;
-      width: 68px;
-    }
-
-    .jersey {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      margin: 0 auto 4px;
-      display: grid;
-      place-items: center;
-      font-size: 12px;
-      font-weight: 900;
-      border: 2px solid #fff;
-    }
-
-    .jersey.home { background: #1d4ed8; color: #fff; }
-    .jersey.away { background: #dc2626; color: #fff; }
-
-    .p-name {
-      font-size: 10px;
-      font-weight: 700;
-      background: rgba(0,0,0,0.65);
-      padding: 2px 5px;
-      border-radius: 4px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .roster-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-top: 14px;
-    }
-
-    @media (max-width: 600px) {
-      .roster-grid { grid-template-columns: 1fr; }
-    }
-
-    .roster-list {
-      list-style: none;
-      font-size: 13px;
-    }
-
-    .roster-list li {
-      padding: 7px 6px;
-      border-bottom: 1px solid rgba(255,255,255,0.06);
-      display: flex;
-      justify-content: space-between;
-    }
-
-    .p-num {
-      color: var(--accent);
-      font-weight: 800;
-      margin-right: 6px;
-    }
-
-    /* Leagues list */
-    .league-item {
-      background: var(--card-light);
-      padding: 12px 14px;
-      border-radius: 12px;
-      margin-bottom: 8px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .league-item strong { font-size: 14px; display: block; }
-    .league-item small { color: var(--muted); font-size: 12px; }
-
-    /* Photos / Plays gallery */
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 12px;
-    }
-
-    .photo-card {
-      background: var(--card-light);
-      border-radius: 12px;
-      overflow: hidden;
-    }
-
-    .photo-placeholder {
-      height: 150px;
-      background: linear-gradient(135deg, #1b3b28, #0f2418);
-      display: grid;
-      place-items: center;
-      color: var(--muted);
-      font-size: 12px;
-      text-align: center;
-      padding: 10px;
-    }
-
-    .photo-card img {
-      width: 100%;
-      height: 150px;
-      object-fit: cover;
-      display: block;
-    }
-
-    .photo-caption {
-      padding: 10px;
-      font-size: 12px;
-      color: var(--text);
-    }
-
-    /* Admin Modal */
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.75);
-      z-index: 200;
-      place-items: center;
-      padding: 16px;
-    }
-
-    .modal-backdrop.open { display: grid; }
-
-    .modal {
-      background: var(--card);
-      border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 14px;
-      padding: 18px;
-      width: 100%;
-      max-width: 380px;
-    }
-
-    .modal h3 { margin-bottom: 12px; font-size: 16px; }
-    .modal label { display: block; font-size: 12px; color: var(--muted); margin-top: 10px; }
-    .modal input {
-      width: 100%;
-      padding: 8px 10px;
-      margin-top: 4px;
-      border-radius: 8px;
-      border: 1px solid rgba(255,255,255,0.15);
-      background: var(--card-light);
-      color: #fff;
-    }
-
-    .modal-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-      margin-top: 16px;
-    }
-
-    .btn-save {
-      background: var(--green-mid);
-      color: #fff;
-      border: none;
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    /* Bottom Nav */
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: #0d1410;
-      border-top: 1px solid rgba(255,255,255,0.08);
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      padding: 8px 0 10px;
-      z-index: 100;
-    }
-
-    .bnav-btn {
-      background: none;
-      border: none;
-      color: var(--muted);
-      font-size: 11px;
-      font-weight: 600;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-      cursor: pointer;
-    }
-
-    .bnav-btn.active { color: var(--accent); }
-    .bnav-icon { font-size: 18px; }
-  </style>
-</head>
-<body>
-
-  <header>
-    <div class="header-top">
-      <div class="brand">
-        <div class="brand-logo">ATM</div>
-        <div>
-          <h1>Watch with ADAMA ATM</h1>
-          <span>South Sudan Football Hub</span>
-        </div>
+const DEFAULT_TOURNAMENTS = [
+  {
+    id: 'luach-akook-yiew',
+    name: 'Luach Akook Yiew Peace Tournament',
+    city: 'Juba',
+    teams: [
+      { name: 'Alier Geng', code: 'AG', players: ['1 Deng (GK)', '2 M. Lual', '4 A. Garang (C)', '5 P. Mabior', '9 M. Atem'] },
+      { name: 'Ric', code: 'RC', players: ['1 Thon (GK)', '2 S. Tong', '5 B. Riak (C)', '9 J. Maker', '11 R. Gai'] }
+    ],
+    fixtures: [
+      { home: 'Alier Geng', away: 'Ric', time: '3:00 PM • 26 Dec' }
+    ]
+  },
+  {
+    id: 'padang-peace',
+    name: 'Padang Peace Tournament',
+    city: 'Juba',
+    teams: [
+      { name: 'Padang United', code: 'PU', players: ['1 Bol', '4 Deng', '10 Majok'] },
+      { name: 'Juba Stars', code: 'JS', players: ['1 Kuol', '7 Chol', '9 Garang'] }
+    ],
+    fixtures: [
+      { home: 'Padang United', away: 'Juba Stars', time: 'TBA' }
+    ]
+  },
+  {
+    id: 'mundri-1',
+    name: 'Mundri Premier League 1st-Division',
+    city: 'Mundri',
+    teams: [],
+    fixtures: []
+  },
+  {
+    id: 'mundri-2',
+    name: 'Mundri Premier League 2nd-Division',
+    city: 'Mundri',
+    teams: [],
+    fixtures: []
+  },
+  {
+    id: 'rumbek-1',
+    name: 'Rumbek Premier League',
+    city: 'Rumbek',
+    teams: [],
+    fixtures: []
+  },
+  {
+    id: 'rumbek-2',
+    name: 'Rumbek Second Division',
+    city: 'Rumbek',
+    teams: [],
+    fixtures: []
+  },
+  {
+    id: 'rumbek-3',
+    name: 'Rumbek Third Division',
+    city: 'Rumbek',
+    teams: [],
+    fixtures: []
+  },
+  {
+    id: 'pakam-unity',
+    name: 'Pakam Unity Tournament',
+    city: 'Juba',
+    teams: [],
+    fixtures: []
+  },
+  {
+    id: 'panaruu-peace',
+    name: 'Panaruu Peace Tournament',
+    city: 'Juba',
+    teams: [],
+    fixtures: []
+  },
+  {
+    id: 'collo-kingdom',
+    name: 'Collo Kingdom Football Tournament',
+    city: 'Juba',
+    teams: [],
+    fixtures: []
+  }
+];
+
+const STORAGE_KEY = 'atm_tournaments_v1';
+let tournaments = JSON.parse(localStorage.getItem(STORAGE_KEY)) || DEFAULT_TOURNAMENTS;
+let activeTournamentId = null;
+
+function saveTournaments() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(tournaments));
+}
+
+function renderLeagues() {
+  const container = document.getElementById('leaguesList');
+  if (!container) return;
+  container.innerHTML = tournaments.map(t => `
+    <div class="league-item" style="cursor:pointer;" onclick="openTournament('${t.id}')">
+      <div>
+        <strong>${t.name}</strong>
+        <small>${t.city} • ${t.teams.length} ${t.teams.length === 1 ? 'team' : 'teams'}</small>
       </div>
-      <div class="header-actions">
-        <a class="fb-btn" href="https://facebook.com/YOUR_PAGE_HERE" target="_blank" rel="noopener">
-          f Watch Live
-        </a>
-        <button class="gear-btn" onclick="openAdmin()" title="Update Live Score">⚙️</button>
-      </div>
+      <span>›</span>
     </div>
+  `).join('');
+}
 
-    <div class="tabs">
-      <button class="tab-btn active" onclick="showTab('home', this)">LIVE & SCORES</button>
-      <button class="tab-btn" onclick="showTab('lineups', this)">LINEUPS & PLAYERS</button>
-      <button class="tab-btn" onclick="showTab('standings', this)">STANDINGS</button>
-      <button class="tab-btn" onclick="showTab('leagues', this)">LEAGUES</button>
-      <button class="tab-btn" onclick="showTab('photos', this)">PLAYS & PHOTOS</button>
-    </div>
-  </header>
+function openTournament(id) {
+  const t = tournaments.find(item => item.id === id);
+  if (!t) return;
+  activeTournamentId = id;
 
-  <main>
-    <!-- HOME / LIVE & SCORES -->
-    <section id="home" class="view active">
-      <div class="match-hero">
-        <div class="match-meta">
-          <span>Luach Akook Yiew Peace Tournament • Juba</span>
-          <span class="live-badge"><span class="live-dot"></span> <span id="statusText">LIVE</span></span>
-        </div>
-        <div class="scoreboard">
-          <div>
-            <div class="team-badge" style="background:#1d4ed8;">AG</div>
-            <div class="team-name" id="homeNameDisplay">Alier Geng</div>
+  document.getElementById('leaguesListCard').style.display = 'none';
+  document.getElementById('leagueDetailCard').style.display = 'block';
+  document.getElementById('detailLeagueTitle').textContent = t.name;
+  document.getElementById('detailLeagueCity').textContent = `${t.city} • Participating Teams`;
+
+  const teamsEl = document.getElementById('leagueTeamsList');
+  if (!t.teams.length) {
+    teamsEl.innerHTML = `<p style="color:var(--muted); font-size:13px;">No teams added yet. Click <strong>+ Add / Edit Team</strong> to add squads.</p>`;
+  } else {
+    teamsEl.innerHTML = t.teams.map((team, idx) => `
+      <div class="card" style="background:var(--card-light); margin-bottom:10px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <div class="team-badge" style="width:38px; height:38px; font-size:12px; margin:0;">${team.code || 'TM'}</div>
+            <div>
+              <strong>${team.name}</strong>
+              <div style="font-size:12px; color:var(--muted);">${team.players.length} listed players</div>
+            </div>
           </div>
-          <div>
-            <div class="score-box"><span id="homeScoreDisplay">0</span> - <span id="awayScoreDisplay">0</span></div>
-            <div class="match-time" id="matchTimeDisplay">3:00 PM • 26 Dec 2026</div>
-          </div>
-          <div>
-            <div class="team-badge" style="background:#dc2626;">RC</div>
-            <div class="team-name" id="awayNameDisplay">Ric</div>
-          </div>
+          <button class="btn-outline" onclick="loadTeamIntoScoreboard('${t.id}', ${idx})">Set Home</button>
         </div>
-        <div class="hero-actions">
-          <a class="fb-btn" href="https://facebook.com/YOUR_PAGE_HERE" target="_blank" rel="noopener">
-            📺 Watch on Facebook Live
-          </a>
-          <button class="btn-outline" onclick="showTab('lineups')">View Lineups & Players</button>
-        </div>
+        ${team.players.length ? `<div style="margin-top:8px; font-size:12px; color:var(--muted);">${team.players.join(' • ')}</div>` : ''}
       </div>
+    `).join('');
+  }
 
-      <div class="card">
-        <h2>Upcoming Fixtures</h2>
-        <div class="fixture-item">
-          <div style="text-align:right;">Alier Geng</div>
-          <div class="fixture-time">3:00 PM</div>
-          <div>Ric</div>
-        </div>
-        <div class="fixture-item">
-          <div style="text-align:right;">Al Ghazala Wau</div>
-          <div class="fixture-time">27 Dec</div>
-          <div>Al Hilal Wau</div>
-        </div>
-        <div class="fixture-item">
-          <div style="text-align:right;">Atlabara</div>
-          <div class="fixture-time">28 Dec</div>
-          <div>Jamus</div>
-        </div>
+  const fixEl = document.getElementById('leagueFixturesList');
+  if (!t.fixtures.length) {
+    fixEl.innerHTML = `<p style="color:var(--muted); font-size:13px;">No fixtures posted yet.</p>`;
+  } else {
+    fixEl.innerHTML = t.fixtures.map(f => `
+      <div class="fixture-item">
+        <div style="text-align:right;">${f.home}</div>
+        <div class="fixture-time">${f.time}</div>
+        <div>${f.away}</div>
       </div>
-    </section>
+    `).join('');
+  }
+}
 
-    <!-- LINEUPS & PLAYERS -->
-    <section id="lineups" class="view">
-      <div class="card">
-        <h2>
-          <span>Match Lineup Formation</span>
-          <small style="color:var(--muted);">4-3-3 vs 4-3-3</small>
-        </h2>
-        <div class="pitch">
-          <!-- Home Team (Blue) -->
-          <div class="pitch-row">
-            <div class="player-node"><div class="jersey home">1</div><div class="p-name">GK Deng</div></div>
-          </div>
-          <div class="pitch-row">
-            <div class="player-node"><div class="jersey home">2</div><div class="p-name">M. Lual</div></div>
-            <div class="player-node"><div class="jersey home">4</div><div class="p-name">A. Garang</div></div>
-            <div class="player-node"><div class="jersey home">5</div><div class="p-name">P. Mabior</div></div>
-            <div class="player-node"><div class="jersey home">3</div><div class="p-name">J. Kuol</div></div>
-          </div>
-          <div class="pitch-row">
-            <div class="player-node"><div class="jersey home">6</div><div class="p-name">D. Akot</div></div>
-            <div class="player-node"><div class="jersey home">8</div><div class="p-name">S. Mayik</div></div>
-            <div class="player-node"><div class="jersey home">10</div><div class="p-name">E. Wol</div></div>
-          </div>
-          <div class="pitch-row">
-            <div class="player-node"><div class="jersey home">7</div><div class="p-name">T. Chol</div></div>
-            <div class="player-node"><div class="jersey home">9</div><div class="p-name">M. Atem</div></div>
-            <div class="player-node"><div class="jersey home">11</div><div class="p-name">K. Bol</div></div>
-          </div>
+function backToLeagues() {
+  activeTournamentId = null;
+  document.getElementById('leagueDetailCard').style.display = 'none';
+  document.getElementById('leaguesListCard').style.display = 'block';
+}
 
-          <!-- Away Team (Red) -->
-          <div class="pitch-row" style="margin-top:16px;">
-            <div class="player-node"><div class="jersey away">11</div><div class="p-name">R. Gai</div></div>
-            <div class="player-node"><div class="jersey away">9</div><div class="p-name">J. Maker</div></div>
-            <div class="player-node"><div class="jersey away">7</div><div class="p-name">A. Dut</div></div>
-          </div>
-          <div class="pitch-row">
-            <div class="player-node"><div class="jersey away">10</div><div class="p-name">W. Majok</div></div>
-            <div class="player-node"><div class="jersey away">8</div><div class="p-name">C. Lado</div></div>
-            <div class="player-node"><div class="jersey away">6</div><div class="p-name">G. Jok</div></div>
-          </div>
-          <div class="pitch-row">
-            <div class="player-node"><div class="jersey away">3</div><div class="p-name">N. Koang</div></div>
-            <div class="player-node"><div class="jersey away">5</div><div class="p-name">B. Riak</div></div>
-            <div class="player-node"><div class="jersey away">4</div><div class="p-name">I. Malek</div></div>
-            <div class="player-node"><div class="jersey away">2</div><div class="p-name">S. Tong</div></div>
-          </div>
-          <div class="pitch-row">
-            <div class="player-node"><div class="jersey away">1</div><div class="p-name">GK Thon</div></div>
-          </div>
-        </div>
-      </div>
+function openTeamModal() {
+  document.getElementById('teamModal').classList.add('open');
+}
 
-      <div class="roster-grid">
-        <div class="card">
-          <h2 style="color:#60a5fa;">Alier Geng — Squad List</h2>
-          <ul class="roster-list">
-            <li><span><span class="p-num">1</span>Deng (GK)</span><span>Starter</span></li>
-            <li><span><span class="p-num">2</span>M. Lual</span><span>DEF</span></li>
-            <li><span><span class="p-num">4</span>A. Garang (C)</span><span>DEF</span></li>
-            <li><span><span class="p-num">5</span>P. Mabior</span><span>DEF</span></li>
-            <li><span><span class="p-num">3</span>J. Kuol</span><span>DEF</span></li>
-            <li><span><span class="p-num">6</span>D. Akot</span><span>MID</span></li>
-            <li><span><span class="p-num">8</span>S. Mayik</span><span>MID</span></li>
-            <li><span><span class="p-num">10</span>E. Wol</span><span>MID</span></li>
-            <li><span><span class="p-num">7</span>T. Chol</span><span>FWD</span></li>
-            <li><span><span class="p-num">9</span>M. Atem</span><span>FWD</span></li>
-            <li><span><span class="p-num">11</span>K. Bol</span><span>FWD</span></li>
-          </ul>
-        </div>
+function closeTeamModal() {
+  document.getElementById('teamModal').classList.remove('open');
+}
 
-        <div class="card">
-          <h2 style="color:#f87171;">Ric — Squad List</h2>
-          <ul class="roster-list">
-            <li><span><span class="p-num">1</span>Thon (GK)</span><span>Starter</span></li>
-            <li><span><span class="p-num">2</span>S. Tong</span><span>DEF</span></li>
-            <li><span><span class="p-num">4</span>I. Malek</span><span>DEF</span></li>
-            <li><span><span class="p-num">5</span>B. Riak (C)</span><span>DEF</span></li>
-            <li><span><span class="p-num">3</span>N. Koang</span><span>DEF</span></li>
-            <li><span><span class="p-num">6</span>G. Jok</span><span>MID</span></li>
-            <li><span><span class="p-num">8</span>C. Lado</span><span>MID</span></li>
-            <li><span><span class="p-num">10</span>W. Majok</span><span>MID</span></li>
-            <li><span><span class="p-num">7</span>A. Dut</span><span>FWD</span></li>
-            <li><span><span class="p-num">9</span>J. Maker</span><span>FWD</span></li>
-            <li><span><span class="p-num">11</span>R. Gai</span><span>FWD</span></li>
-          </ul>
-        </div>
-      </div>
-    </section>
+function saveTournamentTeam() {
+  const t = tournaments.find(item => item.id === activeTournamentId);
+  if (!t) return;
 
-    <!-- STANDINGS -->
-    <section id="standings" class="view">
-      <div class="card">
-        <h2>
-          <span>South Sudan Premier League</span>
-          <small style="color:var(--accent);">2026/2027</small>
-        </h2>
-        <table>
-          <thead>
-            <tr>
-              <th>#</th>
-              <th>Team</th>
-              <th class="num">P</th>
-              <th class="num">W</th>
-              <th class="num">D</th>
-              <th class="num">L</th>
-              <th class="num">GD</th>
-              <th class="num">Pts</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td><span class="pos top1">1</span></td><td><strong>Al Ghazala Wau</strong></td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num"><strong>0</strong></td></tr>
-            <tr><td><span class="pos top2">2</span></td><td><strong>Al Hilal Wau</strong></td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num"><strong>0</strong></td></tr>
-            <tr><td><span class="pos">3</span></td><td>Atlabara</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num"><strong>0</strong></td></tr>
-            <tr><td><span class="pos">4</span></td><td>El Merriekh B...</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num"><strong>0</strong></td></tr>
-            <tr><td><span class="pos">5</span></td><td>Holy Family</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num"><strong>0</strong></td></tr>
-            <tr><td><span class="pos">6</span></td><td>Jamus</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num"><strong>0</strong></td></tr>
-            <tr><td><span class="pos">7</span></td><td>Kator</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num"><strong>0</strong></td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
+  const name = document.getElementById('inTeamName').value.trim();
+  const code = document.getElementById('inTeamCode').value.trim().toUpperCase() || name.slice(0, 2).toUpperCase();
+  const players = document.getElementById('inTeamPlayers').value
+    .split(',')
+    .map(p => p.trim())
+    .filter(Boolean);
 
-    <!-- LEAGUES -->
-    <section id="leagues" class="view">
-      <div class="card">
-        <h2>Leagues & Tournaments</h2>
-        <div class="league-item"><div><strong>Luach Akook Yiew Peace Tournament</strong><small>Juba</small></div><span>›</span></div>
-        <div class="league-item"><div><strong>Padang Peace Tournament</strong><small>Juba</small></div><span>›</span></div>
-        <div class="league-item"><div><strong>Mundri Premier League 1st-Division</strong><small>Mundri</small></div><span>›</span></div>
-        <div class="league-item"><div><strong>Mundri Premier League 2nd-Division</strong><small>Mundri</small></div><span>›</span></div>
-        <div class="league-item"><div><strong>Rumbek Premier League</strong><small>Rumbek</small></div><span>›</span></div>
-        <div class="league-item"><div><strong>Rumbek Second Division</strong><small>Rumbek</small></div><span>›</span></div>
-        <div class="league-item"><div><strong>Rumbek Third Division</strong><small>Rumbek</small></div><span>›</span></div>
-        <div class="league-item"><div><strong>Pakam Unity Tournament</strong><small>Juba</small></div><span>›</span></div>
-        <div class="league-item"><div><strong>Panaruu Peace Tournament</strong><small>Juba</small></div><span>›</span></div>
-        <div class="league-item"><div><strong>Collo Kingdom Football Tournament</strong><small>Juba</small></div><span>›</span></div>
-      </div>
-    </section>
+  if (!name) return;
 
-    <!-- PHOTOS & PLAYS -->
-    <section id="photos" class="view">
-      <div class="card">
-        <h2>Match Photos & Key Plays</h2>
-        <div class="gallery-grid">
-          <div class="photo-card">
-            <div class="photo-placeholder">Replace this box with:<br>&lt;img src="goal1.jpg"&gt;</div>
-            <div class="photo-caption"><strong>Opening Kickoff:</strong> Alier Geng vs Ric in Juba.</div>
-          </div>
-          <div class="photo-card">
-            <div class="photo-placeholder">Replace this box with:<br>&lt;img src="play2.jpg"&gt;</div>
-            <div class="photo-caption"><strong>Key Save:</strong> Keeper keeps the match level in the first half.</div>
-          </div>
-          <div class="photo-card">
-            <div class="photo-placeholder">Replace this box with:<br>&lt;img src="fans.jpg"&gt;</div>
-            <div class="photo-caption"><strong>Crowd Atmosphere:</strong> Fans cheering live on Watch with ADAMA ATM.</div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
+  t.teams.push({ name, code, players });
+  saveTournaments();
+  document.getElementById('inTeamName').value = '';
+  document.getElementById('inTeamCode').value = '';
+  document.getElementById('inTeamPlayers').value = '';
+  closeTeamModal();
+  openTournament(t.id);
+}
 
-  <!-- Admin Quick Update Modal -->
-  <div id="adminModal" class="modal-backdrop">
-    <div class="modal">
-      <h3>Quick Score Update</h3>
-      <label>Home Team Name</label>
-      <input id="inHomeName" type="text" value="Alier Geng" />
-      <label>Home Score</label>
-      <input id="inHomeScore" type="number" value="0" />
-      <label>Away Team Name</label>
-      <input id="inAwayName" type="text" value="Ric" />
-      <label>Away Score</label>
-      <input id="inAwayScore" type="number" value="0" />
-      <label>Status (e.g. LIVE, HT, FT)</label>
-      <input id="inStatus" type="text" value="LIVE" />
-      <label>Match Time / Note</label>
-      <input id="inTime" type="text" value="3:00 PM • 26 Dec 2026" />
-      <div class="modal-actions">
-        <button class="btn-outline" onclick="closeAdmin()">Cancel</button>
-        <button class="btn-save" onclick="saveScore()">Update</button>
-      </div>
-    </div>
-  </div>
+function loadTeamIntoScoreboard(tournamentId, teamIndex) {
+  const t = tournaments.find(item => item.id === tournamentId);
+  const team = t?.teams[teamIndex];
+  if (!team) return;
 
-  <!-- Bottom Navigation -->
-  <nav class="bottom-nav">
-    <button class="bnav-btn active" onclick="showTab('home')"><span class="bnav-icon">🏠</span>All Games</button>
-    <button class="bnav-btn" onclick="showTab('lineups')"><span class="bnav-icon">📋</span>Lineups</button>
-    <button class="bnav-btn" onclick="showTab('standings')"><span class="bnav-icon">📊</span>Standings</button>
-    <button class="bnav-btn" onclick="showTab('leagues')"><span class="bnav-icon">🏆</span>Leagues</button>
-  </nav>
+  document.getElementById('homeNameDisplay').textContent = team.name;
+  document.getElementById('inHomeName').value = team.name;
+  showTab('home');
+}
 
-  <script>
-    function showTab(id) {
-      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-      document.getElementById(id).classList.add('active');
-
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      const tabMatch = Array.from(document.querySelectorAll('.tab-btn'))
-        .find(b => b.getAttribute('onclick').includes(`'${id}'`));
-      if (tabMatch) tabMatch.classList.add('active');
-
-      document.querySelectorAll('.bnav-btn').forEach(b => b.classList.remove('active'));
-      const navMatch = Array.from(document.querySelectorAll('.bnav-btn'))
-        .find(b => b.getAttribute('onclick').includes(`'${id}'`));
-      if (navMatch) navMatch.classList.add('active');
-
-      window.location.hash = id;
-    }
-
-    function openAdmin() {
-      document.getElementById('adminModal').classList.add('open');
-    }
-    function closeAdmin() {
-      document.getElementById('adminModal').classList.remove('open');
-    }
-    function saveScore() {
-      document.getElementById('homeNameDisplay').textContent = document.getElementById('inHomeName').value;
-      document.getElementById('homeScoreDisplay').textContent = document.getElementById('inHomeScore').value;
-      document.getElementById('awayNameDisplay').textContent = document.getElementById('inAwayName').value;
-      document.getElementById('awayScoreDisplay').textContent = document.getElementById('inAwayScore').value;
-      document.getElementById('statusText').textContent = document.getElementById('inStatus').value;
-      document.getElementById('matchTimeDisplay').textContent = document.getElementById('inTime').value;
-      closeAdmin();
-    }
-
-    // Load hash route on open
-    window.addEventListener('DOMContentLoaded', () => {
-      const hash = window.location.hash.replace('#', '');
-      if (['home', 'lineups', 'standings', 'leagues', 'photos'].includes(hash)) {
-        showTab(hash);
-      }
-    });
-  </script>
-</body>
-</html>
+window.addEventListener('DOMContentLoaded', renderLeagues);
