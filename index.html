@@ -538,23 +538,23 @@
 
   <main>
     <section id="home" class="view active">
-      <div class="yesterday-card">
+      <div class="yesterday-card" id="yesterdayCard" style="display:none;">
         <div class="section-label">Yesterday's Game</div>
         <div class="yesterday-row" id="yesterdayGameBox"></div>
       </div>
 
       <div class="match-hero">
-        <div class="section-label">Today</div>
+        <div class="section-label">Today • Opening Day (26 Dec 2026)</div>
         <div class="match-meta">
           <span id="heroTournamentLabel">Luach Akook Yiew Peace Tournament • Juba</span>
-          <span class="live-badge"><span class="live-dot"></span> <span id="statusText">LIVE</span></span>
+          <span class="live-badge"><span class="live-dot"></span> <span id="statusText">UPCOMING</span></span>
         </div>
         <div style="display:none;">
           <span id="homeNameDisplay">Alier Geng</span>
           <span id="homeScoreDisplay">0</span>
           <span id="awayNameDisplay">Ric Football</span>
           <span id="awayScoreDisplay">0</span>
-          <span id="matchTimeDisplay">3:00 PM • 26 Dec 2026</span>
+          <span id="matchTimeDisplay">3:00 PM CAT • 26 Dec 2026</span>
         </div>
         <div id="todayMatchesList"></div>
         <div class="hero-actions">
@@ -670,8 +670,8 @@
       <select id="inAwaySelect" onchange="syncAwayTeamName()"></select>
       <input id="inAwayName" type="text" value="Ric Football" style="margin-top:6px;" />
       <label>Away Score</label><input id="inAwayScore" type="number" min="0" value="0" />
-      <label>Status</label><input id="inStatus" type="text" value="LIVE" />
-      <label>Match Time / Note</label><input id="inTime" type="text" value="3:00 PM • 26 Dec 2026" />
+      <label>Status</label><input id="inStatus" type="text" value="UPCOMING" />
+      <label>Match Time / Note</label><input id="inTime" type="text" value="3:00 PM CAT • 26 Dec 2026" />
       <label class="checkbox-row">
         <input id="inUpdateStandings" type="checkbox" checked />
         <span>Automatically update Standings (P, W, D, L, GD, Pts)</span>
@@ -768,22 +768,17 @@
     const POSITIONS = ['GK', 'DEF', 'DEF', 'DEF', 'DEF', 'MID', 'MID', 'MID', 'FWD', 'FWD', 'FWD'];
     const NUMBERS = ['1', '2', '4', '5', '3', '6', '8', '10', '7', '9', '11'];
 
-    const YESTERDAY_GAME = {
-      tournamentId: 'luach-akook-yiew',
-      homeName: 'Alier Geng',
-      homeScore: 0,
-      awayName: 'Ric Football',
-      awayScore: 0,
-      label: 'FT • 25 Dec 2026'
-    };
+    // Leave as null on Opening Day. Fill this in tomorrow with yesterday's result:
+    // const YESTERDAY_GAME = { tournamentId: 'luach-akook-yiew', homeName: 'Alier Geng', homeScore: 0, awayName: 'Ric Football', awayScore: 0, label: 'FT • 26 Dec 2026' };
+    const YESTERDAY_GAME = null;
 
     const TODAY_MATCHES = [
       {
         tournamentId: 'luach-akook-yiew',
         homeName: 'Alier Geng',
         awayName: 'Ric Football',
-        time: '3:00 PM',
-        status: 'LIVE'
+        time: '3:00 PM CAT',
+        status: 'UPCOMING'
       }
     ];
 
@@ -818,7 +813,7 @@
           { name: 'Kuech Atong Football', code: 'KA', image: 'KUECH ATONG FOOTBALL.jpg', players: [], stats: { p: 0, w: 0, d: 0, l: 0, gd: 0, pts: 0 } },
           { name: 'Mut Ayiik Football', code: 'MA', image: 'MUT AYIIK FOOTBALL.jpg', players: [], stats: { p: 0, w: 0, d: 0, l: 0, gd: 0, pts: 0 } }
         ],
-        fixtures: [{ home: 'Alier Geng', away: 'Ric Football', time: '3:00 PM • 26 Dec' }]
+        fixtures: [{ home: 'Alier Geng', away: 'Ric Football', time: '3:00 PM CAT • 26 Dec' }]
       },
       { id: 'padang-peace', name: 'Padang Peace Tournament', city: 'Juba', teams: [], fixtures: [] },
       {
@@ -881,21 +876,27 @@
     }
 
     function renderHomeSchedule() {
-      const yHome = findTeamWithLogo(YESTERDAY_GAME.tournamentId, YESTERDAY_GAME.homeName);
-      const yAway = findTeamWithLogo(YESTERDAY_GAME.tournamentId, YESTERDAY_GAME.awayName);
-      document.getElementById('yesterdayGameBox').innerHTML = `
-        <div class="mini-team">${logoImgHtml(yHome)}<span>${yHome.name}</span></div>
-        <div>
-          <div style="font-size:20px;font-weight:900;">${YESTERDAY_GAME.homeScore} - ${YESTERDAY_GAME.awayScore}</div>
-          <div style="font-size:11px;color:var(--muted);">${YESTERDAY_GAME.label}</div>
-        </div>
-        <div class="mini-team"><span>${yAway.name}</span>${logoImgHtml(yAway)}</div>
-      `;
+      const yCard = document.getElementById('yesterdayCard');
+      if (YESTERDAY_GAME) {
+        const yHome = findTeamWithLogo(YESTERDAY_GAME.tournamentId, YESTERDAY_GAME.homeName);
+        const yAway = findTeamWithLogo(YESTERDAY_GAME.tournamentId, YESTERDAY_GAME.awayName);
+        yCard.style.display = 'block';
+        document.getElementById('yesterdayGameBox').innerHTML = `
+          <div class="mini-team">${logoImgHtml(yHome)}<span>${yHome.name}</span></div>
+          <div>
+            <div style="font-size:20px;font-weight:900;">${YESTERDAY_GAME.homeScore} - ${YESTERDAY_GAME.awayScore}</div>
+            <div style="font-size:11px;color:var(--muted);">${YESTERDAY_GAME.label}</div>
+          </div>
+          <div class="mini-team"><span>${yAway.name}</span>${logoImgHtml(yAway)}</div>
+        `;
+      } else {
+        yCard.style.display = 'none';
+      }
 
       const todayEl = document.getElementById('todayMatchesList');
       const liveHomeScore = document.getElementById('homeScoreDisplay')?.textContent ?? '0';
       const liveAwayScore = document.getElementById('awayScoreDisplay')?.textContent ?? '0';
-      const liveStatus = document.getElementById('statusText')?.textContent || 'LIVE';
+      const liveStatus = document.getElementById('statusText')?.textContent || 'UPCOMING';
 
       if (!TODAY_MATCHES.length) {
         todayEl.innerHTML = `<p style="color:var(--muted);font-size:13px;text-align:center;">No matches scheduled today.</p>`;
@@ -998,15 +999,15 @@
       document.getElementById('homeScoreDisplay').textContent = String(sb.homeScore ?? 0);
       document.getElementById('awayNameDisplay').textContent = activeAwayTeamName;
       document.getElementById('awayScoreDisplay').textContent = String(sb.awayScore ?? 0);
-      document.getElementById('statusText').textContent = sb.status || 'LIVE';
-      document.getElementById('matchTimeDisplay').textContent = sb.time || '3:00 PM • 26 Dec 2026';
+      document.getElementById('statusText').textContent = sb.status || 'UPCOMING';
+      document.getElementById('matchTimeDisplay').textContent = sb.time || '3:00 PM CAT • 26 Dec 2026';
 
       document.getElementById('inHomeName').value = activeHomeTeamName;
       document.getElementById('inHomeScore').value = String(sb.homeScore ?? 0);
       document.getElementById('inAwayName').value = activeAwayTeamName;
       document.getElementById('inAwayScore').value = String(sb.awayScore ?? 0);
-      document.getElementById('inStatus').value = sb.status || 'LIVE';
-      document.getElementById('inTime').value = sb.time || '3:00 PM • 26 Dec 2026';
+      document.getElementById('inStatus').value = sb.status || 'UPCOMING';
+      document.getElementById('inTime').value = sb.time || '3:00 PM CAT • 26 Dec 2026';
 
       renderHomeSchedule();
       renderLeagues();
@@ -1167,7 +1168,7 @@
       document.getElementById('homeScoreDisplay').textContent = String(homeScore);
       document.getElementById('awayNameDisplay').textContent = awayName;
       document.getElementById('awayScoreDisplay').textContent = String(awayScore);
-      document.getElementById('statusText').textContent = document.getElementById('inStatus').value.trim() || 'LIVE';
+      document.getElementById('statusText').textContent = document.getElementById('inStatus').value.trim() || 'UPCOMING';
       document.getElementById('matchTimeDisplay').textContent = document.getElementById('inTime').value.trim();
 
       if (didSyncStandings) applyMatchToStandings(tournament, homeName, homeScore, awayName, awayScore);
