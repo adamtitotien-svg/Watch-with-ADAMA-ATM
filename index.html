@@ -657,6 +657,24 @@
 
     const DEFAULT_TOURNAMENTS = [
       {
+        id: 'sspl-2026-2027',
+        name: 'South Sudan Premier League',
+        city: 'South Sudan • 2026/2027',
+        teams: [
+          { name: 'Al Ghazala Wau', code: 'AGW', players: [] },
+          { name: 'Al Hilal Wau', code: 'AHW', players: [] },
+          { name: 'Atlabara', code: 'ATL', players: [] },
+          { name: 'El Merriekh B...', code: 'EMB', players: [] },
+          { name: 'Holy Family', code: 'HF', players: [] },
+          { name: 'Jamus', code: 'JAM', players: [] },
+          { name: 'Kator', code: 'KAT', players: [] }
+        ],
+        fixtures: [
+          { home: 'Al Ghazala Wau', away: 'Al Hilal Wau', time: '27 Dec' },
+          { home: 'Atlabara', away: 'Jamus', time: '28 Dec' }
+        ]
+      },
+      {
         id: 'luach-akook-yiew',
         name: 'Luach Akook Yiew Peace Tournament',
         city: 'Juba',
@@ -686,7 +704,7 @@
       { id: 'collo-kingdom', name: 'Collo Kingdom Football Tournament', city: 'Juba', teams: [], fixtures: [] }
     ];
 
-    const STORAGE_KEY = 'atm_tournaments_v1';
+    const STORAGE_KEY = 'atm_tournaments_v2';
     let tournaments = JSON.parse(localStorage.getItem(STORAGE_KEY)) || DEFAULT_TOURNAMENTS;
     let activeTournamentId = null;
 
