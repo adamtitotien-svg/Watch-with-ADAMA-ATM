@@ -643,7 +643,7 @@
 
     <section id="photos" class="view">
       <div class="card">
-        <h2>Luach Akook Teams & Photos</h2>
+        <h2>Tournament Teams & Photos</h2>
         <div class="gallery-grid">
           <div class="photo-card"><img src="ALIER%20GENG.jpg" alt="Alier Geng" /><div class="photo-caption"><strong>Alier Geng</strong></div></div>
           <div class="photo-card"><img src="RIC%20FOOTBALL.jpg" alt="Ric Football" /><div class="photo-caption"><strong>Ric Football</strong></div></div>
@@ -651,6 +651,12 @@
           <div class="photo-card"><img src="KOGGA%20F.F.jpg" alt="Kogga F.F." /><div class="photo-caption"><strong>Kogga F.F.</strong></div></div>
           <div class="photo-card"><img src="KUECH%20ATONG%20FOOTBALL.jpg" alt="Kuech Atong Football" /><div class="photo-caption"><strong>Kuech Atong Football</strong></div></div>
           <div class="photo-card"><img src="MUT%20AYIIK%20FOOTBALL.jpg" alt="Mut Ayiik Football" /><div class="photo-caption"><strong>Mut Ayiik Football</strong></div></div>
+          <div class="photo-card"><img src="ALIINY%20CENTRAL%20TEAM.jpg" alt="Aliiny Central Team" /><div class="photo-caption"><strong>Aliiny Central Team</strong></div></div>
+          <div class="photo-card"><img src="JAM%20JANG%20CENTRAL%20TEAM.jpg" alt="Jam Jang Central Team" /><div class="photo-caption"><strong>Jam Jang Central Team</strong></div></div>
+          <div class="photo-card"><img src="JAU%20COUNTY.jpg" alt="Jau County" /><div class="photo-caption"><strong>Jau County</strong></div></div>
+          <div class="photo-card"><img src="LAKE-NO%20COUNTY.jpg" alt="Lake-No County" /><div class="photo-caption"><strong>Lake-No County</strong></div></div>
+          <div class="photo-card"><img src="TUOOC%20COUNTY.jpg" alt="Tuooc County" /><div class="photo-caption"><strong>Tuooc County</strong></div></div>
+          <div class="photo-card"><img src="WUNKUR%20CENTRAL%20TEAM.jpg" alt="Wunkur Central Team" /><div class="photo-caption"><strong>Wunkur Central Team</strong></div></div>
         </div>
       </div>
     </section>
@@ -736,18 +742,18 @@
         name: 'Panaruu Peace Tournament',
         city: 'Juba',
         teams: [
-          { name: 'Panaruu Team 1', code: 'P1', image: 'PANARUU TEAM 1.jpg', players: [], stats: { p: 0, w: 0, d: 0, l: 0, gd: 0, pts: 0 } },
-          { name: 'Panaruu Team 2', code: 'P2', image: 'PANARUU TEAM 2.jpg', players: [], stats: { p: 0, w: 0, d: 0, l: 0, gd: 0, pts: 0 } },
-          { name: 'Panaruu Team 3', code: 'P3', image: 'PANARUU TEAM 3.jpg', players: [], stats: { p: 0, w: 0, d: 0, l: 0, gd: 0, pts: 0 } },
-          { name: 'Panaruu Team 4', code: 'P4', image: 'PANARUU TEAM 4.jpg', players: [], stats: { p: 0, w: 0, d: 0, l: 0, gd: 0, pts: 0 } },
-          { name: 'Panaruu Team 5', code: 'P5', image: 'PANARUU TEAM 5.jpg', players: [], stats: { p: 0, w: 0, d: 0, l: 0, gd: 0, pts: 0 } },
-          { name: 'Panaruu Team 6', code: 'P6', image: 'PANARUU TEAM 6.jpg', players: [], stats: { p: 0, w: 0, d: 0, l: 0, gd: 0, pts: 0 } }
+          { name: 'Aliiny Central Team', code: 'AC', image: 'ALIINY CENTRAL TEAM.jpg', players: [], stats: { p: 0, w: 0, d: 0, l: 0, gd: 0, pts: 0 } },
+          { name: 'Jam Jang Central Team', code: 'JJ', image: 'JAM JANG CENTRAL TEAM.jpg', players: [], stats: { p: 0, w: 0, d: 0, l: 0, gd: 0, pts: 0 } },
+          { name: 'Jau County', code: 'JC', image: 'JAU COUNTY.jpg', players: [], stats: { p: 0, w: 0, d: 0, l: 0, gd: 0, pts: 0 } },
+          { name: 'Lake-No County', code: 'LN', image: 'LAKE-NO COUNTY.jpg', players: [], stats: { p: 0, w: 0, d: 0, l: 0, gd: 0, pts: 0 } },
+          { name: 'Tuooc County', code: 'TC', image: 'TUOOC COUNTY.jpg', players: [], stats: { p: 0, w: 0, d: 0, l: 0, gd: 0, pts: 0 } },
+          { name: 'Wunkur Central Team', code: 'WC', image: 'WUNKUR CENTRAL TEAM.jpg', players: [], stats: { p: 0, w: 0, d: 0, l: 0, gd: 0, pts: 0 } }
         ],
         fixtures: []
       }
     ];
 
-    const STORAGE_KEY = 'atm_tournaments_v8';
+    const STORAGE_KEY = 'atm_tournaments_v9';
     let tournaments = JSON.parse(localStorage.getItem(STORAGE_KEY)) || DEFAULT_TOURNAMENTS;
     let activeTournamentId = null;
     let selectedStandingsId = tournaments[0]?.id || 'luach-akook-yiew';
