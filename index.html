@@ -656,6 +656,10 @@
         <input id="inUpdateStandings" type="checkbox" checked />
         <span>Automatically update Standings (P, W, D, L, GD, Pts)</span>
       </label>
+      <label class="checkbox-row">
+        <input id="inAutoPublish" type="checkbox" checked />
+        <span>Auto-publish scores.json via SCORE_DISPATCH_URL</span>
+      </label>
       <div class="modal-actions">
         <button id="btnUndoMatch" class="btn-outline" type="button" onclick="undoLastMatch()" disabled>Undo Last Match</button>
         <button class="btn-outline" type="button" onclick="closeAdmin()">Cancel</button>
@@ -667,6 +671,7 @@
         <label>Snapshot JSON (paste to Import or copy from Export)</label>
         <textarea id="syncJsonArea" rows="5" placeholder='{"scoreboard":{...},"tournaments":[...]}'></textarea>
         <div class="modal-actions">
+          <button class="btn-outline" type="button" onclick="publishScoresToGitHub(true)">Publish to GitHub</button>
           <button class="btn-outline" type="button" onclick="exportScoresJson(false)">Copy JSON</button>
           <button class="btn-outline" type="button" onclick="exportScoresJson(true)">Download scores.json</button>
           <button class="btn-save" type="button" onclick="importScoresJson()">Import JSON</button>
@@ -738,6 +743,7 @@
   <script>
     const FACEBOOK_URL = 'https://facebook.com/YOUR_PAGE_HERE';
     const PUBLIC_SCORES_URL = './scores.json';
+    const SCORE_DISPATCH_URL = ''; // Set your Worker/proxy URL here
     const POSITIONS = ['GK', 'DEF', 'DEF', 'DEF', 'DEF', 'MID', 'MID', 'MID', 'FWD', 'FWD', 'FWD'];
     const NUMBERS = ['1', '2', '4', '5', '3', '6', '8', '10', '7', '9', '11'];
 
@@ -844,6 +850,36 @@
         },
         tournaments
       };
+    }
+
+    async function publishScoresToGitHub(showStatus = false) {
+      const status = document.getElementById('syncStatus');
+      const payload = buildSnapshotPayload();
+      document.getElementById('syncJsonArea').value = JSON.stringify(payload, null, 2);
+
+      if (!SCORE_DISPATCH_URL) {
+        if (showStatus && status) {
+          status.textContent = 'Set SCORE_DISPATCH_URL first, or download scores.json manually.';
+        }
+        return false;
+      }
+
+      try {
+        const res = await fetch(SCORE_DISPATCH_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            event_type: 'update-scores',
+            client_payload: payload
+          })
+        });
+        if (!res.ok) throw new Error(`Dispatch failed (${res.status})`);
+        if (status) status.textContent = 'Published to GitHub Actions (scores.json updating).';
+        return true;
+      } catch (err) {
+        if (status) status.textContent = `Auto-publish failed: ${err.message}`;
+        return false;
+      }
     }
 
     function applySnapshotPayload(payload, persistLocal = true) {
@@ -1030,7 +1066,7 @@
       return true;
     }
 
-    function saveScore() {
+    async function saveScore() {
       const tId = document.getElementById('inTournamentSelect').value;
       const tournament = tournaments.find(item => item.id === tId) || tournaments[0];
       activeMatchTournamentId = tournament.id;
@@ -1041,6 +1077,7 @@
       const homeScore = Number(document.getElementById('inHomeScore').value || 0);
       const awayScore = Number(document.getElementById('inAwayScore').value || 0);
       const didSyncStandings = document.getElementById('inUpdateStandings').checked;
+      const shouldPublish = document.getElementById('inAutoPublish').checked;
 
       if (didSyncStandings) {
         matchHistory.push({
@@ -1087,6 +1124,11 @@
       renderStandings();
       renderLineupsTab();
       updateUndoButtonState();
+
+      if (shouldPublish && SCORE_DISPATCH_URL) {
+        await publishScoresToGitHub(true);
+      }
+
       closeAdmin();
     }
 
