@@ -3,7 +3,6 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="robots" content="noindex, nofollow" />
   <title>Watch with ADAMA ATM — Live Scores & Lineups</title>
   <style>
     :root {
@@ -115,46 +114,6 @@
     .view { display: none; }
     .view.active { display: block; }
 
-    .section-label {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--accent);
-      font-weight: 800;
-      margin-bottom: 10px;
-    }
-
-    .mini-team {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      font-weight: 700;
-      font-size: 14px;
-    }
-
-    .mini-logo {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 1.5px solid rgba(255, 255, 255, 0.25);
-      background: var(--card-light);
-      flex-shrink: 0;
-    }
-
-    .today-match-card {
-      background: var(--card-light);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin-bottom: 10px;
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      gap: 10px;
-    }
-
     .match-hero {
       background: linear-gradient(160deg, var(--green-mid), var(--card));
       border: 1px solid rgba(255, 255, 255, 0.08);
@@ -194,11 +153,38 @@
     }
     @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
 
+    .scoreboard {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+    }
+
+    .team-badge {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      margin: 0 auto 8px;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 15px;
+      overflow: hidden;
+    }
+    .team-badge img { width: 100%; height: 100%; object-fit: cover; }
+
+    .team-name { font-weight: 800; font-size: 15px; }
+    .score-box { font-size: 36px; font-weight: 900; letter-spacing: 2px; }
+    .match-time { font-size: 12px; color: var(--accent); font-weight: 700; margin-top: 4px; }
+
     .hero-actions {
       display: flex;
       justify-content: center;
       gap: 10px;
-      margin-top: 14px;
+      margin-top: 16px;
       flex-wrap: wrap;
     }
 
@@ -213,7 +199,10 @@
       cursor: pointer;
       text-decoration: none;
     }
-    .btn-outline:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-outline:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
 
     .card {
       background: var(--card);
@@ -309,13 +298,29 @@
     td { padding: 10px 4px; border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
     th.num, td.num { text-align: center; width: 34px; }
 
-    .standings-team { display: inline-flex; align-items: center; gap: 8px; }
+    .standings-team {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
     .standings-logo {
       width: 28px;
       height: 28px;
       border-radius: 50%;
       object-fit: cover;
       border: 1.5px solid rgba(255, 255, 255, 0.25);
+      flex-shrink: 0;
+    }
+    .standings-code {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--card-light);
+      border: 1.5px solid rgba(255, 255, 255, 0.2);
+      display: inline-grid;
+      place-items: center;
+      font-size: 10px;
+      font-weight: 800;
       flex-shrink: 0;
     }
 
@@ -496,7 +501,7 @@
         </div>
       </div>
       <div class="header-actions">
-        <a class="fb-btn" data-fb-link href="https://www.facebook.com/profile.php?id=61597806163542" target="_blank" rel="noopener">f Watch Live</a>
+        <a class="fb-btn" data-fb-link href="https://facebook.com/YOUR_PAGE_HERE" target="_blank" rel="noopener">f Watch Live</a>
         <button class="gear-btn" onclick="openAdmin()" title="Update Live Score">⚙️</button>
       </div>
     </div>
@@ -512,29 +517,35 @@
   <main>
     <section id="home" class="view active">
       <div class="match-hero">
-        <div class="section-label">Today • Opening Day (26 Dec 2026)</div>
         <div class="match-meta">
           <span id="heroTournamentLabel">Luach Akook Yiew Peace Tournament • Juba</span>
           <span class="live-badge"><span class="live-dot"></span> <span id="statusText">LIVE</span></span>
         </div>
-        <div style="display:none;">
-          <span id="homeNameDisplay">Alier Geng</span>
-          <span id="homeScoreDisplay">0</span>
-          <span id="awayNameDisplay">Ric Football</span>
-          <span id="awayScoreDisplay">0</span>
-          <span id="minuteDisplay">1'</span>
-          <span id="matchTimeDisplay">3:00 PM CAT • 26 Dec 2026</span>
+        <div class="scoreboard">
+          <div>
+            <div class="team-badge" id="homeBadge"><img src="ALIER%20GENG.jpg" alt="Alier Geng" /></div>
+            <div class="team-name" id="homeNameDisplay">Alier Geng</div>
+          </div>
+          <div>
+            <div class="score-box"><span id="homeScoreDisplay">0</span> - <span id="awayScoreDisplay">0</span></div>
+            <div class="match-time" id="matchTimeDisplay">3:00 PM • 26 Dec 2026</div>
+          </div>
+          <div>
+            <div class="team-badge" id="awayBadge"><img src="RIC%20FOOTBALL.jpg" alt="Ric Football" /></div>
+            <div class="team-name" id="awayNameDisplay">Ric Football</div>
+          </div>
         </div>
-        <div id="todayMatchesList"></div>
         <div class="hero-actions">
-          <a class="fb-btn" data-fb-link href="https://www.facebook.com/profile.php?id=61597806163542" target="_blank" rel="noopener">📺 Watch on Facebook Live</a>
+          <a class="fb-btn" data-fb-link href="https://facebook.com/YOUR_PAGE_HERE" target="_blank" rel="noopener">📺 Watch on Facebook Live</a>
           <button class="btn-outline" onclick="showTab('lineups')">View Lineups & Players</button>
         </div>
       </div>
 
       <div class="card">
         <h2>Upcoming Fixtures</h2>
-        <div id="upcomingFixturesList"></div>
+        <div class="fixture-item"><div style="text-align:right;">Alier Geng</div><div class="fixture-time">3:00 PM</div><div>Ric Football</div></div>
+        <div class="fixture-item"><div style="text-align:right;">Achuil Lith FC</div><div class="fixture-time">27 Dec</div><div>Kogga F.F.</div></div>
+        <div class="fixture-item"><div style="text-align:right;">Kuech Atong Football</div><div class="fixture-time">28 Dec</div><div>Mut Ayiik Football</div></div>
       </div>
     </section>
 
@@ -639,9 +650,8 @@
       <select id="inAwaySelect" onchange="syncAwayTeamName()"></select>
       <input id="inAwayName" type="text" value="Ric Football" style="margin-top:6px;" />
       <label>Away Score</label><input id="inAwayScore" type="number" min="0" value="0" />
-      <label>Status (e.g. UPCOMING, LIVE, FT)</label><input id="inStatus" type="text" value="LIVE" />
-      <label>Minute (e.g. 67', 90+2', or leave blank for FT)</label><input id="inMinute" type="text" value="1'" placeholder="e.g. 67'" />
-      <label>Match Time / Note</label><input id="inTime" type="text" value="3:00 PM CAT • 26 Dec 2026" />
+      <label>Status</label><input id="inStatus" type="text" value="LIVE" />
+      <label>Match Time / Note</label><input id="inTime" type="text" value="3:00 PM • 26 Dec 2026" />
       <label class="checkbox-row">
         <input id="inUpdateStandings" type="checkbox" checked />
         <span>Automatically update Standings (P, W, D, L, GD, Pts)</span>
@@ -732,22 +742,11 @@
   </nav>
 
   <script>
-    const FACEBOOK_URL = 'https://www.facebook.com/profile.php?id=61597806163542';
+    const FACEBOOK_URL = 'https://facebook.com/YOUR_PAGE_HERE';
     const PUBLIC_SCORES_URL = './scores.json';
-    const SCORE_DISPATCH_URL = '';
+    const SCORE_DISPATCH_URL = ''; // Set your Worker/proxy URL here
     const POSITIONS = ['GK', 'DEF', 'DEF', 'DEF', 'DEF', 'MID', 'MID', 'MID', 'FWD', 'FWD', 'FWD'];
     const NUMBERS = ['1', '2', '4', '5', '3', '6', '8', '10', '7', '9', '11'];
-
-    const TODAY_MATCHES = [
-      {
-        tournamentId: 'luach-akook-yiew',
-        homeName: 'Alier Geng',
-        awayName: 'Ric Football',
-        time: '3:00 PM CAT',
-        status: 'LIVE',
-        minute: "1'"
-      }
-    ];
 
     const DEFAULT_TOURNAMENTS = [
       {
@@ -780,7 +779,7 @@
           { name: 'Kuech Atong Football', code: 'KA', image: 'KUECH ATONG FOOTBALL.jpg', players: [], stats: { p: 0, w: 0, d: 0, l: 0, gd: 0, pts: 0 } },
           { name: 'Mut Ayiik Football', code: 'MA', image: 'MUT AYIIK FOOTBALL.jpg', players: [], stats: { p: 0, w: 0, d: 0, l: 0, gd: 0, pts: 0 } }
         ],
-        fixtures: [{ home: 'Alier Geng', away: 'Ric Football', time: '3:00 PM CAT • 26 Dec' }]
+        fixtures: [{ home: 'Alier Geng', away: 'Ric Football', time: '3:00 PM • 26 Dec' }]
       },
       { id: 'padang-peace', name: 'Padang Peace Tournament', city: 'Juba', teams: [], fixtures: [] },
       {
@@ -815,92 +814,25 @@
       return team.stats;
     }
 
-    function saveTournaments() { localStorage.setItem(STORAGE_KEY, JSON.stringify(tournaments)); }
-    function saveMatchHistory() { localStorage.setItem(MATCH_HISTORY_KEY, JSON.stringify(matchHistory.slice(-15))); }
+    function saveTournaments() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(tournaments));
+    }
+
+    function saveMatchHistory() {
+      localStorage.setItem(MATCH_HISTORY_KEY, JSON.stringify(matchHistory.slice(-15)));
+    }
 
     function updateUndoButtonState() {
       const btn = document.getElementById('btnUndoMatch');
       if (!btn) return;
       btn.disabled = matchHistory.length === 0;
-      btn.title = matchHistory.length ? `Undo ${matchHistory[matchHistory.length - 1].label}` : 'No match updates to undo';
+      btn.title = matchHistory.length
+        ? `Undo ${matchHistory[matchHistory.length - 1].label}`
+        : 'No match updates to undo';
     }
 
     function applyFacebookLinks() {
       document.querySelectorAll('[data-fb-link]').forEach(el => { el.href = FACEBOOK_URL; });
-    }
-
-    function formatMatchClock(status, minute) {
-      const st = (status || 'UPCOMING').trim().toUpperCase();
-      const min = (minute || '').trim();
-      if (st === 'FT' || st === 'FULL TIME' || st === 'FULLTIME') return 'FT';
-      if (min) return min.endsWith("'") ? min : `${min}'`;
-      return st;
-    }
-
-    function findTeamWithLogo(tournamentId, name) {
-      const t = tournaments.find(item => item.id === tournamentId) || tournaments[0];
-      const match = t?.teams.find(team => team.name.toLowerCase() === (name || '').toLowerCase());
-      return match || { name, code: (name || 'TM').slice(0, 2).toUpperCase(), image: '' };
-    }
-
-    function logoImgHtml(team, cls = 'mini-logo') {
-      if (team.image) {
-        return `<img class="${cls}" src="${encodeURIComponent(team.image)}" alt="${team.name}" />`;
-      }
-      return `<span class="${cls}" style="display:inline-grid;place-items:center;font-size:11px;font-weight:800;">${team.code || 'TM'}</span>`;
-    }
-
-    function renderHomeSchedule() {
-      const todayEl = document.getElementById('todayMatchesList');
-      const liveHomeScore = document.getElementById('homeScoreDisplay')?.textContent ?? '0';
-      const liveAwayScore = document.getElementById('awayScoreDisplay')?.textContent ?? '0';
-      const liveStatus = document.getElementById('statusText')?.textContent || 'LIVE';
-      const liveMinute = document.getElementById('minuteDisplay')?.textContent || '';
-      const heroBadgeLabel = formatMatchClock(liveStatus, liveMinute);
-      const statusEl = document.getElementById('statusText');
-      if (statusEl) statusEl.textContent = heroBadgeLabel;
-
-      if (!TODAY_MATCHES.length) {
-        todayEl.innerHTML = `<p style="color:var(--muted);font-size:13px;text-align:center;">No matches scheduled today.</p>`;
-      } else {
-        todayEl.innerHTML = TODAY_MATCHES.map((m, idx) => {
-          const home = findTeamWithLogo(m.tournamentId, m.homeName);
-          const away = findTeamWithLogo(m.tournamentId, m.awayName);
-          const hs = idx === 0 ? liveHomeScore : '0';
-          const as = idx === 0 ? liveAwayScore : '0';
-          const clockLabel = idx === 0 ? heroBadgeLabel : formatMatchClock(m.status, m.minute);
-          return `
-            <div class="today-match-card">
-              <div class="mini-team" style="justify-content:flex-end;">
-                <span>${home.name}</span>${logoImgHtml(home, 'standings-logo')}
-              </div>
-              <div style="text-align:center;">
-                <div style="font-size:24px;font-weight:900;letter-spacing:1px;">${hs} - ${as}</div>
-                <div style="font-size:11px;color:var(--accent);font-weight:700;">${m.time} • ${clockLabel}</div>
-              </div>
-              <div class="mini-team" style="justify-content:flex-start;">
-                ${logoImgHtml(away, 'standings-logo')}<span>${away.name}</span>
-              </div>
-            </div>
-          `;
-        }).join('');
-      }
-
-      const t = tournaments.find(item => item.id === activeMatchTournamentId) || tournaments[0];
-      const fixtures = t?.fixtures || [];
-      document.getElementById('upcomingFixturesList').innerHTML = fixtures.length
-        ? fixtures.map(f => {
-            const h = findTeamWithLogo(t.id, f.home);
-            const a = findTeamWithLogo(t.id, f.away);
-            return `
-              <div class="fixture-item">
-                <div class="mini-team" style="justify-content:flex-end;">${f.home}${logoImgHtml(h, 'standings-logo')}</div>
-                <div class="fixture-time">${f.time}</div>
-                <div class="mini-team" style="justify-content:flex-start;">${logoImgHtml(a, 'standings-logo')}${f.away}</div>
-              </div>
-            `;
-          }).join('')
-        : `<p style="color:var(--muted);font-size:13px;">No upcoming fixtures.</p>`;
     }
 
     function buildSnapshotPayload() {
@@ -915,7 +847,6 @@
           awayName: document.getElementById('awayNameDisplay').textContent,
           awayScore: Number(document.getElementById('awayScoreDisplay').textContent || 0),
           status: document.getElementById('statusText').textContent,
-          minute: document.getElementById('minuteDisplay').textContent.trim(),
           time: document.getElementById('matchTimeDisplay').textContent
         },
         tournaments
@@ -926,15 +857,22 @@
       const status = document.getElementById('syncStatus');
       const payload = buildSnapshotPayload();
       document.getElementById('syncJsonArea').value = JSON.stringify(payload, null, 2);
+
       if (!SCORE_DISPATCH_URL) {
-        if (showStatus && status) status.textContent = 'Set SCORE_DISPATCH_URL first, or download scores.json manually.';
+        if (showStatus && status) {
+          status.textContent = 'Set SCORE_DISPATCH_URL first, or download scores.json manually.';
+        }
         return false;
       }
+
       try {
         const res = await fetch(SCORE_DISPATCH_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ event_type: 'update-scores', client_payload: payload })
+          body: JSON.stringify({
+            event_type: 'update-scores',
+            client_payload: payload
+          })
         });
         if (!res.ok) throw new Error(`Dispatch failed (${res.status})`);
         if (status) status.textContent = 'Published to GitHub Actions (scores.json updating).';
@@ -946,7 +884,10 @@
     }
 
     function applySnapshotPayload(payload, persistLocal = true) {
-      if (!payload || !Array.isArray(payload.tournaments)) throw new Error('Invalid snapshot format.');
+      if (!payload || !Array.isArray(payload.tournaments)) {
+        throw new Error('Invalid snapshot format: missing tournaments array.');
+      }
+
       tournaments = payload.tournaments;
       if (persistLocal) saveTournaments();
 
@@ -954,30 +895,31 @@
       const t = tournaments.find(item => item.id === sb.tournamentId) || tournaments[0];
       activeMatchTournamentId = t?.id || 'luach-akook-yiew';
       selectedStandingsId = activeMatchTournamentId;
+
       if (sb.homeName) activeHomeTeamName = sb.homeName;
       if (sb.awayName) activeAwayTeamName = sb.awayName;
 
-      const rawStatus = sb.status || 'LIVE';
-      const rawMinute = sb.minute || '';
-
-      document.getElementById('heroTournamentLabel').textContent = sb.tournamentLabel || `${t?.name || 'Tournament'} • ${t?.city || 'Juba'}`;
+      document.getElementById('heroTournamentLabel').textContent =
+        sb.tournamentLabel || `${t?.name || 'Tournament'} • ${t?.city || 'Juba'}`;
       document.getElementById('homeNameDisplay').textContent = activeHomeTeamName;
       document.getElementById('homeScoreDisplay').textContent = String(sb.homeScore ?? 0);
       document.getElementById('awayNameDisplay').textContent = activeAwayTeamName;
       document.getElementById('awayScoreDisplay').textContent = String(sb.awayScore ?? 0);
-      document.getElementById('minuteDisplay').textContent = rawMinute;
-      document.getElementById('statusText').textContent = formatMatchClock(rawStatus, rawMinute);
-      document.getElementById('matchTimeDisplay').textContent = sb.time || '3:00 PM CAT • 26 Dec 2026';
+      document.getElementById('statusText').textContent = sb.status || 'LIVE';
+      document.getElementById('matchTimeDisplay').textContent = sb.time || '3:00 PM • 26 Dec 2026';
 
       document.getElementById('inHomeName').value = activeHomeTeamName;
       document.getElementById('inHomeScore').value = String(sb.homeScore ?? 0);
       document.getElementById('inAwayName').value = activeAwayTeamName;
       document.getElementById('inAwayScore').value = String(sb.awayScore ?? 0);
-      document.getElementById('inStatus').value = rawStatus;
-      document.getElementById('inMinute').value = rawMinute;
-      document.getElementById('inTime').value = sb.time || '3:00 PM CAT • 26 Dec 2026';
+      document.getElementById('inStatus').value = sb.status || 'LIVE';
+      document.getElementById('inTime').value = sb.time || '3:00 PM • 26 Dec 2026';
 
-      renderHomeSchedule();
+      const hMatch = t?.teams.find(team => team.name.toLowerCase() === activeHomeTeamName.toLowerCase());
+      const aMatch = t?.teams.find(team => team.name.toLowerCase() === activeAwayTeamName.toLowerCase());
+      setBadge('homeBadge', hMatch || { name: activeHomeTeamName });
+      setBadge('awayBadge', aMatch || { name: activeAwayTeamName });
+
       renderLeagues();
       renderStandings();
       renderLineupsTab();
@@ -989,6 +931,7 @@
       const area = document.getElementById('syncJsonArea');
       const status = document.getElementById('syncStatus');
       area.value = json;
+
       if (downloadFile) {
         const blob = new Blob([json], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
@@ -997,22 +940,24 @@
         a.download = 'scores.json';
         a.click();
         URL.revokeObjectURL(url);
-        status.textContent = 'Downloaded scores.json.';
+        status.textContent = 'Downloaded scores.json. Commit it to your repo root for all visitors.';
         return;
       }
+
       try {
         await navigator.clipboard.writeText(json);
         status.textContent = 'Copied JSON snapshot to clipboard.';
       } catch {
-        status.textContent = 'JSON placed in box above.';
+        status.textContent = 'JSON placed in box above — copy and save as scores.json.';
       }
     }
 
     function importScoresJson() {
       const status = document.getElementById('syncStatus');
       try {
-        applySnapshotPayload(JSON.parse(document.getElementById('syncJsonArea').value), true);
-        status.textContent = 'Imported snapshot.';
+        const parsed = JSON.parse(document.getElementById('syncJsonArea').value);
+        applySnapshotPayload(parsed, true);
+        status.textContent = 'Imported snapshot and updated local scores & standings.';
       } catch (err) {
         status.textContent = `Import failed: ${err.message}`;
       }
@@ -1024,32 +969,43 @@
         if (!res.ok) return;
         const remote = await res.json();
         if (!remote?.updatedAt) return;
+
         const localCached = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
         const localUpdatedAt = localStorage.getItem(`${STORAGE_KEY}_remote_ts`);
         if (!localCached || localUpdatedAt !== remote.updatedAt) {
           applySnapshotPayload(remote, true);
           localStorage.setItem(`${STORAGE_KEY}_remote_ts`, remote.updatedAt);
         }
-      } catch {}
+      } catch {
+        // Offline or no scores.json published yet; continue with localStorage defaults.
+      }
     }
 
     function showTab(id) {
       document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
       const view = document.getElementById(id);
       if (view) view.classList.add('active');
+
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.getAttribute('onclick').includes(`'${id}'`)));
       document.querySelectorAll('.bnav-btn').forEach(b => b.classList.toggle('active', b.getAttribute('onclick').includes(`'${id}'`)));
-      if (id === 'home') renderHomeSchedule();
+
       if (id === 'leagues') backToLeagues();
       if (id === 'standings') renderStandings();
       if (id === 'lineups') renderLineupsTab();
       window.location.hash = id;
     }
 
+    function setBadge(elId, team) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      el.innerHTML = team.image
+        ? `<img src="${encodeURIComponent(team.image)}" alt="${team.name}" />`
+        : (team.code || team.name.slice(0, 2).toUpperCase());
+    }
+
     function openAdmin() {
       const tSel = document.getElementById('inTournamentSelect');
       tSel.innerHTML = tournaments.map(t => `<option value="${t.id}" ${t.id === activeMatchTournamentId ? 'selected' : ''}>${t.name}</option>`).join('');
-      document.getElementById('inMinute').value = document.getElementById('minuteDisplay').textContent || '';
       populateAdminTeamSelects();
       updateUndoButtonState();
       document.getElementById('syncStatus').textContent = '';
@@ -1066,6 +1022,7 @@
       const options = t.teams.map((team, idx) => `<option value="${idx}">${team.name}</option>`).join('');
       hSel.innerHTML = options || '<option value="">Custom</option>';
       aSel.innerHTML = options || '<option value="">Custom</option>';
+
       const hIdx = t.teams.findIndex(team => team.name.toLowerCase() === activeHomeTeamName.toLowerCase());
       const aIdx = t.teams.findIndex(team => team.name.toLowerCase() === activeAwayTeamName.toLowerCase());
       if (hIdx >= 0) hSel.value = String(hIdx);
@@ -1088,14 +1045,25 @@
       const homeTeam = tournament.teams.find(t => t.name.toLowerCase() === homeName.toLowerCase());
       const awayTeam = tournament.teams.find(t => t.name.toLowerCase() === awayName.toLowerCase());
       if (!homeTeam || !awayTeam || homeTeam === awayTeam) return false;
+
       const hs = ensureStats(homeTeam);
       const as = ensureStats(awayTeam);
-      hs.p += 1; as.p += 1;
+
+      hs.p += 1;
+      as.p += 1;
       hs.gd += (homeScore - awayScore);
       as.gd += (awayScore - homeScore);
-      if (homeScore > awayScore) { hs.w += 1; hs.pts += 3; as.l += 1; }
-      else if (awayScore > homeScore) { as.w += 1; as.pts += 3; hs.l += 1; }
-      else { hs.d += 1; hs.pts += 1; as.d += 1; as.pts += 1; }
+
+      if (homeScore > awayScore) {
+        hs.w += 1; hs.pts += 3;
+        as.l += 1;
+      } else if (awayScore > homeScore) {
+        as.w += 1; as.pts += 3;
+        hs.l += 1;
+      } else {
+        hs.d += 1; hs.pts += 1;
+        as.d += 1; as.pts += 1;
+      }
       return true;
     }
 
@@ -1104,13 +1072,11 @@
       const tournament = tournaments.find(item => item.id === tId) || tournaments[0];
       activeMatchTournamentId = tournament.id;
       selectedStandingsId = tournament.id;
+
       const homeName = document.getElementById('inHomeName').value.trim() || 'Home';
       const awayName = document.getElementById('inAwayName').value.trim() || 'Away';
       const homeScore = Number(document.getElementById('inHomeScore').value || 0);
       const awayScore = Number(document.getElementById('inAwayScore').value || 0);
-      const rawStatus = document.getElementById('inStatus').value.trim() || 'UPCOMING';
-      const isFullTime = /^(FT|FULL\s*TIME|FULLTIME)$/i.test(rawStatus);
-      const minuteVal = isFullTime ? '' : document.getElementById('inMinute').value.trim();
       const didSyncStandings = document.getElementById('inUpdateStandings').checked;
       const shouldPublish = document.getElementById('inAutoPublish').checked;
 
@@ -1126,9 +1092,10 @@
             awayName: document.getElementById('awayNameDisplay').textContent,
             awayScore: document.getElementById('awayScoreDisplay').textContent,
             status: document.getElementById('statusText').textContent,
-            minute: document.getElementById('minuteDisplay').textContent,
             time: document.getElementById('matchTimeDisplay').textContent,
-            activeMatchTournamentId, activeHomeTeamName, activeAwayTeamName
+            activeMatchTournamentId,
+            activeHomeTeamName,
+            activeAwayTeamName
           }
         });
         saveMatchHistory();
@@ -1136,62 +1103,90 @@
 
       activeHomeTeamName = homeName;
       activeAwayTeamName = awayName;
+
       document.getElementById('heroTournamentLabel').textContent = `${tournament.name} • ${tournament.city}`;
       document.getElementById('homeNameDisplay').textContent = homeName;
       document.getElementById('homeScoreDisplay').textContent = String(homeScore);
       document.getElementById('awayNameDisplay').textContent = awayName;
       document.getElementById('awayScoreDisplay').textContent = String(awayScore);
-      document.getElementById('minuteDisplay').textContent = minuteVal;
-      document.getElementById('statusText').textContent = formatMatchClock(rawStatus, minuteVal);
+      document.getElementById('statusText').textContent = document.getElementById('inStatus').value.trim() || 'LIVE';
       document.getElementById('matchTimeDisplay').textContent = document.getElementById('inTime').value.trim();
 
-      if (didSyncStandings) applyMatchToStandings(tournament, homeName, homeScore, awayName, awayScore);
+      const hMatch = tournament.teams.find(t => t.name.toLowerCase() === homeName.toLowerCase());
+      const aMatch = tournament.teams.find(t => t.name.toLowerCase() === awayName.toLowerCase());
+      setBadge('homeBadge', hMatch || { name: homeName });
+      setBadge('awayBadge', aMatch || { name: awayName });
+
+      if (didSyncStandings) {
+        applyMatchToStandings(tournament, homeName, homeScore, awayName, awayScore);
+      }
+
       saveTournaments();
-      renderHomeSchedule();
       renderStandings();
       renderLineupsTab();
       updateUndoButtonState();
-      if (shouldPublish && SCORE_DISPATCH_URL) await publishScoresToGitHub(true);
+
+      if (shouldPublish && SCORE_DISPATCH_URL) {
+        await publishScoresToGitHub(true);
+      }
+
       closeAdmin();
     }
 
     function undoLastMatch() {
       const last = matchHistory.pop();
       if (!last) return;
+
       tournaments = last.previousTournaments;
-      saveTournaments(); saveMatchHistory();
+      saveTournaments();
+      saveMatchHistory();
+
       const prev = last.previousScoreboard;
       activeMatchTournamentId = prev.activeMatchTournamentId;
       activeHomeTeamName = prev.activeHomeTeamName;
       activeAwayTeamName = prev.activeAwayTeamName;
       selectedStandingsId = last.tournamentId || tournaments[0]?.id;
+
       document.getElementById('heroTournamentLabel').textContent = prev.tournamentLabel;
       document.getElementById('homeNameDisplay').textContent = prev.homeName;
       document.getElementById('homeScoreDisplay').textContent = prev.homeScore;
       document.getElementById('awayNameDisplay').textContent = prev.awayName;
       document.getElementById('awayScoreDisplay').textContent = prev.awayScore;
-      document.getElementById('minuteDisplay').textContent = prev.minute || '';
       document.getElementById('statusText').textContent = prev.status;
       document.getElementById('matchTimeDisplay').textContent = prev.time;
-      renderHomeSchedule(); renderStandings(); renderLineupsTab(); updateUndoButtonState();
+
+      const t = tournaments.find(item => item.id === activeMatchTournamentId) || tournaments[0];
+      const hMatch = t?.teams.find(team => team.name.toLowerCase() === prev.homeName.toLowerCase());
+      const aMatch = t?.teams.find(team => team.name.toLowerCase() === prev.awayName.toLowerCase());
+      setBadge('homeBadge', hMatch || { name: prev.homeName });
+      setBadge('awayBadge', aMatch || { name: prev.awayName });
+
+      renderStandings();
+      renderLineupsTab();
+      updateUndoButtonState();
       closeAdmin();
     }
 
     function resetStandingsToZero() {
-      tournaments.forEach(t => t.teams.forEach(team => { team.stats = { p: 0, w: 0, d: 0, l: 0, gd: 0, pts: 0 }; }));
+      tournaments.forEach(t => {
+        t.teams.forEach(team => {
+          team.stats = { p: 0, w: 0, d: 0, l: 0, gd: 0, pts: 0 };
+        });
+      });
+
       matchHistory = [];
-      saveTournaments(); saveMatchHistory();
+      saveTournaments();
+      saveMatchHistory();
+
       document.getElementById('homeScoreDisplay').textContent = '0';
       document.getElementById('awayScoreDisplay').textContent = '0';
-      document.getElementById('minuteDisplay').textContent = '';
-      document.getElementById('statusText').textContent = 'UPCOMING';
       document.getElementById('inHomeScore').value = '0';
       document.getElementById('inAwayScore').value = '0';
-      document.getElementById('inMinute').value = '';
-      document.getElementById('inStatus').value = 'UPCOMING';
       document.getElementById('syncStatus').textContent = 'Standings and scoreboard reset to 0-0.';
+
       updateUndoButtonState();
-      renderHomeSchedule(); renderStandings(); renderLineupsTab();
+      renderStandings();
+      renderLineupsTab();
     }
 
     function parsePlayerLine(line, index) {
@@ -1219,7 +1214,10 @@
     function renderRosterList(elId, team) {
       const el = document.getElementById(elId);
       const players = team.players?.length ? team.players : [];
-      if (!players.length) { el.innerHTML = `<li style="color:var(--muted);">No players added yet. Tap <strong>Edit Lineups</strong>.</li>`; return; }
+      if (!players.length) {
+        el.innerHTML = `<li style="color:var(--muted);">No players added yet. Tap <strong>Edit Lineups</strong>.</li>`;
+        return;
+      }
       el.innerHTML = players.map((p, idx) => {
         const parsed = parsePlayerLine(p, idx);
         return `<li><span><span class="p-num">${parsed.num}</span>${parsed.name}</span><span>${parsed.pos}</span></li>`;
@@ -1232,13 +1230,23 @@
       const t = tournaments.find(item => item.id === activeMatchTournamentId) || tournaments[0];
       const homeTeam = t.teams.find(team => team.name.toLowerCase() === activeHomeTeamName.toLowerCase()) || t.teams[0] || { name: activeHomeTeamName, players: [] };
       const awayTeam = t.teams.find(team => team.name.toLowerCase() === activeAwayTeamName.toLowerCase()) || t.teams[1] || { name: activeAwayTeamName, players: [] };
+
       const hPlayers = homeTeam.players || [];
       const aPlayers = awayTeam.players || [];
+
       document.getElementById('pitchContainer').innerHTML = `
-        ${renderPitchRow(hPlayers, 'home', 0, 1)}${renderPitchRow(hPlayers, 'home', 1, 4)}${renderPitchRow(hPlayers, 'home', 5, 3)}${renderPitchRow(hPlayers, 'home', 8, 3)}
+        ${renderPitchRow(hPlayers, 'home', 0, 1)}
+        ${renderPitchRow(hPlayers, 'home', 1, 4)}
+        ${renderPitchRow(hPlayers, 'home', 5, 3)}
+        ${renderPitchRow(hPlayers, 'home', 8, 3)}
         <div style="margin-top:14px; display:flex; flex-direction:column; gap:18px;">
-          ${renderPitchRow(aPlayers, 'away', 8, 3, true)}${renderPitchRow(aPlayers, 'away', 5, 3, true)}${renderPitchRow(aPlayers, 'away', 1, 4, true)}${renderPitchRow(aPlayers, 'away', 0, 1)}
-        </div>`;
+          ${renderPitchRow(aPlayers, 'away', 8, 3, true)}
+          ${renderPitchRow(aPlayers, 'away', 5, 3, true)}
+          ${renderPitchRow(aPlayers, 'away', 1, 4, true)}
+          ${renderPitchRow(aPlayers, 'away', 0, 1)}
+        </div>
+      `;
+
       document.getElementById('homeRosterTitle').textContent = `${homeTeam.name} — Squad List`;
       document.getElementById('awayRosterTitle').textContent = `${awayTeam.name} — Squad List`;
       renderRosterList('homeRosterList', homeTeam);
@@ -1259,6 +1267,7 @@
       populateLineupModalTeams();
       document.getElementById('lineupModal').classList.add('open');
     }
+
     function closeLineupModal() { document.getElementById('lineupModal').classList.remove('open'); }
 
     function populateLineupModalTeams() {
@@ -1270,23 +1279,33 @@
       const aIdx = Math.max(0, t.teams.findIndex(team => team.name.toLowerCase() === activeAwayTeamName.toLowerCase()));
       document.getElementById('luHomeSelect').value = String(hIdx);
       document.getElementById('luAwaySelect').value = String(aIdx);
-      loadLineupTextarea('home'); loadLineupTextarea('away');
+      loadLineupTextarea('home');
+      loadLineupTextarea('away');
     }
 
     function loadLineupTextarea(side) {
       const t = tournaments.find(item => item.id === document.getElementById('luTournamentSelect').value) || tournaments[0];
       const idx = Number(document.getElementById(side === 'home' ? 'luHomeSelect' : 'luAwaySelect').value || 0);
-      document.getElementById(side === 'home' ? 'luHomePlayers' : 'luAwayPlayers').value = (t.teams[idx]?.players || []).join('\n');
+      const team = t.teams[idx];
+      document.getElementById(side === 'home' ? 'luHomePlayers' : 'luAwayPlayers').value = (team?.players || []).join('\n');
     }
 
     function saveLineups() {
       const t = tournaments.find(item => item.id === document.getElementById('luTournamentSelect').value) || tournaments[0];
       const hIdx = Number(document.getElementById('luHomeSelect').value || 0);
       const aIdx = Number(document.getElementById('luAwaySelect').value || 0);
-      if (t.teams[hIdx]) { t.teams[hIdx].players = document.getElementById('luHomePlayers').value.split('\n').map(s => s.trim()).filter(Boolean); activeHomeTeamName = t.teams[hIdx].name; }
-      if (t.teams[aIdx]) { t.teams[aIdx].players = document.getElementById('luAwayPlayers').value.split('\n').map(s => s.trim()).filter(Boolean); activeAwayTeamName = t.teams[aIdx].name; }
+      if (t.teams[hIdx]) {
+        t.teams[hIdx].players = document.getElementById('luHomePlayers').value.split('\n').map(s => s.trim()).filter(Boolean);
+        activeHomeTeamName = t.teams[hIdx].name;
+      }
+      if (t.teams[aIdx]) {
+        t.teams[aIdx].players = document.getElementById('luAwayPlayers').value.split('\n').map(s => s.trim()).filter(Boolean);
+        activeAwayTeamName = t.teams[aIdx].name;
+      }
       activeMatchTournamentId = t.id;
-      saveTournaments(); closeLineupModal(); renderLineupsTab();
+      saveTournaments();
+      closeLineupModal();
+      renderLineupsTab();
     }
 
     function renderLeagues() {
@@ -1294,57 +1313,125 @@
       if (!container) return;
       container.innerHTML = tournaments.map(t => `
         <div class="league-item" onclick="openTournament('${t.id}')">
-          <div><strong>${t.name}</strong><small>${t.city} • ${t.teams.length} ${t.teams.length === 1 ? 'team' : 'teams'}</small></div>
+          <div>
+            <strong>${t.name}</strong>
+            <small>${t.city} • ${t.teams.length} ${t.teams.length === 1 ? 'team' : 'teams'}</small>
+          </div>
           <span>›</span>
-        </div>`).join('');
+        </div>
+      `).join('');
     }
 
     function openTournament(id) {
       const t = tournaments.find(item => item.id === id);
       if (!t) return;
-      activeTournamentId = id; selectedStandingsId = id;
+      activeTournamentId = id;
+      selectedStandingsId = id;
+
       document.getElementById('leaguesListCard').style.display = 'none';
       document.getElementById('leagueDetailCard').style.display = 'block';
       document.getElementById('detailLeagueTitle').textContent = t.name;
       document.getElementById('detailLeagueCity').textContent = `${t.city} • Participating Teams`;
-      document.getElementById('leagueTeamsList').innerHTML = t.teams.length
+
+      const teamsEl = document.getElementById('leagueTeamsList');
+      teamsEl.innerHTML = t.teams.length
         ? t.teams.map((team, idx) => `
             <div class="card" style="background:var(--card-light); margin-bottom:10px;">
               <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
                 <div style="display:flex; align-items:center; gap:10px;">
-                  ${logoImgHtml(team, 'standings-logo')}
-                  <div><strong>${team.name}</strong><div style="font-size:12px; color:var(--muted);">${team.code || 'TEAM'}</div></div>
+                  ${team.image
+                    ? `<img src="${encodeURIComponent(team.image)}" alt="${team.name}" style="width:46px; height:46px; border-radius:50%; object-fit:cover; border:2px solid rgba(255,255,255,0.25);" />`
+                    : `<div class="team-badge" style="width:40px; height:40px; font-size:12px; margin:0;">${team.code || 'TM'}</div>`
+                  }
+                  <div>
+                    <strong>${team.name}</strong>
+                    <div style="font-size:12px; color:var(--muted);">${team.code || 'TEAM'}</div>
+                  </div>
                 </div>
                 <button class="btn-outline" onclick="loadTeamIntoScoreboard('${t.id}', ${idx})">Set Home</button>
               </div>
               ${team.players?.length ? `<div style="margin-top:8px; font-size:12px; color:var(--muted);">${team.players.join(' • ')}</div>` : ''}
-            </div>`).join('')
-        : `<p style="color:var(--muted); font-size:13px;">No teams added yet.</p>`;
-      document.getElementById('leagueFixturesList').innerHTML = t.fixtures.length
-        ? t.fixtures.map(f => `<div class="fixture-item"><div style="text-align:right;">${f.home}</div><div class="fixture-time">${f.time}</div><div>${f.away}</div></div>`).join('')
+            </div>
+          `).join('')
+        : `<p style="color:var(--muted); font-size:13px;">No teams added yet. Click <strong>+ Add Team</strong>.</p>`;
+
+      const fixEl = document.getElementById('leagueFixturesList');
+      fixEl.innerHTML = t.fixtures.length
+        ? t.fixtures.map(f => `
+            <div class="fixture-item">
+              <div style="text-align:right;">${f.home}</div>
+              <div class="fixture-time">${f.time}</div>
+              <div>${f.away}</div>
+            </div>
+          `).join('')
         : `<p style="color:var(--muted); font-size:13px;">No fixtures posted yet.</p>`;
     }
 
-    function backToLeagues() { activeTournamentId = null; document.getElementById('leagueDetailCard').style.display = 'none'; document.getElementById('leaguesListCard').style.display = 'block'; }
-    function goToStandingsForActive() { if (activeTournamentId) selectedStandingsId = activeTournamentId; showTab('standings'); }
-    function selectStandingsTournament(id) { selectedStandingsId = id; renderStandings(); }
+    function backToLeagues() {
+      activeTournamentId = null;
+      document.getElementById('leagueDetailCard').style.display = 'none';
+      document.getElementById('leaguesListCard').style.display = 'block';
+    }
+
+    function goToStandingsForActive() {
+      if (activeTournamentId) selectedStandingsId = activeTournamentId;
+      showTab('standings');
+    }
+
+    function selectStandingsTournament(id) {
+      selectedStandingsId = id;
+      renderStandings();
+    }
 
     function renderStandings() {
       const current = tournaments.find(t => t.id === selectedStandingsId) || tournaments[0];
       if (!current) return;
       selectedStandingsId = current.id;
+
       document.getElementById('standingsTitle').textContent = `${current.name} — Standings`;
-      document.getElementById('standingsPills').innerHTML = tournaments.map(t => `<button class="pill-btn ${t.id === current.id ? 'active' : ''}" onclick="selectStandingsTournament('${t.id}')">${t.name.replace(' Peace Tournament', '')}</button>`).join('');
-      document.getElementById('standingsSelect').innerHTML = tournaments.map(t => `<option value="${t.id}" ${t.id === current.id ? 'selected' : ''}>${t.name}</option>`).join('');
-      const rows = current.teams.map(team => ({ team, s: ensureStats(team) })).sort((a, b) => (b.s.pts - a.s.pts) || (b.s.gd - a.s.gd) || a.team.name.localeCompare(b.team.name));
+      document.getElementById('standingsPills').innerHTML = tournaments.map(t => `
+        <button class="pill-btn ${t.id === current.id ? 'active' : ''}" onclick="selectStandingsTournament('${t.id}')">
+          ${t.name.replace(' Peace Tournament', '')}
+        </button>
+      `).join('');
+
+      document.getElementById('standingsSelect').innerHTML = tournaments.map(t => `
+        <option value="${t.id}" ${t.id === current.id ? 'selected' : ''}>${t.name}</option>
+      `).join('');
+
+      const rows = current.teams
+        .map(team => ({ team, s: ensureStats(team) }))
+        .sort((a, b) => (b.s.pts - a.s.pts) || (b.s.gd - a.s.gd) || a.team.name.localeCompare(b.team.name));
+
       const tbody = document.getElementById('standingsBody');
-      if (!rows.length) { tbody.innerHTML = `<tr><td colspan="8" style="color:var(--muted); padding:14px 4px;">No teams in this tournament yet.</td></tr>`; return; }
-      tbody.innerHTML = rows.map(({ team, s }, i) => `
-        <tr>
-          <td><span class="pos ${i === 0 ? 'top1' : i === 1 ? 'top2' : ''}">${i + 1}</span></td>
-          <td><div class="standings-team">${logoImgHtml(team, 'standings-logo')}<strong>${team.name}</strong></div></td>
-          <td class="num">${s.p}</td><td class="num">${s.w}</td><td class="num">${s.d}</td><td class="num">${s.l}</td><td class="num">${s.gd}</td><td class="num"><strong>${s.pts}</strong></td>
-        </tr>`).join('');
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="8" style="color:var(--muted); padding:14px 4px;">No teams in this tournament yet. Open <strong>LEAGUES</strong> → <strong>+ Add Team</strong>.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = rows.map(({ team, s }, i) => {
+        const badgeHtml = team.image
+          ? `<img class="standings-logo" src="${encodeURIComponent(team.image)}" alt="${team.name}" />`
+          : `<span class="standings-code">${team.code || team.name.slice(0, 2).toUpperCase()}</span>`;
+
+        return `
+          <tr>
+            <td><span class="pos ${i === 0 ? 'top1' : i === 1 ? 'top2' : ''}">${i + 1}</span></td>
+            <td>
+              <div class="standings-team">
+                ${badgeHtml}
+                <strong>${team.name}</strong>
+              </div>
+            </td>
+            <td class="num">${s.p}</td>
+            <td class="num">${s.w}</td>
+            <td class="num">${s.d}</td>
+            <td class="num">${s.l}</td>
+            <td class="num">${s.gd}</td>
+            <td class="num"><strong>${s.pts}</strong></td>
+          </tr>
+        `;
+      }).join('');
     }
 
     function openStandingsModal() {
@@ -1359,23 +1446,34 @@
 
     function fillStandingsInputs() {
       const current = tournaments.find(t => t.id === selectedStandingsId);
-      const s = ensureStats(current.teams[Number(document.getElementById('stTeamSelect').value || 0)]);
-      document.getElementById('stP').value = s.p; document.getElementById('stW').value = s.w; document.getElementById('stD').value = s.d;
-      document.getElementById('stL').value = s.l; document.getElementById('stGD').value = s.gd; document.getElementById('stPts').value = s.pts;
+      const idx = Number(document.getElementById('stTeamSelect').value || 0);
+      const s = ensureStats(current.teams[idx]);
+      document.getElementById('stP').value = s.p;
+      document.getElementById('stW').value = s.w;
+      document.getElementById('stD').value = s.d;
+      document.getElementById('stL').value = s.l;
+      document.getElementById('stGD').value = s.gd;
+      document.getElementById('stPts').value = s.pts;
     }
 
     function closeStandingsModal() { document.getElementById('standingsModal').classList.remove('open'); }
 
     function saveStandingsRow() {
       const current = tournaments.find(t => t.id === selectedStandingsId);
-      const team = current?.teams[Number(document.getElementById('stTeamSelect').value || 0)];
+      const idx = Number(document.getElementById('stTeamSelect').value || 0);
+      const team = current?.teams[idx];
       if (!team) return;
       team.stats = {
-        p: Number(document.getElementById('stP').value || 0), w: Number(document.getElementById('stW').value || 0),
-        d: Number(document.getElementById('stD').value || 0), l: Number(document.getElementById('stL').value || 0),
-        gd: Number(document.getElementById('stGD').value || 0), pts: Number(document.getElementById('stPts').value || 0)
+        p: Number(document.getElementById('stP').value || 0),
+        w: Number(document.getElementById('stW').value || 0),
+        d: Number(document.getElementById('stD').value || 0),
+        l: Number(document.getElementById('stL').value || 0),
+        gd: Number(document.getElementById('stGD').value || 0),
+        pts: Number(document.getElementById('stPts').value || 0)
       };
-      saveTournaments(); closeStandingsModal(); renderStandings();
+      saveTournaments();
+      closeStandingsModal();
+      renderStandings();
     }
 
     function openTeamModal() { document.getElementById('teamModal').classList.add('open'); }
@@ -1391,8 +1489,13 @@
       const players = document.getElementById('inTeamPlayers').value.split('\n').map(s => s.trim()).filter(Boolean);
       t.teams.push({ name, code, image, players, stats: { p: 0, w: 0, d: 0, l: 0, gd: 0, pts: 0 } });
       saveTournaments();
-      ['inTeamName', 'inTeamCode', 'inTeamImage', 'inTeamPlayers'].forEach(id => { document.getElementById(id).value = ''; });
-      closeTeamModal(); openTournament(t.id); renderStandings();
+      document.getElementById('inTeamName').value = '';
+      document.getElementById('inTeamCode').value = '';
+      document.getElementById('inTeamImage').value = '';
+      document.getElementById('inTeamPlayers').value = '';
+      closeTeamModal();
+      openTournament(t.id);
+      renderStandings();
     }
 
     function loadTeamIntoScoreboard(tournamentId, teamIndex) {
@@ -1404,13 +1507,14 @@
       document.getElementById('heroTournamentLabel').textContent = `${t.name} • ${t.city}`;
       document.getElementById('homeNameDisplay').textContent = team.name;
       document.getElementById('inHomeName').value = team.name;
-      renderHomeSchedule(); renderLineupsTab(); showTab('home');
+      setBadge('homeBadge', team);
+      renderLineupsTab();
+      showTab('home');
     }
 
-    document.addEventListener('DOMContentLoaded', () => {
+    window.addEventListener('DOMContentLoaded', () => {
       applyFacebookLinks();
       updateUndoButtonState();
-      renderHomeSchedule();
       renderLeagues();
       renderStandings();
       renderLineupsTab();
