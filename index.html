@@ -734,7 +734,7 @@
       { id: 'panaruu-peace', name: 'Panaruu Peace Tournament', city: 'Juba', teams: [], fixtures: [] }
     ];
 
-    const STORAGE_KEY = 'atm_tournaments_v6';
+    const STORAGE_KEY = 'atm_tournaments_v7';
     let tournaments = JSON.parse(localStorage.getItem(STORAGE_KEY)) || DEFAULT_TOURNAMENTS;
     let activeTournamentId = null;
     let selectedStandingsId = tournaments[0]?.id || 'luach-akook-yiew';
