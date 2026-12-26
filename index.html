@@ -294,6 +294,32 @@
     td { padding: 10px 4px; border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
     th.num, td.num { text-align: center; width: 34px; }
 
+    .standings-team {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .standings-logo {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+      flex-shrink: 0;
+    }
+    .standings-code {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--card-light);
+      border: 1.5px solid rgba(255, 255, 255, 0.2);
+      display: inline-grid;
+      place-items: center;
+      font-size: 10px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
     .pos {
       display: inline-grid;
       place-items: center;
@@ -866,18 +892,29 @@
         return;
       }
 
-      tbody.innerHTML = rows.map(({ team, s }, i) => `
-        <tr>
-          <td><span class="pos ${i === 0 ? 'top1' : i === 1 ? 'top2' : ''}">${i + 1}</span></td>
-          <td><strong>${team.name}</strong></td>
-          <td class="num">${s.p}</td>
-          <td class="num">${s.w}</td>
-          <td class="num">${s.d}</td>
-          <td class="num">${s.l}</td>
-          <td class="num">${s.gd}</td>
-          <td class="num"><strong>${s.pts}</strong></td>
-        </tr>
-      `).join('');
+      tbody.innerHTML = rows.map(({ team, s }, i) => {
+        const badgeHtml = team.image
+          ? `<img class="standings-logo" src="${encodeURIComponent(team.image)}" alt="${team.name}" />`
+          : `<span class="standings-code">${team.code || team.name.slice(0, 2).toUpperCase()}</span>`;
+
+        return `
+          <tr>
+            <td><span class="pos ${i === 0 ? 'top1' : i === 1 ? 'top2' : ''}">${i + 1}</span></td>
+            <td>
+              <div class="standings-team">
+                ${badgeHtml}
+                <strong>${team.name}</strong>
+              </div>
+            </td>
+            <td class="num">${s.p}</td>
+            <td class="num">${s.w}</td>
+            <td class="num">${s.d}</td>
+            <td class="num">${s.l}</td>
+            <td class="num">${s.gd}</td>
+            <td class="num"><strong>${s.pts}</strong></td>
+          </tr>
+        `;
+      }).join('');
     }
 
     function openStandingsModal() {
