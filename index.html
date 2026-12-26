@@ -325,12 +325,13 @@
     .p-name {
       font-size: 10px;
       font-weight: 700;
-      background: rgba(0, 0, 0, 0.65);
+      background: rgba(0, 0, 0, 0.55);
       padding: 2px 5px;
       border-radius: 4px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      color: var(--muted);
     }
 
     .roster-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
@@ -342,6 +343,7 @@
       border-bottom: 1px solid rgba(255, 255, 255, 0.06);
       display: flex;
       justify-content: space-between;
+      color: var(--muted);
     }
     .p-num { color: var(--accent); font-weight: 800; margin-right: 6px; }
 
@@ -489,40 +491,40 @@
       <div class="card">
         <h2><span>Match Lineup Formation</span><small style="color:var(--muted);">4-3-3 vs 4-3-3</small></h2>
         <div class="pitch">
-          <div class="pitch-row"><div class="player-node"><div class="jersey home">1</div><div class="p-name">GK Deng</div></div></div>
+          <div class="pitch-row"><div class="player-node"><div class="jersey home">1</div><div class="p-name">GK</div></div></div>
           <div class="pitch-row">
-            <div class="player-node"><div class="jersey home">2</div><div class="p-name">M. Lual</div></div>
-            <div class="player-node"><div class="jersey home">4</div><div class="p-name">A. Garang</div></div>
-            <div class="player-node"><div class="jersey home">5</div><div class="p-name">P. Mabior</div></div>
-            <div class="player-node"><div class="jersey home">3</div><div class="p-name">J. Kuol</div></div>
+            <div class="player-node"><div class="jersey home">2</div><div class="p-name">DEF</div></div>
+            <div class="player-node"><div class="jersey home">4</div><div class="p-name">DEF</div></div>
+            <div class="player-node"><div class="jersey home">5</div><div class="p-name">DEF</div></div>
+            <div class="player-node"><div class="jersey home">3</div><div class="p-name">DEF</div></div>
           </div>
           <div class="pitch-row">
-            <div class="player-node"><div class="jersey home">6</div><div class="p-name">D. Akot</div></div>
-            <div class="player-node"><div class="jersey home">8</div><div class="p-name">S. Mayik</div></div>
-            <div class="player-node"><div class="jersey home">10</div><div class="p-name">E. Wol</div></div>
+            <div class="player-node"><div class="jersey home">6</div><div class="p-name">MID</div></div>
+            <div class="player-node"><div class="jersey home">8</div><div class="p-name">MID</div></div>
+            <div class="player-node"><div class="jersey home">10</div><div class="p-name">MID</div></div>
           </div>
           <div class="pitch-row">
-            <div class="player-node"><div class="jersey home">7</div><div class="p-name">T. Chol</div></div>
-            <div class="player-node"><div class="jersey home">9</div><div class="p-name">M. Atem</div></div>
-            <div class="player-node"><div class="jersey home">11</div><div class="p-name">K. Bol</div></div>
+            <div class="player-node"><div class="jersey home">7</div><div class="p-name">FWD</div></div>
+            <div class="player-node"><div class="jersey home">9</div><div class="p-name">FWD</div></div>
+            <div class="player-node"><div class="jersey home">11</div><div class="p-name">FWD</div></div>
           </div>
           <div class="pitch-row" style="margin-top:14px;">
-            <div class="player-node"><div class="jersey away">11</div><div class="p-name">R. Gai</div></div>
-            <div class="player-node"><div class="jersey away">9</div><div class="p-name">J. Maker</div></div>
-            <div class="player-node"><div class="jersey away">7</div><div class="p-name">A. Dut</div></div>
+            <div class="player-node"><div class="jersey away">11</div><div class="p-name">FWD</div></div>
+            <div class="player-node"><div class="jersey away">9</div><div class="p-name">FWD</div></div>
+            <div class="player-node"><div class="jersey away">7</div><div class="p-name">FWD</div></div>
           </div>
           <div class="pitch-row">
-            <div class="player-node"><div class="jersey away">10</div><div class="p-name">W. Majok</div></div>
-            <div class="player-node"><div class="jersey away">8</div><div class="p-name">C. Lado</div></div>
-            <div class="player-node"><div class="jersey away">6</div><div class="p-name">G. Jok</div></div>
+            <div class="player-node"><div class="jersey away">10</div><div class="p-name">MID</div></div>
+            <div class="player-node"><div class="jersey away">8</div><div class="p-name">MID</div></div>
+            <div class="player-node"><div class="jersey away">6</div><div class="p-name">MID</div></div>
           </div>
           <div class="pitch-row">
-            <div class="player-node"><div class="jersey away">3</div><div class="p-name">N. Koang</div></div>
-            <div class="player-node"><div class="jersey away">5</div><div class="p-name">B. Riak</div></div>
-            <div class="player-node"><div class="jersey away">4</div><div class="p-name">I. Malek</div></div>
-            <div class="player-node"><div class="jersey away">2</div><div class="p-name">S. Tong</div></div>
+            <div class="player-node"><div class="jersey away">3</div><div class="p-name">DEF</div></div>
+            <div class="player-node"><div class="jersey away">5</div><div class="p-name">DEF</div></div>
+            <div class="player-node"><div class="jersey away">4</div><div class="p-name">DEF</div></div>
+            <div class="player-node"><div class="jersey away">2</div><div class="p-name">DEF</div></div>
           </div>
-          <div class="pitch-row"><div class="player-node"><div class="jersey away">1</div><div class="p-name">GK Thon</div></div></div>
+          <div class="pitch-row"><div class="player-node"><div class="jersey away">1</div><div class="p-name">GK</div></div></div>
         </div>
       </div>
 
@@ -530,33 +532,33 @@
         <div class="card">
           <h2 style="color:#60a5fa;">Alier Geng — Squad List</h2>
           <ul class="roster-list">
-            <li><span><span class="p-num">1</span>Deng (GK)</span><span>Starter</span></li>
-            <li><span><span class="p-num">2</span>M. Lual</span><span>DEF</span></li>
-            <li><span><span class="p-num">4</span>A. Garang (C)</span><span>DEF</span></li>
-            <li><span><span class="p-num">5</span>P. Mabior</span><span>DEF</span></li>
-            <li><span><span class="p-num">3</span>J. Kuol</span><span>DEF</span></li>
-            <li><span><span class="p-num">6</span>D. Akot</span><span>MID</span></li>
-            <li><span><span class="p-num">8</span>S. Mayik</span><span>MID</span></li>
-            <li><span><span class="p-num">10</span>E. Wol</span><span>MID</span></li>
-            <li><span><span class="p-num">7</span>T. Chol</span><span>FWD</span></li>
-            <li><span><span class="p-num">9</span>M. Atem</span><span>FWD</span></li>
-            <li><span><span class="p-num">11</span>K. Bol</span><span>FWD</span></li>
+            <li><span><span class="p-num">1</span>—</span><span>GK</span></li>
+            <li><span><span class="p-num">2</span>—</span><span>DEF</span></li>
+            <li><span><span class="p-num">4</span>—</span><span>DEF</span></li>
+            <li><span><span class="p-num">5</span>—</span><span>DEF</span></li>
+            <li><span><span class="p-num">3</span>—</span><span>DEF</span></li>
+            <li><span><span class="p-num">6</span>—</span><span>MID</span></li>
+            <li><span><span class="p-num">8</span>—</span><span>MID</span></li>
+            <li><span><span class="p-num">10</span>—</span><span>MID</span></li>
+            <li><span><span class="p-num">7</span>—</span><span>FWD</span></li>
+            <li><span><span class="p-num">9</span>—</span><span>FWD</span></li>
+            <li><span><span class="p-num">11</span>—</span><span>FWD</span></li>
           </ul>
         </div>
         <div class="card">
           <h2 style="color:#f87171;">Ric — Squad List</h2>
           <ul class="roster-list">
-            <li><span><span class="p-num">1</span>Thon (GK)</span><span>Starter</span></li>
-            <li><span><span class="p-num">2</span>S. Tong</span><span>DEF</span></li>
-            <li><span><span class="p-num">4</span>I. Malek</span><span>DEF</span></li>
-            <li><span><span class="p-num">5</span>B. Riak (C)</span><span>DEF</span></li>
-            <li><span><span class="p-num">3</span>N. Koang</span><span>DEF</span></li>
-            <li><span><span class="p-num">6</span>G. Jok</span><span>MID</span></li>
-            <li><span><span class="p-num">8</span>C. Lado</span><span>MID</span></li>
-            <li><span><span class="p-num">10</span>W. Majok</span><span>MID</span></li>
-            <li><span><span class="p-num">7</span>A. Dut</span><span>FWD</span></li>
-            <li><span><span class="p-num">9</span>J. Maker</span><span>FWD</span></li>
-            <li><span><span class="p-num">11</span>R. Gai</span><span>FWD</span></li>
+            <li><span><span class="p-num">1</span>—</span><span>GK</span></li>
+            <li><span><span class="p-num">2</span>—</span><span>DEF</span></li>
+            <li><span><span class="p-num">4</span>—</span><span>DEF</span></li>
+            <li><span><span class="p-num">5</span>—</span><span>DEF</span></li>
+            <li><span><span class="p-num">3</span>—</span><span>DEF</span></li>
+            <li><span><span class="p-num">6</span>—</span><span>MID</span></li>
+            <li><span><span class="p-num">8</span>—</span><span>MID</span></li>
+            <li><span><span class="p-num">10</span>—</span><span>MID</span></li>
+            <li><span><span class="p-num">7</span>—</span><span>FWD</span></li>
+            <li><span><span class="p-num">9</span>—</span><span>FWD</span></li>
+            <li><span><span class="p-num">11</span>—</span><span>FWD</span></li>
           </ul>
         </div>
       </div>
@@ -636,7 +638,7 @@
       <h3>Add Team to Tournament</h3>
       <label>Team Name</label><input id="inTeamName" type="text" placeholder="e.g. Alier Geng" />
       <label>Short Code (2-3 letters)</label><input id="inTeamCode" type="text" placeholder="e.g. AG" maxlength="3" />
-      <label>Players (comma separated)</label><input id="inTeamPlayers" type="text" placeholder="1 Deng, 2 M. Lual, 9 M. Atem" />
+      <label>Players (comma separated)</label><input id="inTeamPlayers" type="text" placeholder="Optional player names" />
       <div class="modal-actions">
         <button class="btn-outline" onclick="closeTeamModal()">Cancel</button>
         <button class="btn-save" onclick="saveTournamentTeam()">Save Team</button>
@@ -657,30 +659,12 @@
 
     const DEFAULT_TOURNAMENTS = [
       {
-        id: 'sspl-2026-2027',
-        name: 'South Sudan Premier League',
-        city: 'South Sudan • 2026/2027',
-        teams: [
-          { name: 'Al Ghazala Wau', code: 'AGW', players: [] },
-          { name: 'Al Hilal Wau', code: 'AHW', players: [] },
-          { name: 'Atlabara', code: 'ATL', players: [] },
-          { name: 'El Merriekh B...', code: 'EMB', players: [] },
-          { name: 'Holy Family', code: 'HF', players: [] },
-          { name: 'Jamus', code: 'JAM', players: [] },
-          { name: 'Kator', code: 'KAT', players: [] }
-        ],
-        fixtures: [
-          { home: 'Al Ghazala Wau', away: 'Al Hilal Wau', time: '27 Dec' },
-          { home: 'Atlabara', away: 'Jamus', time: '28 Dec' }
-        ]
-      },
-      {
         id: 'luach-akook-yiew',
         name: 'Luach Akook Yiew Peace Tournament',
         city: 'Juba',
         teams: [
-          { name: 'Alier Geng', code: 'AG', players: ['1 Deng (GK)', '2 M. Lual', '4 A. Garang (C)', '5 P. Mabior', '9 M. Atem'] },
-          { name: 'Ric', code: 'RC', players: ['1 Thon (GK)', '2 S. Tong', '5 B. Riak (C)', '9 J. Maker', '11 R. Gai'] }
+          { name: 'Alier Geng', code: 'AG', players: [] },
+          { name: 'Ric', code: 'RC', players: [] }
         ],
         fixtures: [{ home: 'Alier Geng', away: 'Ric', time: '3:00 PM • 26 Dec' }]
       },
@@ -688,23 +672,19 @@
         id: 'padang-peace',
         name: 'Padang Peace Tournament',
         city: 'Juba',
-        teams: [
-          { name: 'Padang United', code: 'PU', players: ['1 Bol', '4 Deng', '10 Majok'] },
-          { name: 'Juba Stars', code: 'JS', players: ['1 Kuol', '7 Chol', '9 Garang'] }
-        ],
-        fixtures: [{ home: 'Padang United', away: 'Juba Stars', time: 'TBA' }]
+        teams: [],
+        fixtures: []
       },
-      { id: 'mundri-1', name: 'Mundri Premier League 1st-Division', city: 'Mundri', teams: [], fixtures: [] },
-      { id: 'mundri-2', name: 'Mundri Premier League 2nd-Division', city: 'Mundri', teams: [], fixtures: [] },
-      { id: 'rumbek-1', name: 'Rumbek Premier League', city: 'Rumbek', teams: [], fixtures: [] },
-      { id: 'rumbek-2', name: 'Rumbek Second Division', city: 'Rumbek', teams: [], fixtures: [] },
-      { id: 'rumbek-3', name: 'Rumbek Third Division', city: 'Rumbek', teams: [], fixtures: [] },
-      { id: 'pakam-unity', name: 'Pakam Unity Tournament', city: 'Juba', teams: [], fixtures: [] },
-      { id: 'panaruu-peace', name: 'Panaruu Peace Tournament', city: 'Juba', teams: [], fixtures: [] },
-      { id: 'collo-kingdom', name: 'Collo Kingdom Football Tournament', city: 'Juba', teams: [], fixtures: [] }
+      {
+        id: 'panaruu-peace',
+        name: 'Panaruu Peace Tournament',
+        city: 'Juba',
+        teams: [],
+        fixtures: []
+      }
     ];
 
-    const STORAGE_KEY = 'atm_tournaments_v2';
+    const STORAGE_KEY = 'atm_tournaments_v3';
     let tournaments = JSON.parse(localStorage.getItem(STORAGE_KEY)) || DEFAULT_TOURNAMENTS;
     let activeTournamentId = null;
 
