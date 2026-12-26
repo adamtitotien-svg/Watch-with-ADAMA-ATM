@@ -731,10 +731,23 @@
         fixtures: [{ home: 'Alier Geng', away: 'Ric Football', time: '3:00 PM • 26 Dec' }]
       },
       { id: 'padang-peace', name: 'Padang Peace Tournament', city: 'Juba', teams: [], fixtures: [] },
-      { id: 'panaruu-peace', name: 'Panaruu Peace Tournament', city: 'Juba', teams: [], fixtures: [] }
+      {
+        id: 'panaruu-peace',
+        name: 'Panaruu Peace Tournament',
+        city: 'Juba',
+        teams: [
+          { name: 'Panaruu Team 1', code: 'P1', image: 'PANARUU TEAM 1.jpg', players: [], stats: { p: 0, w: 0, d: 0, l: 0, gd: 0, pts: 0 } },
+          { name: 'Panaruu Team 2', code: 'P2', image: 'PANARUU TEAM 2.jpg', players: [], stats: { p: 0, w: 0, d: 0, l: 0, gd: 0, pts: 0 } },
+          { name: 'Panaruu Team 3', code: 'P3', image: 'PANARUU TEAM 3.jpg', players: [], stats: { p: 0, w: 0, d: 0, l: 0, gd: 0, pts: 0 } },
+          { name: 'Panaruu Team 4', code: 'P4', image: 'PANARUU TEAM 4.jpg', players: [], stats: { p: 0, w: 0, d: 0, l: 0, gd: 0, pts: 0 } },
+          { name: 'Panaruu Team 5', code: 'P5', image: 'PANARUU TEAM 5.jpg', players: [], stats: { p: 0, w: 0, d: 0, l: 0, gd: 0, pts: 0 } },
+          { name: 'Panaruu Team 6', code: 'P6', image: 'PANARUU TEAM 6.jpg', players: [], stats: { p: 0, w: 0, d: 0, l: 0, gd: 0, pts: 0 } }
+        ],
+        fixtures: []
+      }
     ];
 
-    const STORAGE_KEY = 'atm_tournaments_v7';
+    const STORAGE_KEY = 'atm_tournaments_v8';
     let tournaments = JSON.parse(localStorage.getItem(STORAGE_KEY)) || DEFAULT_TOURNAMENTS;
     let activeTournamentId = null;
     let selectedStandingsId = tournaments[0]?.id || 'luach-akook-yiew';
