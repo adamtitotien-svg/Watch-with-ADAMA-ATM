@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
   <title>Watch with ADAMA ATM — Live Scores & Lineups</title>
   <style>
     :root {
@@ -507,7 +508,7 @@
         </div>
       </div>
       <div class="header-actions">
-        <a class="fb-btn" data-fb-link href="https://facebook.com/YOUR_PAGE_HERE" target="_blank" rel="noopener">f Watch Live</a>
+        <a class="fb-btn" data-fb-link href="https://www.facebook.com/profile.php?id=61597806163542" target="_blank" rel="noopener">f Watch Live</a>
         <button class="gear-btn" onclick="openAdmin()" title="Update Live Score">⚙️</button>
       </div>
     </div>
@@ -537,7 +538,7 @@
         </div>
         <div id="todayMatchesList"></div>
         <div class="hero-actions">
-          <a class="fb-btn" data-fb-link href="https://facebook.com/YOUR_PAGE_HERE" target="_blank" rel="noopener">📺 Watch on Facebook Live</a>
+          <a class="fb-btn" data-fb-link href="https://www.facebook.com/profile.php?id=61597806163542" target="_blank" rel="noopener">📺 Watch on Facebook Live</a>
           <button class="btn-outline" onclick="showTab('lineups')">View Lineups & Players</button>
         </div>
       </div>
@@ -741,7 +742,7 @@
   </nav>
 
   <script>
-    const FACEBOOK_URL = 'https://facebook.com/YOUR_PAGE_HERE';
+    const FACEBOOK_URL = 'https://www.facebook.com/profile.php?id=61597806163542';
     const PUBLIC_SCORES_URL = './scores.json';
     const SCORE_DISPATCH_URL = '';
     const POSITIONS = ['GK', 'DEF', 'DEF', 'DEF', 'DEF', 'MID', 'MID', 'MID', 'FWD', 'FWD', 'FWD'];
@@ -1386,7 +1387,7 @@
       renderHomeSchedule(); renderLineupsTab(); showTab('home');
     }
 
-    window.addEventListener('DOMContentLoaded', () => {
+    document.addEventListener('DOMContentLoaded', () => {
       applyFacebookLinks();
       updateUndoButtonState();
       renderHomeSchedule();
