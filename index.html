@@ -515,14 +515,14 @@
         <div class="section-label">Today • Opening Day (26 Dec 2026)</div>
         <div class="match-meta">
           <span id="heroTournamentLabel">Luach Akook Yiew Peace Tournament • Juba</span>
-          <span class="live-badge"><span class="live-dot"></span> <span id="statusText">UPCOMING</span></span>
+          <span class="live-badge"><span class="live-dot"></span> <span id="statusText">LIVE</span></span>
         </div>
         <div style="display:none;">
           <span id="homeNameDisplay">Alier Geng</span>
           <span id="homeScoreDisplay">0</span>
           <span id="awayNameDisplay">Ric Football</span>
           <span id="awayScoreDisplay">0</span>
-          <span id="minuteDisplay"></span>
+          <span id="minuteDisplay">1'</span>
           <span id="matchTimeDisplay">3:00 PM CAT • 26 Dec 2026</span>
         </div>
         <div id="todayMatchesList"></div>
@@ -639,8 +639,8 @@
       <select id="inAwaySelect" onchange="syncAwayTeamName()"></select>
       <input id="inAwayName" type="text" value="Ric Football" style="margin-top:6px;" />
       <label>Away Score</label><input id="inAwayScore" type="number" min="0" value="0" />
-      <label>Status (e.g. UPCOMING, LIVE, FT)</label><input id="inStatus" type="text" value="UPCOMING" />
-      <label>Minute (e.g. 67', 90+2', or leave blank for FT)</label><input id="inMinute" type="text" placeholder="e.g. 67'" />
+      <label>Status (e.g. UPCOMING, LIVE, FT)</label><input id="inStatus" type="text" value="LIVE" />
+      <label>Minute (e.g. 67', 90+2', or leave blank for FT)</label><input id="inMinute" type="text" value="1'" placeholder="e.g. 67'" />
       <label>Match Time / Note</label><input id="inTime" type="text" value="3:00 PM CAT • 26 Dec 2026" />
       <label class="checkbox-row">
         <input id="inUpdateStandings" type="checkbox" checked />
@@ -744,8 +744,8 @@
         homeName: 'Alier Geng',
         awayName: 'Ric Football',
         time: '3:00 PM CAT',
-        status: 'UPCOMING',
-        minute: ''
+        status: 'LIVE',
+        minute: "1'"
       }
     ];
 
@@ -854,7 +854,7 @@
       const todayEl = document.getElementById('todayMatchesList');
       const liveHomeScore = document.getElementById('homeScoreDisplay')?.textContent ?? '0';
       const liveAwayScore = document.getElementById('awayScoreDisplay')?.textContent ?? '0';
-      const liveStatus = document.getElementById('statusText')?.textContent || 'UPCOMING';
+      const liveStatus = document.getElementById('statusText')?.textContent || 'LIVE';
       const liveMinute = document.getElementById('minuteDisplay')?.textContent || '';
       const heroBadgeLabel = formatMatchClock(liveStatus, liveMinute);
       const statusEl = document.getElementById('statusText');
@@ -957,7 +957,7 @@
       if (sb.homeName) activeHomeTeamName = sb.homeName;
       if (sb.awayName) activeAwayTeamName = sb.awayName;
 
-      const rawStatus = sb.status || 'UPCOMING';
+      const rawStatus = sb.status || 'LIVE';
       const rawMinute = sb.minute || '';
 
       document.getElementById('heroTournamentLabel').textContent = sb.tournamentLabel || `${t?.name || 'Tournament'} • ${t?.city || 'Juba'}`;
