@@ -199,10 +199,6 @@
       cursor: pointer;
       text-decoration: none;
     }
-    .btn-outline:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
 
     .card {
       background: var(--card);
@@ -415,7 +411,7 @@
       border-radius: 14px;
       padding: 18px;
       width: 100%;
-      max-width: 460px;
+      max-width: 440px;
       max-height: 90vh;
       overflow-y: auto;
     }
@@ -428,7 +424,6 @@
       border: 1px solid rgba(255, 255, 255, 0.16);
       background: var(--card-light);
       color: #fff;
-      font-size: 12px;
     }
     .checkbox-row {
       display: flex;
@@ -441,17 +436,6 @@
     .checkbox-row input { width: auto; margin: 0; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
-    .sync-box {
-      margin-top: 14px;
-      padding-top: 12px;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-    }
-    .sync-status {
-      font-size: 11px;
-      color: var(--accent);
-      margin-top: 6px;
-      min-height: 15px;
-    }
     .btn-save {
       background: var(--green-mid);
       color: #fff;
@@ -656,28 +640,9 @@
         <input id="inUpdateStandings" type="checkbox" checked />
         <span>Automatically update Standings (P, W, D, L, GD, Pts)</span>
       </label>
-      <label class="checkbox-row">
-        <input id="inAutoPublish" type="checkbox" checked />
-        <span>Auto-publish scores.json via SCORE_DISPATCH_URL</span>
-      </label>
       <div class="modal-actions">
-        <button id="btnResetZero" class="btn-outline" type="button" onclick="resetStandingsToZero()">Reset 0-0</button>
-        <button id="btnUndoMatch" class="btn-outline" type="button" onclick="undoLastMatch()" disabled>Undo Last Match</button>
-        <button class="btn-outline" type="button" onclick="closeAdmin()">Cancel</button>
-        <button class="btn-save" type="button" onclick="saveScore()">Update</button>
-      </div>
-
-      <div class="sync-box">
-        <h3>Share With Visitors (scores.json)</h3>
-        <label>Snapshot JSON (paste to Import or copy from Export)</label>
-        <textarea id="syncJsonArea" rows="5" placeholder='{"scoreboard":{...},"tournaments":[...]}'></textarea>
-        <div class="modal-actions">
-          <button class="btn-outline" type="button" onclick="publishScoresToGitHub(true)">Publish to GitHub</button>
-          <button class="btn-outline" type="button" onclick="exportScoresJson(false)">Copy JSON</button>
-          <button class="btn-outline" type="button" onclick="exportScoresJson(true)">Download scores.json</button>
-          <button class="btn-save" type="button" onclick="importScoresJson()">Import JSON</button>
-        </div>
-        <div id="syncStatus" class="sync-status"></div>
+        <button class="btn-outline" onclick="closeAdmin()">Cancel</button>
+        <button class="btn-save" onclick="saveScore()">Update</button>
       </div>
     </div>
   </div>
@@ -694,8 +659,8 @@
       <select id="luAwaySelect" onchange="loadLineupTextarea('away')"></select>
       <textarea id="luAwayPlayers" rows="6" placeholder="1 Chol (GK)&#10;2 A. Deng&#10;..."></textarea>
       <div class="modal-actions">
-        <button class="btn-outline" type="button" onclick="closeLineupModal()">Cancel</button>
-        <button class="btn-save" type="button" onclick="saveLineups()">Save Lineups</button>
+        <button class="btn-outline" onclick="closeLineupModal()">Cancel</button>
+        <button class="btn-save" onclick="saveLineups()">Save Lineups</button>
       </div>
     </div>
   </div>
@@ -708,8 +673,8 @@
       <label>Image Filename (optional)</label><input id="inTeamImage" type="text" placeholder="e.g. ALIER GENG.jpg" />
       <label>Players (one per line, optional)</label><textarea id="inTeamPlayers" rows="4" placeholder="1 Deng (GK)&#10;9 M. Atem"></textarea>
       <div class="modal-actions">
-        <button class="btn-outline" type="button" onclick="closeTeamModal()">Cancel</button>
-        <button class="btn-save" type="button" onclick="saveTournamentTeam()">Save Team</button>
+        <button class="btn-outline" onclick="closeTeamModal()">Cancel</button>
+        <button class="btn-save" onclick="saveTournamentTeam()">Save Team</button>
       </div>
     </div>
   </div>
@@ -728,8 +693,8 @@
         <div><label>Pts</label><input id="stPts" type="number" min="0" value="0" /></div>
       </div>
       <div class="modal-actions">
-        <button class="btn-outline" type="button" onclick="closeStandingsModal()">Cancel</button>
-        <button class="btn-save" type="button" onclick="saveStandingsRow()">Save Row</button>
+        <button class="btn-outline" onclick="closeStandingsModal()">Cancel</button>
+        <button class="btn-save" onclick="saveStandingsRow()">Save Row</button>
       </div>
     </div>
   </div>
@@ -743,8 +708,6 @@
 
   <script>
     const FACEBOOK_URL = 'https://facebook.com/YOUR_PAGE_HERE';
-    const PUBLIC_SCORES_URL = './scores.json';
-    const SCORE_DISPATCH_URL = ''; // Set your Worker/proxy URL here
     const POSITIONS = ['GK', 'DEF', 'DEF', 'DEF', 'DEF', 'MID', 'MID', 'MID', 'FWD', 'FWD', 'FWD'];
     const NUMBERS = ['1', '2', '4', '5', '3', '6', '8', '10', '7', '9', '11'];
 
@@ -798,11 +761,8 @@
       }
     ];
 
-    const STORAGE_KEY = 'atm_tournaments_v11';
-    const MATCH_HISTORY_KEY = 'atm_match_history_v11';
-
+    const STORAGE_KEY = 'atm_tournaments_v10';
     let tournaments = JSON.parse(localStorage.getItem(STORAGE_KEY)) || DEFAULT_TOURNAMENTS;
-    let matchHistory = JSON.parse(localStorage.getItem(MATCH_HISTORY_KEY)) || [];
     let activeTournamentId = null;
     let selectedStandingsId = tournaments[0]?.id || 'luach-akook-yiew';
     let activeMatchTournamentId = tournaments[0]?.id || 'luach-akook-yiew';
@@ -818,167 +778,8 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(tournaments));
     }
 
-    function saveMatchHistory() {
-      localStorage.setItem(MATCH_HISTORY_KEY, JSON.stringify(matchHistory.slice(-15)));
-    }
-
-    function updateUndoButtonState() {
-      const btn = document.getElementById('btnUndoMatch');
-      if (!btn) return;
-      btn.disabled = matchHistory.length === 0;
-      btn.title = matchHistory.length
-        ? `Undo ${matchHistory[matchHistory.length - 1].label}`
-        : 'No match updates to undo';
-    }
-
     function applyFacebookLinks() {
       document.querySelectorAll('[data-fb-link]').forEach(el => { el.href = FACEBOOK_URL; });
-    }
-
-    function buildSnapshotPayload() {
-      return {
-        version: STORAGE_KEY,
-        updatedAt: new Date().toISOString(),
-        scoreboard: {
-          tournamentId: activeMatchTournamentId,
-          tournamentLabel: document.getElementById('heroTournamentLabel').textContent,
-          homeName: document.getElementById('homeNameDisplay').textContent,
-          homeScore: Number(document.getElementById('homeScoreDisplay').textContent || 0),
-          awayName: document.getElementById('awayNameDisplay').textContent,
-          awayScore: Number(document.getElementById('awayScoreDisplay').textContent || 0),
-          status: document.getElementById('statusText').textContent,
-          time: document.getElementById('matchTimeDisplay').textContent
-        },
-        tournaments
-      };
-    }
-
-    async function publishScoresToGitHub(showStatus = false) {
-      const status = document.getElementById('syncStatus');
-      const payload = buildSnapshotPayload();
-      document.getElementById('syncJsonArea').value = JSON.stringify(payload, null, 2);
-
-      if (!SCORE_DISPATCH_URL) {
-        if (showStatus && status) {
-          status.textContent = 'Set SCORE_DISPATCH_URL first, or download scores.json manually.';
-        }
-        return false;
-      }
-
-      try {
-        const res = await fetch(SCORE_DISPATCH_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            event_type: 'update-scores',
-            client_payload: payload
-          })
-        });
-        if (!res.ok) throw new Error(`Dispatch failed (${res.status})`);
-        if (status) status.textContent = 'Published to GitHub Actions (scores.json updating).';
-        return true;
-      } catch (err) {
-        if (status) status.textContent = `Auto-publish failed: ${err.message}`;
-        return false;
-      }
-    }
-
-    function applySnapshotPayload(payload, persistLocal = true) {
-      if (!payload || !Array.isArray(payload.tournaments)) {
-        throw new Error('Invalid snapshot format: missing tournaments array.');
-      }
-
-      tournaments = payload.tournaments;
-      if (persistLocal) saveTournaments();
-
-      const sb = payload.scoreboard || {};
-      const t = tournaments.find(item => item.id === sb.tournamentId) || tournaments[0];
-      activeMatchTournamentId = t?.id || 'luach-akook-yiew';
-      selectedStandingsId = activeMatchTournamentId;
-
-      if (sb.homeName) activeHomeTeamName = sb.homeName;
-      if (sb.awayName) activeAwayTeamName = sb.awayName;
-
-      document.getElementById('heroTournamentLabel').textContent =
-        sb.tournamentLabel || `${t?.name || 'Tournament'} • ${t?.city || 'Juba'}`;
-      document.getElementById('homeNameDisplay').textContent = activeHomeTeamName;
-      document.getElementById('homeScoreDisplay').textContent = String(sb.homeScore ?? 0);
-      document.getElementById('awayNameDisplay').textContent = activeAwayTeamName;
-      document.getElementById('awayScoreDisplay').textContent = String(sb.awayScore ?? 0);
-      document.getElementById('statusText').textContent = sb.status || 'LIVE';
-      document.getElementById('matchTimeDisplay').textContent = sb.time || '3:00 PM • 26 Dec 2026';
-
-      document.getElementById('inHomeName').value = activeHomeTeamName;
-      document.getElementById('inHomeScore').value = String(sb.homeScore ?? 0);
-      document.getElementById('inAwayName').value = activeAwayTeamName;
-      document.getElementById('inAwayScore').value = String(sb.awayScore ?? 0);
-      document.getElementById('inStatus').value = sb.status || 'LIVE';
-      document.getElementById('inTime').value = sb.time || '3:00 PM • 26 Dec 2026';
-
-      const hMatch = t?.teams.find(team => team.name.toLowerCase() === activeHomeTeamName.toLowerCase());
-      const aMatch = t?.teams.find(team => team.name.toLowerCase() === activeAwayTeamName.toLowerCase());
-      setBadge('homeBadge', hMatch || { name: activeHomeTeamName });
-      setBadge('awayBadge', aMatch || { name: activeAwayTeamName });
-
-      renderLeagues();
-      renderStandings();
-      renderLineupsTab();
-      populateAdminTeamSelects();
-    }
-
-    async function exportScoresJson(downloadFile) {
-      const json = JSON.stringify(buildSnapshotPayload(), null, 2);
-      const area = document.getElementById('syncJsonArea');
-      const status = document.getElementById('syncStatus');
-      area.value = json;
-
-      if (downloadFile) {
-        const blob = new Blob([json], { type: 'application/json' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'scores.json';
-        a.click();
-        URL.revokeObjectURL(url);
-        status.textContent = 'Downloaded scores.json. Commit it to your repo root for all visitors.';
-        return;
-      }
-
-      try {
-        await navigator.clipboard.writeText(json);
-        status.textContent = 'Copied JSON snapshot to clipboard.';
-      } catch {
-        status.textContent = 'JSON placed in box above — copy and save as scores.json.';
-      }
-    }
-
-    function importScoresJson() {
-      const status = document.getElementById('syncStatus');
-      try {
-        const parsed = JSON.parse(document.getElementById('syncJsonArea').value);
-        applySnapshotPayload(parsed, true);
-        status.textContent = 'Imported snapshot and updated local scores & standings.';
-      } catch (err) {
-        status.textContent = `Import failed: ${err.message}`;
-      }
-    }
-
-    async function loadPublicScoresJson() {
-      try {
-        const res = await fetch(`${PUBLIC_SCORES_URL}?t=${Date.now()}`, { cache: 'no-store' });
-        if (!res.ok) return;
-        const remote = await res.json();
-        if (!remote?.updatedAt) return;
-
-        const localCached = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
-        const localUpdatedAt = localStorage.getItem(`${STORAGE_KEY}_remote_ts`);
-        if (!localCached || localUpdatedAt !== remote.updatedAt) {
-          applySnapshotPayload(remote, true);
-          localStorage.setItem(`${STORAGE_KEY}_remote_ts`, remote.updatedAt);
-        }
-      } catch {
-        // Offline or no scores.json published yet; continue with localStorage defaults.
-      }
     }
 
     function showTab(id) {
@@ -1007,8 +808,6 @@
       const tSel = document.getElementById('inTournamentSelect');
       tSel.innerHTML = tournaments.map(t => `<option value="${t.id}" ${t.id === activeMatchTournamentId ? 'selected' : ''}>${t.name}</option>`).join('');
       populateAdminTeamSelects();
-      updateUndoButtonState();
-      document.getElementById('syncStatus').textContent = '';
       document.getElementById('adminModal').classList.add('open');
     }
 
@@ -1067,7 +866,7 @@
       return true;
     }
 
-    async function saveScore() {
+    function saveScore() {
       const tId = document.getElementById('inTournamentSelect').value;
       const tournament = tournaments.find(item => item.id === tId) || tournaments[0];
       activeMatchTournamentId = tournament.id;
@@ -1077,29 +876,6 @@
       const awayName = document.getElementById('inAwayName').value.trim() || 'Away';
       const homeScore = Number(document.getElementById('inHomeScore').value || 0);
       const awayScore = Number(document.getElementById('inAwayScore').value || 0);
-      const didSyncStandings = document.getElementById('inUpdateStandings').checked;
-      const shouldPublish = document.getElementById('inAutoPublish').checked;
-
-      if (didSyncStandings) {
-        matchHistory.push({
-          label: `${homeName} ${homeScore}-${awayScore} ${awayName}`,
-          tournamentId: tournament.id,
-          previousTournaments: JSON.parse(JSON.stringify(tournaments)),
-          previousScoreboard: {
-            tournamentLabel: document.getElementById('heroTournamentLabel').textContent,
-            homeName: document.getElementById('homeNameDisplay').textContent,
-            homeScore: document.getElementById('homeScoreDisplay').textContent,
-            awayName: document.getElementById('awayNameDisplay').textContent,
-            awayScore: document.getElementById('awayScoreDisplay').textContent,
-            status: document.getElementById('statusText').textContent,
-            time: document.getElementById('matchTimeDisplay').textContent,
-            activeMatchTournamentId,
-            activeHomeTeamName,
-            activeAwayTeamName
-          }
-        });
-        saveMatchHistory();
-      }
 
       activeHomeTeamName = homeName;
       activeAwayTeamName = awayName;
@@ -1117,76 +893,14 @@
       setBadge('homeBadge', hMatch || { name: homeName });
       setBadge('awayBadge', aMatch || { name: awayName });
 
-      if (didSyncStandings) {
+      if (document.getElementById('inUpdateStandings').checked) {
         applyMatchToStandings(tournament, homeName, homeScore, awayName, awayScore);
       }
 
       saveTournaments();
       renderStandings();
       renderLineupsTab();
-      updateUndoButtonState();
-
-      if (shouldPublish && SCORE_DISPATCH_URL) {
-        await publishScoresToGitHub(true);
-      }
-
       closeAdmin();
-    }
-
-    function undoLastMatch() {
-      const last = matchHistory.pop();
-      if (!last) return;
-
-      tournaments = last.previousTournaments;
-      saveTournaments();
-      saveMatchHistory();
-
-      const prev = last.previousScoreboard;
-      activeMatchTournamentId = prev.activeMatchTournamentId;
-      activeHomeTeamName = prev.activeHomeTeamName;
-      activeAwayTeamName = prev.activeAwayTeamName;
-      selectedStandingsId = last.tournamentId || tournaments[0]?.id;
-
-      document.getElementById('heroTournamentLabel').textContent = prev.tournamentLabel;
-      document.getElementById('homeNameDisplay').textContent = prev.homeName;
-      document.getElementById('homeScoreDisplay').textContent = prev.homeScore;
-      document.getElementById('awayNameDisplay').textContent = prev.awayName;
-      document.getElementById('awayScoreDisplay').textContent = prev.awayScore;
-      document.getElementById('statusText').textContent = prev.status;
-      document.getElementById('matchTimeDisplay').textContent = prev.time;
-
-      const t = tournaments.find(item => item.id === activeMatchTournamentId) || tournaments[0];
-      const hMatch = t?.teams.find(team => team.name.toLowerCase() === prev.homeName.toLowerCase());
-      const aMatch = t?.teams.find(team => team.name.toLowerCase() === prev.awayName.toLowerCase());
-      setBadge('homeBadge', hMatch || { name: prev.homeName });
-      setBadge('awayBadge', aMatch || { name: prev.awayName });
-
-      renderStandings();
-      renderLineupsTab();
-      updateUndoButtonState();
-      closeAdmin();
-    }
-
-    function resetStandingsToZero() {
-      tournaments.forEach(t => {
-        t.teams.forEach(team => {
-          team.stats = { p: 0, w: 0, d: 0, l: 0, gd: 0, pts: 0 };
-        });
-      });
-
-      matchHistory = [];
-      saveTournaments();
-      saveMatchHistory();
-
-      document.getElementById('homeScoreDisplay').textContent = '0';
-      document.getElementById('awayScoreDisplay').textContent = '0';
-      document.getElementById('inHomeScore').value = '0';
-      document.getElementById('inAwayScore').value = '0';
-      document.getElementById('syncStatus').textContent = 'Standings and scoreboard reset to 0-0.';
-
-      updateUndoButtonState();
-      renderStandings();
-      renderLineupsTab();
     }
 
     function parsePlayerLine(line, index) {
@@ -1514,11 +1228,9 @@
 
     window.addEventListener('DOMContentLoaded', () => {
       applyFacebookLinks();
-      updateUndoButtonState();
       renderLeagues();
       renderStandings();
       renderLineupsTab();
-      loadPublicScoresJson();
       const hash = window.location.hash.replace('#', '');
       if (['home', 'lineups', 'standings', 'leagues', 'photos'].includes(hash)) showTab(hash);
     });
