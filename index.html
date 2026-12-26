@@ -226,6 +226,49 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .standings-toolbar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .pill-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-btn {
+      background: var(--card-light);
+      color: var(--muted);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .pill-btn.active {
+      background: var(--green-dark);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .select-input {
+      background: var(--card-light);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 700;
     }
 
     .league-item {
@@ -274,7 +317,7 @@
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
     td { padding: 10px 4px; border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
-    th.num, td.num { text-align: center; width: 32px; }
+    th.num, td.num { text-align: center; width: 34px; }
 
     .pos {
       display: inline-grid;
@@ -378,9 +421,11 @@
       padding: 18px;
       width: 100%;
       max-width: 390px;
+      max-height: 90vh;
+      overflow-y: auto;
     }
     .modal label { display: block; font-size: 12px; color: var(--muted); margin-top: 10px; }
-    .modal input {
+    .modal input, .modal select {
       width: 100%;
       padding: 8px 10px;
       margin-top: 4px;
@@ -389,6 +434,7 @@
       background: var(--card-light);
       color: #fff;
     }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
     .btn-save {
       background: var(--green-mid);
@@ -566,20 +612,19 @@
 
     <section id="standings" class="view">
       <div class="card">
-        <h2><span>South Sudan Premier League</span><small style="color:var(--accent);">2026/2027</small></h2>
+        <h2>
+          <span id="standingsTitle">Tournament Standings</span>
+          <button class="btn-outline" onclick="openStandingsModal()">Edit Table</button>
+        </h2>
+        <div class="standings-toolbar">
+          <div class="pill-row" id="standingsPills"></div>
+          <select id="standingsSelect" class="select-input" onchange="selectStandingsTournament(this.value)"></select>
+        </div>
         <table>
           <thead>
             <tr><th>#</th><th>Team</th><th class="num">P</th><th class="num">W</th><th class="num">D</th><th class="num">L</th><th class="num">GD</th><th class="num">Pts</th></tr>
           </thead>
-          <tbody>
-            <tr><td><span class="pos top1">1</span></td><td><strong>Al Ghazala Wau</strong></td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num"><strong>0</strong></td></tr>
-            <tr><td><span class="pos top2">2</span></td><td><strong>Al Hilal Wau</strong></td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num"><strong>0</strong></td></tr>
-            <tr><td><span class="pos">3</span></td><td>Atlabara</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num"><strong>0</strong></td></tr>
-            <tr><td><span class="pos">4</span></td><td>El Merriekh B...</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num"><strong>0</strong></td></tr>
-            <tr><td><span class="pos">5</span></td><td>Holy Family</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num"><strong>0</strong></td></tr>
-            <tr><td><span class="pos">6</span></td><td>Jamus</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num"><strong>0</strong></td></tr>
-            <tr><td><span class="pos">7</span></td><td>Kator</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num"><strong>0</strong></td></tr>
-          </tbody>
+          <tbody id="standingsBody"></tbody>
         </table>
       </div>
     </section>
@@ -597,7 +642,10 @@
             <h2 id="detailLeagueTitle" style="margin:0;"></h2>
             <small id="detailLeagueCity" style="color:var(--muted);"></small>
           </div>
-          <button class="btn-outline" onclick="openTeamModal()">+ Add Team</button>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn-outline" onclick="goToStandingsForActive()">View Standings</button>
+            <button class="btn-outline" onclick="openTeamModal()">+ Add Team</button>
+          </div>
         </div>
         <div id="leagueTeamsList"></div>
         <h2 style="margin-top:16px;">Tournament Fixtures</h2>
@@ -646,6 +694,26 @@
     </div>
   </div>
 
+  <div id="standingsModal" class="modal-backdrop">
+    <div class="modal">
+      <h3>Update Team Standings</h3>
+      <label>Team</label>
+      <select id="stTeamSelect"></select>
+      <div class="grid-2">
+        <div><label>P</label><input id="stP" type="number" min="0" value="0" /></div>
+        <div><label>W</label><input id="stW" type="number" min="0" value="0" /></div>
+        <div><label>D</label><input id="stD" type="number" min="0" value="0" /></div>
+        <div><label>L</label><input id="stL" type="number" min="0" value="0" /></div>
+        <div><label>GD</label><input id="stGD" type="number" value="0" /></div>
+        <div><label>Pts</label><input id="stPts" type="number" min="0" value="0" /></div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-outline" onclick="closeStandingsModal()">Cancel</button>
+        <button class="btn-save" onclick="saveStandingsRow()">Save Row</button>
+      </div>
+    </div>
+  </div>
+
   <nav class="bottom-nav">
     <button class="bnav-btn active" onclick="showTab('home')"><span class="bnav-icon">🏠</span>All Games</button>
     <button class="bnav-btn" onclick="showTab('lineups')"><span class="bnav-icon">📋</span>Lineups</button>
@@ -654,7 +722,6 @@
   </nav>
 
   <script>
-    // Change this to your real Facebook Page or Livestream URL
     const FACEBOOK_URL = 'https://www.facebook.com/';
 
     const DEFAULT_TOURNAMENTS = [
@@ -663,8 +730,8 @@
         name: 'Luach Akook Yiew Peace Tournament',
         city: 'Juba',
         teams: [
-          { name: 'Alier Geng', code: 'AG', players: [] },
-          { name: 'Ric', code: 'RC', players: [] }
+          { name: 'Alier Geng', code: 'AG', players: [], stats: { p: 0, w: 0, d: 0, l: 0, gd: 0, pts: 0 } },
+          { name: 'Ric', code: 'RC', players: [], stats: { p: 0, w: 0, d: 0, l: 0, gd: 0, pts: 0 } }
         ],
         fixtures: [{ home: 'Alier Geng', away: 'Ric', time: '3:00 PM • 26 Dec' }]
       },
@@ -684,9 +751,15 @@
       }
     ];
 
-    const STORAGE_KEY = 'atm_tournaments_v3';
+    const STORAGE_KEY = 'atm_tournaments_v4';
     let tournaments = JSON.parse(localStorage.getItem(STORAGE_KEY)) || DEFAULT_TOURNAMENTS;
     let activeTournamentId = null;
+    let selectedStandingsId = tournaments[0]?.id || 'luach-akook-yiew';
+
+    function ensureStats(team) {
+      team.stats = team.stats || { p: 0, w: 0, d: 0, l: 0, gd: 0, pts: 0 };
+      return team.stats;
+    }
 
     function applyFacebookLinks() {
       document.querySelectorAll('[data-fb-link]').forEach(el => {
@@ -703,6 +776,7 @@
       document.querySelectorAll('.bnav-btn').forEach(b => b.classList.toggle('active', b.getAttribute('onclick').includes(`'${id}'`)));
 
       if (id === 'leagues') backToLeagues();
+      if (id === 'standings') renderStandings();
       window.location.hash = id;
     }
 
@@ -738,6 +812,7 @@
       const t = tournaments.find(item => item.id === id);
       if (!t) return;
       activeTournamentId = id;
+      selectedStandingsId = id;
 
       document.getElementById('leaguesListCard').style.display = 'none';
       document.getElementById('leagueDetailCard').style.display = 'block';
@@ -781,6 +856,101 @@
       document.getElementById('leaguesListCard').style.display = 'block';
     }
 
+    function goToStandingsForActive() {
+      if (activeTournamentId) selectedStandingsId = activeTournamentId;
+      showTab('standings');
+    }
+
+    function selectStandingsTournament(id) {
+      selectedStandingsId = id;
+      renderStandings();
+    }
+
+    function renderStandings() {
+      const current = tournaments.find(t => t.id === selectedStandingsId) || tournaments[0];
+      if (!current) return;
+      selectedStandingsId = current.id;
+
+      document.getElementById('standingsTitle').textContent = `${current.name} — Standings`;
+
+      const pills = document.getElementById('standingsPills');
+      pills.innerHTML = tournaments.map(t => `
+        <button class="pill-btn ${t.id === current.id ? 'active' : ''}" onclick="selectStandingsTournament('${t.id}')">
+          ${t.name.replace(' Peace Tournament', '')}
+        </button>
+      `).join('');
+
+      const select = document.getElementById('standingsSelect');
+      select.innerHTML = tournaments.map(t => `
+        <option value="${t.id}" ${t.id === current.id ? 'selected' : ''}>${t.name}</option>
+      `).join('');
+
+      const rows = current.teams
+        .map(team => ({ team, s: ensureStats(team) }))
+        .sort((a, b) => (b.s.pts - a.s.pts) || (b.s.gd - a.s.gd) || a.team.name.localeCompare(b.team.name));
+
+      const tbody = document.getElementById('standingsBody');
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="8" style="color:var(--muted); padding:14px 4px;">No teams in this tournament yet. Open <strong>LEAGUES</strong> → <strong>+ Add Team</strong> to add teams.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = rows.map(({ team, s }, i) => `
+        <tr>
+          <td><span class="pos ${i === 0 ? 'top1' : i === 1 ? 'top2' : ''}">${i + 1}</span></td>
+          <td><strong>${team.name}</strong></td>
+          <td class="num">${s.p}</td>
+          <td class="num">${s.w}</td>
+          <td class="num">${s.d}</td>
+          <td class="num">${s.l}</td>
+          <td class="num">${s.gd}</td>
+          <td class="num"><strong>${s.pts}</strong></td>
+        </tr>
+      `).join('');
+    }
+
+    function openStandingsModal() {
+      const current = tournaments.find(t => t.id === selectedStandingsId);
+      if (!current || !current.teams.length) return;
+      const select = document.getElementById('stTeamSelect');
+      select.innerHTML = current.teams.map((team, idx) => `<option value="${idx}">${team.name}</option>`).join('');
+      select.onchange = fillStandingsInputs;
+      fillStandingsInputs();
+      document.getElementById('standingsModal').classList.add('open');
+    }
+
+    function fillStandingsInputs() {
+      const current = tournaments.find(t => t.id === selectedStandingsId);
+      const idx = Number(document.getElementById('stTeamSelect').value || 0);
+      const s = ensureStats(current.teams[idx]);
+      document.getElementById('stP').value = s.p;
+      document.getElementById('stW').value = s.w;
+      document.getElementById('stD').value = s.d;
+      document.getElementById('stL').value = s.l;
+      document.getElementById('stGD').value = s.gd;
+      document.getElementById('stPts').value = s.pts;
+    }
+
+    function closeStandingsModal() { document.getElementById('standingsModal').classList.remove('open'); }
+
+    function saveStandingsRow() {
+      const current = tournaments.find(t => t.id === selectedStandingsId);
+      const idx = Number(document.getElementById('stTeamSelect').value || 0);
+      const team = current?.teams[idx];
+      if (!team) return;
+      team.stats = {
+        p: Number(document.getElementById('stP').value || 0),
+        w: Number(document.getElementById('stW').value || 0),
+        d: Number(document.getElementById('stD').value || 0),
+        l: Number(document.getElementById('stL').value || 0),
+        gd: Number(document.getElementById('stGD').value || 0),
+        pts: Number(document.getElementById('stPts').value || 0)
+      };
+      saveTournaments();
+      closeStandingsModal();
+      renderStandings();
+    }
+
     function openTeamModal() { document.getElementById('teamModal').classList.add('open'); }
     function closeTeamModal() { document.getElementById('teamModal').classList.remove('open'); }
 
@@ -791,13 +961,14 @@
       if (!name) return;
       const code = (document.getElementById('inTeamCode').value.trim() || name.slice(0, 2)).toUpperCase();
       const players = document.getElementById('inTeamPlayers').value.split(',').map(p => p.trim()).filter(Boolean);
-      t.teams.push({ name, code, players });
+      t.teams.push({ name, code, players, stats: { p: 0, w: 0, d: 0, l: 0, gd: 0, pts: 0 } });
       saveTournaments();
       document.getElementById('inTeamName').value = '';
       document.getElementById('inTeamCode').value = '';
       document.getElementById('inTeamPlayers').value = '';
       closeTeamModal();
       openTournament(t.id);
+      renderStandings();
     }
 
     function loadTeamIntoScoreboard(tournamentId, teamIndex) {
@@ -812,6 +983,7 @@
     window.addEventListener('DOMContentLoaded', () => {
       applyFacebookLinks();
       renderLeagues();
+      renderStandings();
       const hash = window.location.hash.replace('#', '');
       if (['home', 'lineups', 'standings', 'leagues', 'photos'].includes(hash)) showTab(hash);
     });
