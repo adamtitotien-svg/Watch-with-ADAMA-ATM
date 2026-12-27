@@ -513,7 +513,7 @@
   <main>
     <section id="home" class="view active">
       <div class="match-hero">
-        <div class="section-label" id="todaySectionLabel">Today's Match • 27 Dec 2026</div>
+        <div class="section-label" id="todaySectionLabel">Today's Match • 2026-12-27</div>
         <div class="match-meta">
           <span id="heroTournamentLabel">Luach Akook Yiew Peace Tournament • Juba</span>
           <span class="live-badge"><span class="live-dot"></span> <span id="statusText">UPCOMING</span></span>
@@ -524,7 +524,7 @@
           <span id="awayNameDisplay">Kogga F.F.</span>
           <span id="awayScoreDisplay">0</span>
           <span id="minuteDisplay"></span>
-          <span id="matchTimeDisplay">3:00 PM CAT • 27 Dec 2026</span>
+          <span id="matchTimeDisplay">3:00 PM CAT • 2026-12-27</span>
         </div>
         <div id="todayMatchesList"></div>
         <div class="hero-actions">
@@ -642,7 +642,7 @@
       <label>Away Score</label><input id="inAwayScore" type="number" min="0" value="0" />
       <label>Status (e.g. UPCOMING, LIVE, FT)</label><input id="inStatus" type="text" value="UPCOMING" />
       <label>Minute (e.g. 67', 90+2', or leave blank for FT)</label><input id="inMinute" type="text" value="" placeholder="e.g. 67'" />
-      <label>Match Time / Note</label><input id="inTime" type="text" value="3:00 PM CAT • 27 Dec 2026" />
+      <label>Match Time / Note</label><input id="inTime" type="text" value="3:00 PM CAT • 2026-12-27" />
       <label class="checkbox-row">
         <input id="inUpdateStandings" type="checkbox" checked />
         <span>Automatically update Standings (P, W, D, L, GD, Pts)</span>
@@ -790,6 +790,46 @@
             minute: '',
             homeScore: 0,
             awayScore: 0
+          },
+          {
+            date: '2026-12-28',
+            home: 'Kuech Atong Football',
+            away: 'Mut Ayiik Football',
+            time: '3:00 PM CAT',
+            status: 'UPCOMING',
+            minute: '',
+            homeScore: 0,
+            awayScore: 0
+          },
+          {
+            date: '2026-12-29',
+            home: 'Alier Geng',
+            away: 'Achuil Lith FC',
+            time: '3:00 PM CAT',
+            status: 'UPCOMING',
+            minute: '',
+            homeScore: 0,
+            awayScore: 0
+          },
+          {
+            date: '2026-12-30',
+            home: 'Ric Football',
+            away: 'Kuech Atong Football',
+            time: '3:00 PM CAT',
+            status: 'UPCOMING',
+            minute: '',
+            homeScore: 0,
+            awayScore: 0
+          },
+          {
+            date: '2026-12-31',
+            home: 'Kogga F.F.',
+            away: 'Mut Ayiik Football',
+            time: '3:00 PM CAT',
+            status: 'UPCOMING',
+            minute: '',
+            homeScore: 0,
+            awayScore: 0
           }
         ]
       },
@@ -810,8 +850,8 @@
       }
     ];
 
-    const STORAGE_KEY = 'atm_tournaments_v13';
-    const MATCH_HISTORY_KEY = 'atm_match_history_v13';
+    const STORAGE_KEY = 'atm_tournaments_v14';
+    const MATCH_HISTORY_KEY = 'atm_match_history_v14';
 
     let tournaments = JSON.parse(localStorage.getItem(STORAGE_KEY)) || DEFAULT_TOURNAMENTS;
     let matchHistory = JSON.parse(localStorage.getItem(MATCH_HISTORY_KEY)) || [];
@@ -1153,7 +1193,6 @@
         saveMatchHistory();
       }
 
-      // Update matching fixture entry so auto date-switching keeps the latest score/status
       const existingFixture = (tournament.fixtures || []).find(
         f => f.home.toLowerCase() === homeName.toLowerCase() && f.away.toLowerCase() === awayName.toLowerCase()
       );
