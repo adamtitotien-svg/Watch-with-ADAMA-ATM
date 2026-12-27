@@ -296,6 +296,7 @@
       border-radius: 999px;
       font-size: 12px;
       text-align: center;
+      white-space: nowrap;
     }
 
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
@@ -512,18 +513,18 @@
   <main>
     <section id="home" class="view active">
       <div class="match-hero">
-        <div class="section-label">Today • Opening Day (26 Dec 2026)</div>
+        <div class="section-label" id="todaySectionLabel">Today's Match • 27 Dec 2026</div>
         <div class="match-meta">
           <span id="heroTournamentLabel">Luach Akook Yiew Peace Tournament • Juba</span>
-          <span class="live-badge"><span class="live-dot"></span> <span id="statusText">FT</span></span>
+          <span class="live-badge"><span class="live-dot"></span> <span id="statusText">UPCOMING</span></span>
         </div>
         <div style="display:none;">
-          <span id="homeNameDisplay">Mut Ayiik</span>
+          <span id="homeNameDisplay">Achuil Lith FC</span>
           <span id="homeScoreDisplay">0</span>
-          <span id="awayNameDisplay">Kogga F.F</span>
+          <span id="awayNameDisplay">Kogga F.F.</span>
           <span id="awayScoreDisplay">0</span>
           <span id="minuteDisplay"></span>
-          <span id="matchTimeDisplay">3:00 PM CAT • 26 Dec 2026</span>
+          <span id="matchTimeDisplay">3:00 PM CAT • 27 Dec 2026</span>
         </div>
         <div id="todayMatchesList"></div>
         <div class="hero-actions">
@@ -533,7 +534,7 @@
       </div>
 
       <div class="card">
-        <h2>Upcoming Fixtures</h2>
+        <h2>Results & Fixtures</h2>
         <div id="upcomingFixturesList"></div>
       </div>
     </section>
@@ -552,11 +553,11 @@
 
       <div class="roster-grid">
         <div class="card">
-          <h2 style="color:#60a5fa;"><span id="homeRosterTitle">Alier Geng — Squad List</span></h2>
+          <h2 style="color:#60a5fa;"><span id="homeRosterTitle">Achuil Lith FC — Squad List</span></h2>
           <ul class="roster-list" id="homeRosterList"></ul>
         </div>
         <div class="card">
-          <h2 style="color:#f87171;"><span id="awayRosterTitle">Ric Football — Squad List</span></h2>
+          <h2 style="color:#f87171;"><span id="awayRosterTitle">Kogga F.F. — Squad List</span></h2>
           <ul class="roster-list" id="awayRosterList"></ul>
         </div>
       </div>
@@ -633,15 +634,15 @@
       <select id="inTournamentSelect" onchange="populateAdminTeamSelects()"></select>
       <label>Home Team</label>
       <select id="inHomeSelect" onchange="syncHomeTeamName()"></select>
-      <input id="inHomeName" type="text" value="Mut Ayiik"style="margin-top:6px;" />
-      <label>Home Score</label><input id="inHomeScore" type="number" min="0" value="2" />
+      <input id="inHomeName" type="text" value="Achuil Lith FC" style="margin-top:6px;" />
+      <label>Home Score</label><input id="inHomeScore" type="number" min="0" value="0" />
       <label>Away Team</label>
       <select id="inAwaySelect" onchange="syncAwayTeamName()"></select>
-      <input id="inAwayName" type="text" value="Kogga F.F"style="margin-top:6px;" />
-      <label>Away Score</label><input id="inAwayScore" type="number" min="0" value="1" />
-      <label>Status (e.g. UPCOMING, LIVE, FT)</label><input id="inStatus" type="text" value="FT" />
+      <input id="inAwayName" type="text" value="Kogga F.F." style="margin-top:6px;" />
+      <label>Away Score</label><input id="inAwayScore" type="number" min="0" value="0" />
+      <label>Status (e.g. UPCOMING, LIVE, FT)</label><input id="inStatus" type="text" value="UPCOMING" />
       <label>Minute (e.g. 67', 90+2', or leave blank for FT)</label><input id="inMinute" type="text" value="" placeholder="e.g. 67'" />
-      <label>Match Time / Note</label><input id="inTime" type="text" value="3:00 PM CAT • 26 Dec 2026" />
+      <label>Match Time / Note</label><input id="inTime" type="text" value="3:00 PM CAT • 27 Dec 2026" />
       <label class="checkbox-row">
         <input id="inUpdateStandings" type="checkbox" checked />
         <span>Automatically update Standings (P, W, D, L, GD, Pts)</span>
@@ -738,17 +739,6 @@
     const POSITIONS = ['GK', 'DEF', 'DEF', 'DEF', 'DEF', 'MID', 'MID', 'MID', 'FWD', 'FWD', 'FWD'];
     const NUMBERS = ['1', '2', '4', '5', '3', '6', '8', '10', '7', '9', '11'];
 
-    const TODAY_MATCHES = [
-      {
-        tournamentId: 'luach-akook-yiew',
-        homeName: 'Alier Geng',
-        awayName: 'Ric Football',
-        time: '3:00 PM CAT',
-        status: 'FT',
-        minute: ''
-      }
-    ];
-
     const DEFAULT_TOURNAMENTS = [
       {
         id: 'luach-akook-yiew',
@@ -781,8 +771,26 @@
           { name: 'Mut Ayiik Football', code: 'MA', image: 'MUT AYIIK FOOTBALL.jpg', players: [], stats: { p: 0, w: 0, d: 0, l: 0, gd: 0, pts: 0 } }
         ],
         fixtures: [
-          { home: 'Alier Geng', away: 'Ric Football', time: 'FT • 2 - 1 (26 Dec)' },
-          { home: 'Achuil Lith FC', away: 'Kogga F.F.', time: '3:00 PM CAT • 27 Dec' }
+          {
+            date: '2026-12-26',
+            home: 'Alier Geng',
+            away: 'Ric Football',
+            time: '3:00 PM CAT',
+            status: 'FT',
+            minute: '',
+            homeScore: 2,
+            awayScore: 1
+          },
+          {
+            date: '2026-12-27',
+            home: 'Achuil Lith FC',
+            away: 'Kogga F.F.',
+            time: '3:00 PM CAT',
+            status: 'UPCOMING',
+            minute: '',
+            homeScore: 0,
+            awayScore: 0
+          }
         ]
       },
       { id: 'padang-peace', name: 'Padang Peace Tournament', city: 'Juba', teams: [], fixtures: [] },
@@ -802,16 +810,24 @@
       }
     ];
 
-    const STORAGE_KEY = 'atm_tournaments_v12';
-    const MATCH_HISTORY_KEY = 'atm_match_history_v12';
+    const STORAGE_KEY = 'atm_tournaments_v13';
+    const MATCH_HISTORY_KEY = 'atm_match_history_v13';
 
     let tournaments = JSON.parse(localStorage.getItem(STORAGE_KEY)) || DEFAULT_TOURNAMENTS;
     let matchHistory = JSON.parse(localStorage.getItem(MATCH_HISTORY_KEY)) || [];
     let activeTournamentId = null;
     let selectedStandingsId = tournaments[0]?.id || 'luach-akook-yiew';
     let activeMatchTournamentId = tournaments[0]?.id || 'luach-akook-yiew';
-    let activeHomeTeamName = 'Alier Geng';
-    let activeAwayTeamName = 'Ric Football';
+    let activeHomeTeamName = 'Achuil Lith FC';
+    let activeAwayTeamName = 'Kogga F.F.';
+
+    function getTodayIso() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
 
     function ensureStats(team) {
       team.stats = team.stats || { p: 0, w: 0, d: 0, l: 0, gd: 0, pts: 0 };
@@ -853,32 +869,56 @@
       return `<span class="${cls}" style="display:inline-grid;place-items:center;font-size:11px;font-weight:800;">${team.code || 'TM'}</span>`;
     }
 
+    function formatFixtureLabel(f) {
+      const clock = formatMatchClock(f.status, f.minute);
+      if (clock === 'FT') return `FT • ${f.homeScore ?? 0} - ${f.awayScore ?? 0}`;
+      if (f.date) return `${f.time} • ${f.date}`;
+      return f.time;
+    }
+
     function renderHomeSchedule() {
       const todayEl = document.getElementById('todayMatchesList');
-      const liveHomeScore = document.getElementById('homeScoreDisplay')?.textContent ?? '2';
-      const liveAwayScore = document.getElementById('awayScoreDisplay')?.textContent ?? '1';
-      const liveStatus = document.getElementById('statusText')?.textContent || 'FT';
-      const liveMinute = document.getElementById('minuteDisplay')?.textContent || '';
-      const heroBadgeLabel = formatMatchClock(liveStatus, liveMinute);
-      const statusEl = document.getElementById('statusText');
-      if (statusEl) statusEl.textContent = heroBadgeLabel;
+      const todayIso = getTodayIso();
+      const t = tournaments.find(item => item.id === activeMatchTournamentId) || tournaments[0];
+      const fixtures = t?.fixtures || [];
 
-      if (!TODAY_MATCHES.length) {
+      const todaysFixtures = fixtures.filter(f => f.date === todayIso);
+      const topMatches = todaysFixtures.length
+        ? todaysFixtures
+        : (fixtures.filter(f => f.status !== 'FT').slice(0, 1).length
+            ? fixtures.filter(f => f.status !== 'FT').slice(0, 1)
+            : fixtures.slice(-1));
+
+      const activeTop = topMatches[0];
+      if (activeTop) {
+        activeHomeTeamName = activeTop.home;
+        activeAwayTeamName = activeTop.away;
+        document.getElementById('homeNameDisplay').textContent = activeTop.home;
+        document.getElementById('awayNameDisplay').textContent = activeTop.away;
+        document.getElementById('homeScoreDisplay').textContent = String(activeTop.homeScore ?? 0);
+        document.getElementById('awayScoreDisplay').textContent = String(activeTop.awayScore ?? 0);
+        document.getElementById('minuteDisplay').textContent = activeTop.minute || '';
+        document.getElementById('statusText').textContent = formatMatchClock(activeTop.status, activeTop.minute);
+        document.getElementById('matchTimeDisplay').textContent = activeTop.date ? `${activeTop.time} • ${activeTop.date}` : activeTop.time;
+        document.getElementById('todaySectionLabel').textContent = todaysFixtures.length
+          ? `Today's Match • ${activeTop.date}`
+          : `Featured Match • ${activeTop.date || ''}`;
+      }
+
+      if (!topMatches.length) {
         todayEl.innerHTML = `<p style="color:var(--muted);font-size:13px;text-align:center;">No matches scheduled today.</p>`;
       } else {
-        todayEl.innerHTML = TODAY_MATCHES.map((m, idx) => {
-          const home = findTeamWithLogo(m.tournamentId, m.homeName);
-          const away = findTeamWithLogo(m.tournamentId, m.awayName);
-          const hs = idx === 0 ? liveHomeScore : '0';
-          const as = idx === 0 ? liveAwayScore : '0';
-          const clockLabel = idx === 0 ? heroBadgeLabel : formatMatchClock(m.status, m.minute);
+        todayEl.innerHTML = topMatches.map(m => {
+          const home = findTeamWithLogo(t.id, m.home);
+          const away = findTeamWithLogo(t.id, m.away);
+          const clockLabel = formatMatchClock(m.status, m.minute);
           return `
             <div class="today-match-card">
               <div class="mini-team" style="justify-content:flex-end;">
                 <span>${home.name}</span>${logoImgHtml(home, 'standings-logo')}
               </div>
               <div style="text-align:center;">
-                <div style="font-size:24px;font-weight:900;letter-spacing:1px;">${hs} - ${as}</div>
+                <div style="font-size:24px;font-weight:900;letter-spacing:1px;">${m.homeScore ?? 0} - ${m.awayScore ?? 0}</div>
                 <div style="font-size:11px;color:var(--accent);font-weight:700;">${m.time} • ${clockLabel}</div>
               </div>
               <div class="mini-team" style="justify-content:flex-start;">
@@ -889,21 +929,20 @@
         }).join('');
       }
 
-      const t = tournaments.find(item => item.id === activeMatchTournamentId) || tournaments[0];
-      const fixtures = t?.fixtures || [];
-      document.getElementById('upcomingFixturesList').innerHTML = fixtures.length
-        ? fixtures.map(f => {
+      const otherFixtures = fixtures.filter(f => !topMatches.includes(f));
+      document.getElementById('upcomingFixturesList').innerHTML = otherFixtures.length
+        ? otherFixtures.map(f => {
             const h = findTeamWithLogo(t.id, f.home);
             const a = findTeamWithLogo(t.id, f.away);
             return `
               <div class="fixture-item">
                 <div class="mini-team" style="justify-content:flex-end;">${f.home}${logoImgHtml(h, 'standings-logo')}</div>
-                <div class="fixture-time">${f.time}</div>
+                <div class="fixture-time">${formatFixtureLabel(f)}</div>
                 <div class="mini-team" style="justify-content:flex-start;">${logoImgHtml(a, 'standings-logo')}${f.away}</div>
               </div>
             `;
           }).join('')
-        : `<p style="color:var(--muted);font-size:13px;">No upcoming fixtures.</p>`;
+        : `<p style="color:var(--muted);font-size:13px;">No other fixtures.</p>`;
     }
 
     function buildSnapshotPayload() {
@@ -960,25 +999,7 @@
       if (sb.homeName) activeHomeTeamName = sb.homeName;
       if (sb.awayName) activeAwayTeamName = sb.awayName;
 
-      const rawStatus = sb.status || 'FT';
-      const rawMinute = sb.minute || '';
-
       document.getElementById('heroTournamentLabel').textContent = sb.tournamentLabel || `${t?.name || 'Tournament'} • ${t?.city || 'Juba'}`;
-      document.getElementById('homeNameDisplay').textContent = activeHomeTeamName;
-      document.getElementById('homeScoreDisplay').textContent = String(sb.homeScore ?? 2);
-      document.getElementById('awayNameDisplay').textContent = activeAwayTeamName;
-      document.getElementById('awayScoreDisplay').textContent = String(sb.awayScore ?? 1);
-      document.getElementById('minuteDisplay').textContent = rawMinute;
-      document.getElementById('statusText').textContent = formatMatchClock(rawStatus, rawMinute);
-      document.getElementById('matchTimeDisplay').textContent = sb.time || '3:00 PM CAT • 26 Dec 2026';
-
-      document.getElementById('inHomeName').value = activeHomeTeamName;
-      document.getElementById('inHomeScore').value = String(sb.homeScore ?? 2);
-      document.getElementById('inAwayName').value = activeAwayTeamName;
-      document.getElementById('inAwayScore').value = String(sb.awayScore ?? 1);
-      document.getElementById('inStatus').value = rawStatus;
-      document.getElementById('inMinute').value = rawMinute;
-      document.getElementById('inTime').value = sb.time || '3:00 PM CAT • 26 Dec 2026';
 
       renderHomeSchedule();
       renderLeagues();
@@ -1052,7 +1073,13 @@
     function openAdmin() {
       const tSel = document.getElementById('inTournamentSelect');
       tSel.innerHTML = tournaments.map(t => `<option value="${t.id}" ${t.id === activeMatchTournamentId ? 'selected' : ''}>${t.name}</option>`).join('');
+      document.getElementById('inHomeName').value = activeHomeTeamName;
+      document.getElementById('inAwayName').value = activeAwayTeamName;
+      document.getElementById('inHomeScore').value = document.getElementById('homeScoreDisplay').textContent || '0';
+      document.getElementById('inAwayScore').value = document.getElementById('awayScoreDisplay').textContent || '0';
+      document.getElementById('inStatus').value = document.getElementById('statusText').textContent || 'UPCOMING';
       document.getElementById('inMinute').value = document.getElementById('minuteDisplay').textContent || '';
+      document.getElementById('inTime').value = document.getElementById('matchTimeDisplay').textContent || '';
       populateAdminTeamSelects();
       updateUndoButtonState();
       document.getElementById('syncStatus').textContent = '';
@@ -1121,32 +1148,25 @@
         matchHistory.push({
           label: `${homeName} ${homeScore}-${awayScore} ${awayName}`,
           tournamentId: tournament.id,
-          previousTournaments: JSON.parse(JSON.stringify(tournaments)),
-          previousScoreboard: {
-            tournamentLabel: document.getElementById('heroTournamentLabel').textContent,
-            homeName: document.getElementById('homeNameDisplay').textContent,
-            homeScore: document.getElementById('homeScoreDisplay').textContent,
-            awayName: document.getElementById('awayNameDisplay').textContent,
-            awayScore: document.getElementById('awayScoreDisplay').textContent,
-            status: document.getElementById('statusText').textContent,
-            minute: document.getElementById('minuteDisplay').textContent,
-            time: document.getElementById('matchTimeDisplay').textContent,
-            activeMatchTournamentId, activeHomeTeamName, activeAwayTeamName
-          }
+          previousTournaments: JSON.parse(JSON.stringify(tournaments))
         });
         saveMatchHistory();
+      }
+
+      // Update matching fixture entry so auto date-switching keeps the latest score/status
+      const existingFixture = (tournament.fixtures || []).find(
+        f => f.home.toLowerCase() === homeName.toLowerCase() && f.away.toLowerCase() === awayName.toLowerCase()
+      );
+      if (existingFixture) {
+        existingFixture.homeScore = homeScore;
+        existingFixture.awayScore = awayScore;
+        existingFixture.status = isFullTime ? 'FT' : rawStatus.toUpperCase();
+        existingFixture.minute = minuteVal;
       }
 
       activeHomeTeamName = homeName;
       activeAwayTeamName = awayName;
       document.getElementById('heroTournamentLabel').textContent = `${tournament.name} • ${tournament.city}`;
-      document.getElementById('homeNameDisplay').textContent = homeName;
-      document.getElementById('homeScoreDisplay').textContent = String(homeScore);
-      document.getElementById('awayNameDisplay').textContent = awayName;
-      document.getElementById('awayScoreDisplay').textContent = String(awayScore);
-      document.getElementById('minuteDisplay').textContent = minuteVal;
-      document.getElementById('statusText').textContent = formatMatchClock(rawStatus, minuteVal);
-      document.getElementById('matchTimeDisplay').textContent = document.getElementById('inTime').value.trim();
 
       if (didSyncStandings) applyMatchToStandings(tournament, homeName, homeScore, awayName, awayScore);
       saveTournaments();
@@ -1163,36 +1183,19 @@
       if (!last) return;
       tournaments = last.previousTournaments;
       saveTournaments(); saveMatchHistory();
-      const prev = last.previousScoreboard;
-      activeMatchTournamentId = prev.activeMatchTournamentId;
-      activeHomeTeamName = prev.activeHomeTeamName;
-      activeAwayTeamName = prev.activeAwayTeamName;
       selectedStandingsId = last.tournamentId || tournaments[0]?.id;
-      document.getElementById('heroTournamentLabel').textContent = prev.tournamentLabel;
-      document.getElementById('homeNameDisplay').textContent = prev.homeName;
-      document.getElementById('homeScoreDisplay').textContent = prev.homeScore;
-      document.getElementById('awayNameDisplay').textContent = prev.awayName;
-      document.getElementById('awayScoreDisplay').textContent = prev.awayScore;
-      document.getElementById('minuteDisplay').textContent = prev.minute || '';
-      document.getElementById('statusText').textContent = prev.status;
-      document.getElementById('matchTimeDisplay').textContent = prev.time;
       renderHomeSchedule(); renderStandings(); renderLineupsTab(); updateUndoButtonState();
       closeAdmin();
     }
 
     function resetStandingsToZero() {
-      tournaments.forEach(t => t.teams.forEach(team => { team.stats = { p: 0, w: 0, d: 0, l: 0, gd: 0, pts: 0 }; }));
+      tournaments.forEach(t => {
+        t.teams.forEach(team => { team.stats = { p: 0, w: 0, d: 0, l: 0, gd: 0, pts: 0 }; });
+        (t.fixtures || []).forEach(f => { f.homeScore = 0; f.awayScore = 0; f.status = 'UPCOMING'; f.minute = ''; });
+      });
       matchHistory = [];
       saveTournaments(); saveMatchHistory();
-      document.getElementById('homeScoreDisplay').textContent = '0';
-      document.getElementById('awayScoreDisplay').textContent = '0';
-      document.getElementById('minuteDisplay').textContent = '';
-      document.getElementById('statusText').textContent = 'UPCOMING';
-      document.getElementById('inHomeScore').value = '0';
-      document.getElementById('inAwayScore').value = '0';
-      document.getElementById('inMinute').value = '';
-      document.getElementById('inStatus').value = 'UPCOMING';
-      document.getElementById('syncStatus').textContent = 'Standings and scoreboard reset to 0-0.';
+      document.getElementById('syncStatus').textContent = 'Standings and fixtures reset to 0-0.';
       updateUndoButtonState();
       renderHomeSchedule(); renderStandings(); renderLineupsTab();
     }
@@ -1324,7 +1327,7 @@
             </div>`).join('')
         : `<p style="color:var(--muted); font-size:13px;">No teams added yet.</p>`;
       document.getElementById('leagueFixturesList').innerHTML = t.fixtures.length
-        ? t.fixtures.map(f => `<div class="fixture-item"><div style="text-align:right;">${f.home}</div><div class="fixture-time">${f.time}</div><div>${f.away}</div></div>`).join('')
+        ? t.fixtures.map(f => `<div class="fixture-item"><div style="text-align:right;">${f.home}</div><div class="fixture-time">${formatFixtureLabel(f)}</div><div>${f.away}</div></div>`).join('')
         : `<p style="color:var(--muted); font-size:13px;">No fixtures posted yet.</p>`;
     }
 
