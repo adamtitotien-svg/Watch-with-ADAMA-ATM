@@ -395,6 +395,16 @@
     .photo-card img { width: 100%; height: 150px; object-fit: cover; display: block; }
     .photo-caption { padding: 10px; font-size: 12px; }
 
+    .build-footer {
+      max-width: 900px;
+      margin: 8px auto 16px;
+      padding: 8px 12px;
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
     .modal-backdrop {
       display: none;
       position: fixed;
@@ -513,18 +523,18 @@
   <main>
     <section id="home" class="view active">
       <div class="match-hero">
-        <div class="section-label" id="todaySectionLabel">Today's Match • 2026-12-27</div>
+        <div class="section-label" id="todaySectionLabel">Today's Match • 2026-12-28</div>
         <div class="match-meta">
-          <span id="heroTournamentLabel">Luach Akook Yiew Peace Tournament • Juba</span>
-          <span class="live-badge"><span class="live-dot"></span> <span id="statusText">UPCOMING</span></span>
+          <span id="heroTournamentLabel">Luac Akook Yiew Peace Tournament 2026 • USB FIELD</span>
+          <span class="live-badge"><span class="live-dot"></span> <span id="statusText">FT</span></span>
         </div>
         <div style="display:none;">
-          <span id="homeNameDisplay">Achuil Lith FC</span>
-          <span id="homeScoreDisplay">0</span>
-          <span id="awayNameDisplay">Kogga F.F.</span>
-          <span id="awayScoreDisplay">0</span>
+          <span id="homeNameDisplay">Alier Geng</span>
+          <span id="homeScoreDisplay">2</span>
+          <span id="awayNameDisplay">Ric Football</span>
+          <span id="awayScoreDisplay">1</span>
           <span id="minuteDisplay"></span>
-          <span id="matchTimeDisplay">3:00 PM CAT • 2026-12-27</span>
+          <span id="matchTimeDisplay">3:00 PM CAT • USB FIELD</span>
         </div>
         <div id="todayMatchesList"></div>
         <div class="hero-actions">
@@ -534,7 +544,7 @@
       </div>
 
       <div class="card">
-        <h2>Results & Fixtures</h2>
+        <h2>Results & Fixtures (#02–#25)</h2>
         <div id="upcomingFixturesList"></div>
       </div>
     </section>
@@ -553,11 +563,11 @@
 
       <div class="roster-grid">
         <div class="card">
-          <h2 style="color:#60a5fa;"><span id="homeRosterTitle">Achuil Lith FC — Squad List</span></h2>
+          <h2 style="color:#60a5fa;"><span id="homeRosterTitle">Alier Geng — Squad List</span></h2>
           <ul class="roster-list" id="homeRosterList"></ul>
         </div>
         <div class="card">
-          <h2 style="color:#f87171;"><span id="awayRosterTitle">Kogga F.F. — Squad List</span></h2>
+          <h2 style="color:#f87171;"><span id="awayRosterTitle">Ric Football — Squad List</span></h2>
           <ul class="roster-list" id="awayRosterList"></ul>
         </div>
       </div>
@@ -627,6 +637,8 @@
     </section>
   </main>
 
+  <footer class="build-footer" id="buildFooter">Build: loading...</footer>
+
   <div id="adminModal" class="modal-backdrop">
     <div class="modal">
       <h3>Quick Score Update</h3>
@@ -634,15 +646,15 @@
       <select id="inTournamentSelect" onchange="populateAdminTeamSelects()"></select>
       <label>Home Team</label>
       <select id="inHomeSelect" onchange="syncHomeTeamName()"></select>
-      <input id="inHomeName" type="text" value="Achuil Lith FC" style="margin-top:6px;" />
-      <label>Home Score</label><input id="inHomeScore" type="number" min="0" value="0" />
+      <input id="inHomeName" type="text" value="Alier Geng" style="margin-top:6px;" />
+      <label>Home Score</label><input id="inHomeScore" type="number" min="0" value="2" />
       <label>Away Team</label>
       <select id="inAwaySelect" onchange="syncAwayTeamName()"></select>
-      <input id="inAwayName" type="text" value="Kogga F.F." style="margin-top:6px;" />
-      <label>Away Score</label><input id="inAwayScore" type="number" min="0" value="0" />
-      <label>Status (e.g. UPCOMING, LIVE, FT)</label><input id="inStatus" type="text" value="UPCOMING" />
+      <input id="inAwayName" type="text" value="Ric Football" style="margin-top:6px;" />
+      <label>Away Score</label><input id="inAwayScore" type="number" min="0" value="1" />
+      <label>Status (e.g. UPCOMING, LIVE, FT)</label><input id="inStatus" type="text" value="FT" />
       <label>Minute (e.g. 67', 90+2', or leave blank for FT)</label><input id="inMinute" type="text" value="" placeholder="e.g. 67'" />
-      <label>Match Time / Note</label><input id="inTime" type="text" value="3:00 PM CAT • 2026-12-27" />
+      <label>Match Time / Note</label><input id="inTime" type="text" value="3:00 PM CAT • USB FIELD" />
       <label class="checkbox-row">
         <input id="inUpdateStandings" type="checkbox" checked />
         <span>Automatically update Standings (P, W, D, L, GD, Pts)</span>
@@ -742,8 +754,8 @@
     const DEFAULT_TOURNAMENTS = [
       {
         id: 'luach-akook-yiew',
-        name: 'Luach Akook Yiew Peace Tournament',
-        city: 'Juba',
+        name: 'Luac Akook Yiew Peace Tournament',
+        city: 'USB FIELD • Juba',
         teams: [
           {
             name: 'Alier Geng',
@@ -768,69 +780,35 @@
           { name: 'Achuil Lith FC', code: 'AL', image: 'ACHUIL LITH FC.jpg', players: [], stats: { p: 0, w: 0, d: 0, l: 0, gd: 0, pts: 0 } },
           { name: 'Kogga F.F.', code: 'KG', image: 'KOGGA F.F.jpg', players: [], stats: { p: 0, w: 0, d: 0, l: 0, gd: 0, pts: 0 } },
           { name: 'Kuech Atong Football', code: 'KA', image: 'KUECH ATONG FOOTBALL.jpg', players: [], stats: { p: 0, w: 0, d: 0, l: 0, gd: 0, pts: 0 } },
-          { name: 'Mut Ayiik Football', code: 'MA', image: 'MUT AYIIK FOOTBALL.jpg', players: [], stats: { p: 0, w: 0, d: 0, l: 0, gd: 0, pts: 0 } }
+          { name: 'Mut Ayiik Football', code: 'MA', image: 'MUT AYIIK FOOTBALL.jpg', players: [], stats: { p: 0, w: 0, d: 0, l: 0, gd: 0, pts: 0 } },
+          { name: 'Luac Legends', code: 'LL', image: '', players: [], stats: { p: 0, w: 0, d: 0, l: 0, gd: 0, pts: 0 } }
         ],
         fixtures: [
-          {
-            date: '2026-12-26',
-            home: 'Alier Geng',
-            away: 'Ric Football',
-            time: '3:00 PM CAT',
-            status: 'FT',
-            minute: '',
-            homeScore: 2,
-            awayScore: 1
-          },
-          {
-            date: '2026-12-27',
-            home: 'Achuil Lith FC',
-            away: 'Kogga F.F.',
-            time: '3:00 PM CAT',
-            status: 'UPCOMING',
-            minute: '',
-            homeScore: 0,
-            awayScore: 0
-          },
-          {
-            date: '2026-12-28',
-            home: 'Kuech Atong Football',
-            away: 'Mut Ayiik Football',
-            time: '3:00 PM CAT',
-            status: 'UPCOMING',
-            minute: '',
-            homeScore: 0,
-            awayScore: 0
-          },
-          {
-            date: '2026-12-29',
-            home: 'Alier Geng',
-            away: 'Achuil Lith FC',
-            time: '3:00 PM CAT',
-            status: 'UPCOMING',
-            minute: '',
-            homeScore: 0,
-            awayScore: 0
-          },
-          {
-            date: '2026-12-30',
-            home: 'Ric Football',
-            away: 'Kuech Atong Football',
-            time: '3:00 PM CAT',
-            status: 'UPCOMING',
-            minute: '',
-            homeScore: 0,
-            awayScore: 0
-          },
-          {
-            date: '2026-12-31',
-            home: 'Kogga F.F.',
-            away: 'Mut Ayiik Football',
-            time: '3:00 PM CAT',
-            status: 'UPCOMING',
-            minute: '',
-            homeScore: 0,
-            awayScore: 0
-          }
+          { matchNo: '#01', date: '2026-12-28', home: 'Alier Geng', away: 'Ric Football', time: '3:00 PM CAT • USB FIELD', status: 'FT', minute: '', homeScore: 2, awayScore: 1 },
+          { matchNo: '#02', date: '2026-12-29', home: 'Kuech Atong Football', away: 'Mut Ayiik Football', time: '3:00 PM CAT • USB FIELD', status: 'UPCOMING', minute: '', homeScore: 0, awayScore: 0 },
+          { matchNo: '#03', date: '2026-12-30', home: 'Achuil Lith FC', away: 'Kogga F.F.', time: '3:00 PM CAT • USB FIELD', status: 'UPCOMING', minute: '', homeScore: 0, awayScore: 0 },
+          { matchNo: '#04', date: '2026-12-31', home: 'Luac Legends', away: 'Alier Geng', time: '3:00 PM CAT • USB FIELD', status: 'UPCOMING', minute: '', homeScore: 0, awayScore: 0 },
+          { matchNo: '#05', date: '2027-01-01', home: 'Ric Football', away: 'Kogga F.F.', time: '3:00 PM CAT • USB FIELD', status: 'UPCOMING', minute: '', homeScore: 0, awayScore: 0 },
+          { matchNo: '#06', date: '2027-01-02', home: 'Kuech Atong Football', away: 'Achuil Lith FC', time: '3:00 PM CAT • USB FIELD', status: 'UPCOMING', minute: '', homeScore: 0, awayScore: 0 },
+          { matchNo: '#07', date: '2027-01-03', home: 'Luac Legends', away: 'Mut Ayiik Football', time: '3:00 PM CAT • USB FIELD', status: 'UPCOMING', minute: '', homeScore: 0, awayScore: 0 },
+          { matchNo: '#08', date: '2027-01-04', home: 'Alier Geng', away: 'Kogga F.F.', time: '3:00 PM CAT • USB FIELD', status: 'UPCOMING', minute: '', homeScore: 0, awayScore: 0 },
+          { matchNo: '#09', date: '2027-01-05', home: 'Ric Football', away: 'Kuech Atong Football', time: '3:00 PM CAT • USB FIELD', status: 'UPCOMING', minute: '', homeScore: 0, awayScore: 0 },
+          { matchNo: '#10', date: '2027-01-06', home: 'Luac Legends', away: 'Kogga F.F.', time: '3:00 PM CAT • USB FIELD', status: 'UPCOMING', minute: '', homeScore: 0, awayScore: 0 },
+          { matchNo: '#11', date: '2027-01-07', home: 'Mut Ayiik Football', away: 'Achuil Lith FC', time: '3:00 PM CAT • USB FIELD', status: 'UPCOMING', minute: '', homeScore: 0, awayScore: 0 },
+          { matchNo: '#12', date: '2027-01-08', home: 'Alier Geng', away: 'Kuech Atong Football', time: '3:00 PM CAT • USB FIELD', status: 'UPCOMING', minute: '', homeScore: 0, awayScore: 0 },
+          { matchNo: '#13', date: '2027-01-09', home: 'Luac Legends', away: 'Achuil Lith FC', time: '3:00 PM CAT • USB FIELD', status: 'UPCOMING', minute: '', homeScore: 0, awayScore: 0 },
+          { matchNo: '#14', date: '2027-01-10', home: 'Kogga F.F.', away: 'Kuech Atong Football', time: '3:00 PM CAT • USB FIELD', status: 'UPCOMING', minute: '', homeScore: 0, awayScore: 0 },
+          { matchNo: '#15', date: '2027-01-11', home: 'Mut Ayiik Football', away: 'Ric Football', time: '3:00 PM CAT • USB FIELD', status: 'UPCOMING', minute: '', homeScore: 0, awayScore: 0 },
+          { matchNo: '#16', date: '2027-01-13', home: 'Luac Legends', away: 'Kuech Atong Football', time: '3:00 PM CAT • USB FIELD', status: 'UPCOMING', minute: '', homeScore: 0, awayScore: 0 },
+          { matchNo: '#17', date: '2027-01-13', home: 'Achuil Lith FC', away: 'Ric Football', time: '3:00 PM CAT • USB FIELD', status: 'UPCOMING', minute: '', homeScore: 0, awayScore: 0 },
+          { matchNo: '#18', date: '2027-01-14', home: 'Mut Ayiik Football', away: 'Alier Geng', time: '3:00 PM CAT • USB FIELD', status: 'UPCOMING', minute: '', homeScore: 0, awayScore: 0 },
+          { matchNo: '#19', date: '2027-01-15', home: 'Luac Legends', away: 'Ric Football', time: '3:00 PM CAT • USB FIELD', status: 'UPCOMING', minute: '', homeScore: 0, awayScore: 0 },
+          { matchNo: '#20', date: '2027-01-16', home: 'Achuil Lith FC', away: 'Alier Geng', time: '3:00 PM CAT • USB FIELD', status: 'UPCOMING', minute: '', homeScore: 0, awayScore: 0 },
+          { matchNo: '#21', date: '2027-01-17', home: 'Kogga F.F.', away: 'Mut Ayiik Football', time: '3:00 PM CAT • USB FIELD', status: 'UPCOMING', minute: '', homeScore: 0, awayScore: 0 },
+          { matchNo: '#22', date: '2027-01-18', home: '1st Place', away: '4th Place', time: 'Semi-Final 1 • 3:00 PM CAT', status: 'UPCOMING', minute: '', homeScore: 0, awayScore: 0 },
+          { matchNo: '#23', date: '2027-01-19', home: '2nd Place', away: '3rd Place', time: 'Semi-Final 2 • 3:00 PM CAT', status: 'UPCOMING', minute: '', homeScore: 0, awayScore: 0 },
+          { matchNo: '#24', date: '2027-01-20', home: 'Loser SF1', away: 'Loser SF2', time: '3rd-Place • 3:00 PM CAT', status: 'UPCOMING', minute: '', homeScore: 0, awayScore: 0 },
+          { matchNo: '#25', date: '2027-01-21', home: 'Winner SF1', away: 'Winner SF2', time: 'GRAND FINAL • 3:00 PM CAT', status: 'UPCOMING', minute: '', homeScore: 0, awayScore: 0 }
         ]
       },
       { id: 'padang-peace', name: 'Padang Peace Tournament', city: 'Juba', teams: [], fixtures: [] },
@@ -850,16 +828,16 @@
       }
     ];
 
-    const STORAGE_KEY = 'atm_tournaments_v14';
-    const MATCH_HISTORY_KEY = 'atm_match_history_v14';
+    const STORAGE_KEY = 'atm_tournaments_v15';
+    const MATCH_HISTORY_KEY = 'atm_match_history_v15';
 
     let tournaments = JSON.parse(localStorage.getItem(STORAGE_KEY)) || DEFAULT_TOURNAMENTS;
     let matchHistory = JSON.parse(localStorage.getItem(MATCH_HISTORY_KEY)) || [];
     let activeTournamentId = null;
     let selectedStandingsId = tournaments[0]?.id || 'luach-akook-yiew';
     let activeMatchTournamentId = tournaments[0]?.id || 'luach-akook-yiew';
-    let activeHomeTeamName = 'Achuil Lith FC';
-    let activeAwayTeamName = 'Kogga F.F.';
+    let activeHomeTeamName = 'Alier Geng';
+    let activeAwayTeamName = 'Ric Football';
 
     function getTodayIso() {
       const now = new Date();
@@ -911,9 +889,10 @@
 
     function formatFixtureLabel(f) {
       const clock = formatMatchClock(f.status, f.minute);
-      if (clock === 'FT') return `FT • ${f.homeScore ?? 0} - ${f.awayScore ?? 0}`;
-      if (f.date) return `${f.time} • ${f.date}`;
-      return f.time;
+      const tag = f.matchNo ? `${f.matchNo} • ` : '';
+      if (clock === 'FT') return `${tag}FT • ${f.homeScore ?? 0} - ${f.awayScore ?? 0}`;
+      if (f.date) return `${tag}${f.date}`;
+      return `${tag}${f.time}`;
     }
 
     function renderHomeSchedule() {
@@ -941,8 +920,8 @@
         document.getElementById('statusText').textContent = formatMatchClock(activeTop.status, activeTop.minute);
         document.getElementById('matchTimeDisplay').textContent = activeTop.date ? `${activeTop.time} • ${activeTop.date}` : activeTop.time;
         document.getElementById('todaySectionLabel').textContent = todaysFixtures.length
-          ? `Today's Match • ${activeTop.date}`
-          : `Featured Match • ${activeTop.date || ''}`;
+          ? `Today's Match ${activeTop.matchNo || ''} • ${activeTop.date}`
+          : `Next Match ${activeTop.matchNo || ''} • ${activeTop.date || ''}`;
       }
 
       if (!topMatches.length) {
@@ -1460,6 +1439,10 @@
       renderStandings();
       renderLineupsTab();
       loadPublicScoresJson();
+      const footer = document.getElementById('buildFooter');
+      if (footer) {
+        footer.textContent = `Build: ${STORAGE_KEY} • Local Date: ${getTodayIso()}`;
+      }
       const hash = window.location.hash.replace('#', '');
       if (['home', 'lineups', 'standings', 'leagues', 'photos'].includes(hash)) showTab(hash);
     });
