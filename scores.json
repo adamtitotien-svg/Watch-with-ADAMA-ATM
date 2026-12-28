@@ -1,34 +1,91 @@
-name: Update scores.json
-
-on:
-  repository_dispatch:
-    types: [update-scores]
-
-permissions:
-  contents: write
-
-jobs:
-  update-scores:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Write scores.json from payload
-        env:
-          PAYLOAD: ${{ toJSON(github.event.client_payload) }}
-        run: |
-          printf '%s\n' "$PAYLOAD" > scores.json
-          node -e "const fs = require('fs'); const data = JSON.parse(fs.readFileSync('scores.json', 'utf8')); fs.writeFileSync('scores.json', JSON.stringify(data, null, 2) + '\n');"
-
-      - name: Commit and push scores.json
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add scores.json
-          if git diff --cached --quiet; then
-            echo "No changes to scores.json"
-          else
-            git commit -m "chore: update scores.json"
-            git push
-          fi
+{
+  "version": "atm_tournaments_v16",
+  "updatedAt": "2026-12-28T09:22:00.000Z",
+  "scoreboard": {
+    "tournamentId": "luach-akook-yiew",
+    "tournamentLabel": "Luac Akook Yiew Peace Tournament 2026 • USB FIELD",
+    "homeName": "Kuech Atong Football",
+    "homeScore": 0,
+    "awayName": "Mut Ayiik Football",
+    "awayScore": 0,
+    "status": "UPCOMING",
+    "minute": "",
+    "time": "3:00 PM CAT • 2026-12-29"
+  },
+  "tournaments": [
+    {
+      "id": "luach-akook-yiew",
+      "name": "Luac Akook Yiew Peace Tournament",
+      "city": "USB FIELD • Juba",
+      "teams": [
+        {
+          "name": "Alier Geng",
+          "code": "AG",
+          "image": "ALIER GENG.jpg",
+          "players": [
+            "1 Deng (GK)", "2 M. Lual", "4 A. Garang", "5 P. Mabior", "3 J. Kuol",
+            "6 D. Akot", "8 S. Mayik", "10 E. Wol", "7 T. Chol", "9 M. Atem", "11 K. Bol"
+          ],
+          "stats": { "p": 1, "w": 1, "d": 0, "l": 0, "gd": 1, "pts": 3 }
+        },
+        {
+          "name": "Ric Football",
+          "code": "RC",
+          "image": "RIC FOOTBALL.jpg",
+          "players": [
+            "1 Chol (GK)", "2 A. Deng", "4 B. Nhial", "5 R. Majok", "3 G. Mach",
+            "6 L. Gai", "8 N. Kur", "10 S. Dut", "7 M. Ayuel", "9 P. Jok", "11 D. Thon"
+          ],
+          "stats": { "p": 1, "w": 0, "d": 0, "l": 1, "gd": -1, "pts": 0 }
+        },
+        { "name": "Achuil Lith FC", "code": "AL", "image": "ACHUIL LITH FC.jpg", "players": [], "stats": { "p": 0, "w": 0, "d": 0, "l": 0, "gd": 0, "pts": 0 } },
+        { "name": "Kogga F.F.", "code": "KG", "image": "KOGGA F.F.jpg", "players": [], "stats": { "p": 0, "w": 0, "d": 0, "l": 0, "gd": 0, "pts": 0 } },
+        { "name": "Kuech Atong Football", "code": "KA", "image": "KUECH ATONG FOOTBALL.jpg", "players": [], "stats": { "p": 0, "w": 0, "d": 0, "l": 0, "gd": 0, "pts": 0 } },
+        { "name": "Mut Ayiik Football", "code": "MA", "image": "MUT AYIIK FOOTBALL.jpg", "players": [], "stats": { "p": 0, "w": 0, "d": 0, "l": 0, "gd": 0, "pts": 0 } },
+        { "name": "Luac Legends", "code": "LL", "image": "", "players": [], "stats": { "p": 0, "w": 0, "d": 0, "l": 0, "gd": 0, "pts": 0 } }
+      ],
+      "fixtures": [
+        { "matchNo": "#01", "date": "2026-12-26", "home": "Alier Geng", "away": "Ric Football", "time": "3:00 PM CAT • USB FIELD", "status": "FT", "minute": "", "homeScore": 2, "awayScore": 1 },
+        { "matchNo": "#02", "date": "2026-12-29", "home": "Kuech Atong Football", "away": "Mut Ayiik Football", "time": "3:00 PM CAT • USB FIELD", "status": "UPCOMING", "minute": "", "homeScore": 0, "awayScore": 0 },
+        { "matchNo": "#03", "date": "2026-12-30", "home": "Achuil Lith FC", "away": "Kogga F.F.", "time": "3:00 PM CAT • USB FIELD", "status": "UPCOMING", "minute": "", "homeScore": 0, "awayScore": 0 },
+        { "matchNo": "#04", "date": "2026-12-31", "home": "Luac Legends", "away": "Alier Geng", "time": "3:00 PM CAT • USB FIELD", "status": "UPCOMING", "minute": "", "homeScore": 0, "awayScore": 0 },
+        { "matchNo": "#05", "date": "2027-01-01", "home": "Ric Football", "away": "Kogga F.F.", "time": "3:00 PM CAT • USB FIELD", "status": "UPCOMING", "minute": "", "homeScore": 0, "awayScore": 0 },
+        { "matchNo": "#06", "date": "2027-01-02", "home": "Kuech Atong Football", "away": "Achuil Lith FC", "time": "3:00 PM CAT • USB FIELD", "status": "UPCOMING", "minute": "", "homeScore": 0, "awayScore": 0 },
+        { "matchNo": "#07", "date": "2027-01-03", "home": "Luac Legends", "away": "Mut Ayiik Football", "time": "3:00 PM CAT • USB FIELD", "status": "UPCOMING", "minute": "", "homeScore": 0, "awayScore": 0 },
+        { "matchNo": "#08", "date": "2027-01-04", "home": "Alier Geng", "away": "Kogga F.F.", "time": "3:00 PM CAT • USB FIELD", "status": "UPCOMING", "minute": "", "homeScore": 0, "awayScore": 0 },
+        { "matchNo": "#09", "date": "2027-01-05", "home": "Ric Football", "away": "Kuech Atong Football", "time": "3:00 PM CAT • USB FIELD", "status": "UPCOMING", "minute": "", "homeScore": 0, "awayScore": 0 },
+        { "matchNo": "#10", "date": "2027-01-06", "home": "Luac Legends", "away": "Kogga F.F.", "time": "3:00 PM CAT • USB FIELD", "status": "UPCOMING", "minute": "", "homeScore": 0, "awayScore": 0 },
+        { "matchNo": "#11", "date": "2027-01-07", "home": "Mut Ayiik Football", "away": "Achuil Lith FC", "time": "3:00 PM CAT • USB FIELD", "status": "UPCOMING", "minute": "", "homeScore": 0, "awayScore": 0 },
+        { "matchNo": "#12", "date": "2027-01-08", "home": "Alier Geng", "away": "Kuech Atong Football", "time": "3:00 PM CAT • USB FIELD", "status": "UPCOMING", "minute": "", "homeScore": 0, "awayScore": 0 },
+        { "matchNo": "#13", "date": "2027-01-09", "home": "Luac Legends", "away": "Achuil Lith FC", "time": "3:00 PM CAT • USB FIELD", "status": "UPCOMING", "minute": "", "homeScore": 0, "awayScore": 0 },
+        { "matchNo": "#14", "date": "2027-01-10", "home": "Kogga F.F.", "away": "Kuech Atong Football", "time": "3:00 PM CAT • USB FIELD", "status": "UPCOMING", "minute": "", "homeScore": 0, "awayScore": 0 },
+        { "matchNo": "#15", "date": "2027-01-11", "home": "Mut Ayiik Football", "away": "Ric Football", "time": "3:00 PM CAT • USB FIELD", "status": "UPCOMING", "minute": "", "homeScore": 0, "awayScore": 0 },
+        { "matchNo": "#16", "date": "2027-01-13", "home": "Luac Legends", "away": "Kuech Atong Football", "time": "3:00 PM CAT • USB FIELD", "status": "UPCOMING", "minute": "", "homeScore": 0, "awayScore": 0 },
+        { "matchNo": "#17", "date": "2027-01-13", "home": "Achuil Lith FC", "away": "Ric Football", "time": "3:00 PM CAT • USB FIELD", "status": "UPCOMING", "minute": "", "homeScore": 0, "awayScore": 0 },
+        { "matchNo": "#18", "date": "2027-01-14", "home": "Mut Ayiik Football", "away": "Alier Geng", "time": "3:00 PM CAT • USB FIELD", "status": "UPCOMING", "minute": "", "homeScore": 0, "awayScore": 0 },
+        { "matchNo": "#19", "date": "2027-01-15", "home": "Luac Legends", "away": "Ric Football", "time": "3:00 PM CAT • USB FIELD", "status": "UPCOMING", "minute": "", "homeScore": 0, "awayScore": 0 },
+        { "matchNo": "#20", "date": "2027-01-16", "home": "Achuil Lith FC", "away": "Alier Geng", "time": "3:00 PM CAT • USB FIELD", "status": "UPCOMING", "minute": "", "homeScore": 0, "awayScore": 0 },
+        { "matchNo": "#21", "date": "2027-01-17", "home": "Kogga F.F.", "away": "Mut Ayiik Football", "time": "3:00 PM CAT • USB FIELD", "status": "UPCOMING", "minute": "", "homeScore": 0, "awayScore": 0 },
+        { "matchNo": "#22", "date": "2027-01-18", "home": "1st Place", "away": "4th Place", "time": "Semi-Final 1 • 3:00 PM CAT", "status": "UPCOMING", "minute": "", "homeScore": 0, "awayScore": 0 },
+        { "matchNo": "#23", "date": "2027-01-19", "home": "2nd Place", "away": "3rd Place", "time": "Semi-Final 2 • 3:00 PM CAT", "status": "UPCOMING", "minute": "", "homeScore": 0, "awayScore": 0 },
+        { "matchNo": "#24", "date": "2027-01-20", "home": "Loser SF1", "away": "Loser SF2", "time": "3rd-Place • 3:00 PM CAT", "status": "UPCOMING", "minute": "", "homeScore": 0, "awayScore": 0 },
+        { "matchNo": "#25", "date": "2027-01-21", "home": "Winner SF1", "away": "Winner SF2", "time": "GRAND FINAL • 3:00 PM CAT", "status": "UPCOMING", "minute": "", "homeScore": 0, "awayScore": 0 }
+      ]
+    },
+    { "id": "padang-peace", "name": "Padang Peace Tournament", "city": "Juba", "teams": [], "fixtures": [] },
+    {
+      "id": "panaruu-peace",
+      "name": "Panaruu Peace Tournament",
+      "city": "Juba",
+      "teams": [
+        { "name": "Aliiny Central Team", "code": "AC", "image": "ALIINY CENTRAL TEAM.jpg", "players": [], "stats": { "p": 0, "w": 0, "d": 0, "l": 0, "gd": 0, "pts": 0 } },
+        { "name": "Jam Jang Central Team", "code": "JJ", "image": "JAM JANG CENTRAL TEAM.jpg", "players": [], "stats": { "p": 0, "w": 0, "d": 0, "l": 0, "gd": 0, "pts": 0 } },
+        { "name": "Jau County", "code": "JC", "image": "JAU COUNTY.jpg", "players": [], "stats": { "p": 0, "w": 0, "d": 0, "l": 0, "gd": 0, "pts": 0 } },
+        { "name": "Lake-No County", "code": "LN", "image": "LAKE-NO COUNTY.jpg", "players": [], "stats": { "p": 0, "w": 0, "d": 0, "l": 0, "gd": 0, "pts": 0 } },
+        { "name": "Tuooc County", "code": "TC", "image": "TUOOC COUNTY.jpg", "players": [], "stats": { "p": 0, "w": 0, "d": 0, "l": 0, "gd": 0, "pts": 0 } },
+        { "name": "Wunkur Central Team", "code": "WC", "image": "WUNKUR CENTRAL TEAM.jpg", "players": [], "stats": { "p": 0, "w": 0, "d": 0, "l": 0, "gd": 0, "pts": 0 } }
+      ],
+      "fixtures": []
+    }
+  ]
+}
