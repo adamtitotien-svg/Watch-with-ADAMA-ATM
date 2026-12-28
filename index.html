@@ -3,7 +3,6 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="robots" content="noindex, nofollow" />
   <title>Watch with ADAMA ATM — Live Scores & Lineups</title>
   <style>
     :root {
@@ -30,6 +29,14 @@
       background: var(--bg);
       color: var(--text);
       padding-bottom: 78px;
+    }
+
+    /* Hide admin/edit controls from regular visitors */
+    body:not(.admin-mode) .gear-btn,
+    body:not(.admin-mode) [onclick="openLineupModal()"],
+    body:not(.admin-mode) [onclick="openStandingsModal()"],
+    body:not(.admin-mode) [onclick="openTeamModal()"] {
+      display: none !important;
     }
 
     header {
@@ -523,18 +530,18 @@
   <main>
     <section id="home" class="view active">
       <div class="match-hero">
-        <div class="section-label" id="todaySectionLabel">Today's Match • 2026-12-28</div>
+        <div class="section-label" id="todaySectionLabel">Next Match #02 • 2026-12-29</div>
         <div class="match-meta">
           <span id="heroTournamentLabel">Luac Akook Yiew Peace Tournament 2026 • USB FIELD</span>
-          <span class="live-badge"><span class="live-dot"></span> <span id="statusText">FT</span></span>
+          <span class="live-badge"><span class="live-dot"></span> <span id="statusText">UPCOMING</span></span>
         </div>
         <div style="display:none;">
-          <span id="homeNameDisplay">Alier Geng</span>
-          <span id="homeScoreDisplay">2</span>
-          <span id="awayNameDisplay">Ric Football</span>
-          <span id="awayScoreDisplay">1</span>
+          <span id="homeNameDisplay">Kuech Atong Football</span>
+          <span id="homeScoreDisplay">0</span>
+          <span id="awayNameDisplay">Mut Ayiik Football</span>
+          <span id="awayScoreDisplay">0</span>
           <span id="minuteDisplay"></span>
-          <span id="matchTimeDisplay">3:00 PM CAT • USB FIELD</span>
+          <span id="matchTimeDisplay">3:00 PM CAT • 2026-12-29</span>
         </div>
         <div id="todayMatchesList"></div>
         <div class="hero-actions">
@@ -544,7 +551,7 @@
       </div>
 
       <div class="card">
-        <h2>Results & Fixtures (#02–#25)</h2>
+        <h2>Results & Fixtures</h2>
         <div id="upcomingFixturesList"></div>
       </div>
     </section>
@@ -646,13 +653,13 @@
       <select id="inTournamentSelect" onchange="populateAdminTeamSelects()"></select>
       <label>Home Team</label>
       <select id="inHomeSelect" onchange="syncHomeTeamName()"></select>
-      <input id="inHomeName" type="text" value="Alier Geng" style="margin-top:6px;" />
-      <label>Home Score</label><input id="inHomeScore" type="number" min="0" value="2" />
+      <input id="inHomeName" type="text" value="Kuech Atong Football" style="margin-top:6px;" />
+      <label>Home Score</label><input id="inHomeScore" type="number" min="0" value="0" />
       <label>Away Team</label>
       <select id="inAwaySelect" onchange="syncAwayTeamName()"></select>
-      <input id="inAwayName" type="text" value="Ric Football" style="margin-top:6px;" />
-      <label>Away Score</label><input id="inAwayScore" type="number" min="0" value="1" />
-      <label>Status (e.g. UPCOMING, LIVE, FT)</label><input id="inStatus" type="text" value="FT" />
+      <input id="inAwayName" type="text" value="Mut Ayiik Football" style="margin-top:6px;" />
+      <label>Away Score</label><input id="inAwayScore" type="number" min="0" value="0" />
+      <label>Status (e.g. UPCOMING, LIVE, FT)</label><input id="inStatus" type="text" value="UPCOMING" />
       <label>Minute (e.g. 67', 90+2', or leave blank for FT)</label><input id="inMinute" type="text" value="" placeholder="e.g. 67'" />
       <label>Match Time / Note</label><input id="inTime" type="text" value="3:00 PM CAT • USB FIELD" />
       <label class="checkbox-row">
@@ -784,7 +791,7 @@
           { name: 'Luac Legends', code: 'LL', image: '', players: [], stats: { p: 0, w: 0, d: 0, l: 0, gd: 0, pts: 0 } }
         ],
         fixtures: [
-          { matchNo: '#01', date: '2026-12-28', home: 'Alier Geng', away: 'Ric Football', time: '3:00 PM CAT • USB FIELD', status: 'FT', minute: '', homeScore: 2, awayScore: 1 },
+          { matchNo: '#01', date: '2026-12-26', home: 'Alier Geng', away: 'Ric Football', time: '3:00 PM CAT • USB FIELD', status: 'FT', minute: '', homeScore: 2, awayScore: 1 },
           { matchNo: '#02', date: '2026-12-29', home: 'Kuech Atong Football', away: 'Mut Ayiik Football', time: '3:00 PM CAT • USB FIELD', status: 'UPCOMING', minute: '', homeScore: 0, awayScore: 0 },
           { matchNo: '#03', date: '2026-12-30', home: 'Achuil Lith FC', away: 'Kogga F.F.', time: '3:00 PM CAT • USB FIELD', status: 'UPCOMING', minute: '', homeScore: 0, awayScore: 0 },
           { matchNo: '#04', date: '2026-12-31', home: 'Luac Legends', away: 'Alier Geng', time: '3:00 PM CAT • USB FIELD', status: 'UPCOMING', minute: '', homeScore: 0, awayScore: 0 },
@@ -828,16 +835,16 @@
       }
     ];
 
-    const STORAGE_KEY = 'atm_tournaments_v15';
-    const MATCH_HISTORY_KEY = 'atm_match_history_v15';
+    const STORAGE_KEY = 'atm_tournaments_v16';
+    const MATCH_HISTORY_KEY = 'atm_match_history_v16';
 
     let tournaments = JSON.parse(localStorage.getItem(STORAGE_KEY)) || DEFAULT_TOURNAMENTS;
     let matchHistory = JSON.parse(localStorage.getItem(MATCH_HISTORY_KEY)) || [];
     let activeTournamentId = null;
     let selectedStandingsId = tournaments[0]?.id || 'luach-akook-yiew';
     let activeMatchTournamentId = tournaments[0]?.id || 'luach-akook-yiew';
-    let activeHomeTeamName = 'Alier Geng';
-    let activeAwayTeamName = 'Ric Football';
+    let activeHomeTeamName = 'Kuech Atong Football';
+    let activeAwayTeamName = 'Mut Ayiik Football';
 
     function getTodayIso() {
       const now = new Date();
@@ -901,7 +908,11 @@
       const t = tournaments.find(item => item.id === activeMatchTournamentId) || tournaments[0];
       const fixtures = t?.fixtures || [];
 
-      const todaysFixtures = fixtures.filter(f => f.date === todayIso);
+      const openTodaysFixtures = fixtures.filter(f => f.date === todayIso && f.status !== 'FT');
+      const todaysFixtures = openTodaysFixtures.length
+        ? openTodaysFixtures
+        : fixtures.filter(f => f.date === todayIso);
+
       const topMatches = todaysFixtures.length
         ? todaysFixtures
         : (fixtures.filter(f => f.status !== 'FT').slice(0, 1).length
@@ -1243,7 +1254,7 @@
     function renderRosterList(elId, team) {
       const el = document.getElementById(elId);
       const players = team.players?.length ? team.players : [];
-      if (!players.length) { el.innerHTML = `<li style="color:var(--muted);">No players added yet. Tap <strong>Edit Lineups</strong>.</li>`; return; }
+      if (!players.length) { el.innerHTML = `<li style="color:var(--muted);">No players added yet.</li>`; return; }
       el.innerHTML = players.map((p, idx) => {
         const parsed = parsePlayerLine(p, idx);
         return `<li><span><span class="p-num">${parsed.num}</span>${parsed.name}</span><span>${parsed.pos}</span></li>`;
@@ -1432,6 +1443,10 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('admin') === '1') {
+        document.body.classList.add('admin-mode');
+      }
       applyFacebookLinks();
       updateUndoButtonState();
       renderHomeSchedule();
