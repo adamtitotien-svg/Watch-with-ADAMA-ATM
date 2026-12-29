@@ -1,0 +1,1476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Watch with ADAMA ATM — Live Scores & Lineups</title>
+  <meta name="description" content="Live scores, lineups, standings, and fixtures for South Sudan community football on Watch with ADAMA ATM." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://adamtitotien-svg.github.io/Watch-with-ADAMA-ATM/" />
+  <meta property="og:title" content="Watch with ADAMA ATM — Live Scores & Lineups" />
+  <meta property="og:description" content="Live scores, lineups, standings, and fixtures for South Sudan community football." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://adamtitotien-svg.github.io/Watch-with-ADAMA-ATM/" />
+  <!-- Paste Google Search Console verification tag here when verifying -->
+  <style>
+    :root {
+      --green-dark: #0b4a26;
+      --green-mid: #116634;
+      --accent: #facc15;
+      --bg: #0e1411;
+      --card: #161f1a;
+      --card-light: #1f2b24;
+      --text: #f3f7f4;
+      --muted: #9eb3a6;
+      --live: #ef4444;
+      --fb: #1877f2;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 78px;
+    }
+
+    body:not(.admin-mode) .gear-btn,
+    body:not(.admin-mode) [onclick="openLineupModal()"],
+    body:not(.admin-mode) [onclick="openStandingsModal()"],
+    body:not(.admin-mode) [onclick="openTeamModal()"] {
+      display: none !important;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--green-dark), #07331a);
+      padding: 14px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+    }
+
+    .header-top {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #0b2e19;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+    }
+    .brand h1 { font-size: 17px; font-weight: 800; line-height: 1.1; }
+    .brand span { font-size: 11px; color: var(--accent); font-weight: 600; }
+
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+    .fb-btn {
+      background: var(--fb);
+      color: #fff;
+      text-decoration: none;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .gear-btn {
+      background: rgba(255, 255, 255, 0.14);
+      border: none;
+      color: #fff;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .tabs {
+      max-width: 900px;
+      margin: 12px auto 0;
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      background: none;
+      border: none;
+      color: #b7d2c1;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 6px 2px 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      border-bottom: 3px solid transparent;
+    }
+    .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+    main { max-width: 900px; margin: 0 auto; padding: 16px; }
+    .view { display: none; }
+    .view.active { display: block; }
+
+    .section-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .mini-team {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .mini-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+      background: var(--card-light);
+      flex-shrink: 0;
+    }
+
+    .today-match-card {
+      background: var(--card-light);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .match-hero {
+      background: linear-gradient(160deg, var(--green-mid), var(--card));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .match-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 14px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .live-badge {
+      background: var(--live);
+      color: #fff;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 11px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      background: #fff;
+      border-radius: 50%;
+      animation: pulse 1.2s infinite;
+    }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn-outline:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .card h2 {
+      font-size: 15px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .standings-toolbar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .pill-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pill-btn {
+      background: var(--card-light);
+      color: var(--muted);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .pill-btn.active { background: var(--green-dark); color: var(--accent); border-color: var(--accent); }
+    .select-input {
+      background: var(--card-light);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .league-item {
+      background: var(--card-light);
+      padding: 13px 14px;
+      border-radius: 12px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+    .league-item:hover { border-color: var(--accent); }
+    .league-item strong { font-size: 14px; display: block; }
+    .league-item small { color: var(--muted); font-size: 12px; }
+
+    .fixture-item {
+      background: var(--card-light);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .fixture-time {
+      background: var(--green-dark);
+      color: var(--accent);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th {
+      text-align: left;
+      color: #4ade80;
+      font-size: 11px;
+      padding: 8px 4px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    td { padding: 10px 4px; border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
+    th.num, td.num { text-align: center; width: 34px; }
+
+    .standings-team { display: inline-flex; align-items: center; gap: 8px; }
+    .standings-logo {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+      flex-shrink: 0;
+    }
+
+    .pos {
+      display: inline-grid;
+      place-items: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: var(--card-light);
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .pos.top1 { background: #2563eb; }
+    .pos.top2 { background: #16a34a; }
+
+    .pitch {
+      background: linear-gradient(180deg, #1b7a3d 0%, #156231 50%, #1b7a3d 100%);
+      border: 2px solid rgba(255, 255, 255, 0.65);
+      border-radius: 12px;
+      padding: 16px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      position: relative;
+    }
+    .pitch::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      border-top: 2px solid rgba(255, 255, 255, 0.45);
+    }
+    .pitch-row { display: flex; justify-content: space-around; align-items: center; z-index: 1; }
+    .player-node { text-align: center; width: 78px; }
+    .jersey {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      margin: 0 auto 4px;
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 900;
+      border: 2px solid #fff;
+    }
+    .jersey.home { background: #1d4ed8; color: #fff; }
+    .jersey.away { background: #dc2626; color: #fff; }
+    .p-name {
+      font-size: 10px;
+      font-weight: 700;
+      background: rgba(0, 0, 0, 0.55);
+      padding: 2px 5px;
+      border-radius: 4px;
+      color: var(--muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .roster-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+    @media (max-width: 600px) { .roster-grid { grid-template-columns: 1fr; } }
+    .roster-list { list-style: none; font-size: 13px; }
+    .roster-list li {
+      padding: 7px 6px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+    }
+    .p-num { color: var(--accent); font-weight: 800; margin-right: 6px; }
+
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; }
+    .photo-card { background: var(--card-light); border-radius: 12px; overflow: hidden; }
+    .photo-card img { width: 100%; height: 150px; object-fit: cover; display: block; }
+    .photo-caption { padding: 10px; font-size: 12px; }
+
+    .build-footer {
+      max-width: 900px;
+      margin: 8px auto 16px;
+      padding: 8px 12px;
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      z-index: 200;
+      place-items: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal {
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 18px;
+      width: 100%;
+      max-width: 460px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal label { display: block; font-size: 12px; color: var(--muted); margin-top: 10px; }
+    .modal input, .modal select, .modal textarea {
+      width: 100%;
+      padding: 8px 10px;
+      margin-top: 4px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: var(--card-light);
+      color: #fff;
+      font-size: 12px;
+    }
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--text);
+    }
+    .checkbox-row input { width: auto; margin: 0; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+    .sync-box {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .sync-status {
+      font-size: 11px;
+      color: var(--accent);
+      margin-top: 6px;
+      min-height: 15px;
+    }
+    .btn-save {
+      background: var(--green-mid);
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #0d1410;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 8px 0 10px;
+      z-index: 100;
+    }
+    .bnav-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+    }
+    .bnav-btn.active { color: var(--accent); }
+    .bnav-icon { font-size: 18px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-top">
+      <div class="brand">
+        <div class="brand-logo">ATM</div>
+        <div>
+          <h1>Watch with ADAMA ATM</h1>
+          <span>South Sudan Football Hub</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a class="fb-btn" data-fb-link href="https://www.facebook.com/profile.php?id=61597806163542" target="_blank" rel="noopener">f Watch Live</a>
+        <button class="gear-btn" onclick="openAdmin()" title="Update Live Score">⚙️</button>
+      </div>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="showTab('home')">LIVE & SCORES</button>
+      <button class="tab-btn" onclick="showTab('lineups')">LINEUPS & PLAYERS</button>
+      <button class="tab-btn" onclick="showTab('standings')">STANDINGS</button>
+      <button class="tab-btn" onclick="showTab('leagues')">LEAGUES</button>
+      <button class="tab-btn" onclick="showTab('photos')">PLAYS & PHOTOS</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="view active">
+      <div class="match-hero">
+        <div class="section-label" id="todaySectionLabel">Next Match #02 • 2026-12-29</div>
+        <div class="match-meta">
+          <span id="heroTournamentLabel">Luac Akook Yiew Peace Tournament 2026 • USB FIELD</span>
+          <span class="live-badge"><span class="live-dot"></span> <span id="statusText">UPCOMING</span></span>
+        </div>
+        <div style="display:none;">
+          <span id="homeNameDisplay">Kuech Atong Football</span>
+          <span id="homeScoreDisplay">0</span>
+          <span id="awayNameDisplay">Mut Ayiik Football</span>
+          <span id="awayScoreDisplay">0</span>
+          <span id="minuteDisplay"></span>
+          <span id="matchTimeDisplay">3:00 PM CAT • 2026-12-29</span>
+        </div>
+        <div id="todayMatchesList"></div>
+        <div class="hero-actions">
+          <a class="fb-btn" data-fb-link href="https://www.facebook.com/profile.php?id=61597806163542" target="_blank" rel="noopener">📺 Watch on Facebook Live</a>
+          <button class="btn-outline" onclick="showTab('lineups')">View Lineups & Players</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Results & Fixtures</h2>
+        <div id="upcomingFixturesList"></div>
+      </div>
+    </section>
+
+    <section id="lineups" class="view">
+      <div class="card">
+        <h2>
+          <span>Match Lineup Formation</span>
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <select id="lineupTournamentSelect" class="select-input" onchange="onLineupTournamentChange()"></select>
+            <button class="btn-outline" onclick="openLineupModal()">Edit Lineups</button>
+          </div>
+        </h2>
+        <div class="pitch" id="pitchContainer"></div>
+      </div>
+
+      <div class="roster-grid">
+        <div class="card">
+          <h2 style="color:#60a5fa;"><span id="homeRosterTitle">Alier Geng — Squad List</span></h2>
+          <ul class="roster-list" id="homeRosterList"></ul>
+        </div>
+        <div class="card">
+          <h2 style="color:#f87171;"><span id="awayRosterTitle">Ric Football — Squad List</span></h2>
+          <ul class="roster-list" id="awayRosterList"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="standings" class="view">
+      <div class="card">
+        <h2>
+          <span id="standingsTitle">Tournament Standings</span>
+          <button class="btn-outline" onclick="openStandingsModal()">Edit Table</button>
+        </h2>
+        <div class="standings-toolbar">
+          <div class="pill-row" id="standingsPills"></div>
+          <select id="standingsSelect" class="select-input" onchange="selectStandingsTournament(this.value)"></select>
+        </div>
+        <table>
+          <thead>
+            <tr><th>#</th><th>Team</th><th class="num">P</th><th class="num">W</th><th class="num">D</th><th class="num">L</th><th class="num">GD</th><th class="num">Pts</th></tr>
+          </thead>
+          <tbody id="standingsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="leagues" class="view">
+      <div class="card" id="leaguesListCard">
+        <h2>Leagues & Tournaments</h2>
+        <div id="leaguesList"></div>
+      </div>
+
+      <div class="card" id="leagueDetailCard" style="display:none;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:12px; flex-wrap:wrap;">
+          <div>
+            <button class="btn-outline" onclick="backToLeagues()" style="margin-bottom:8px;">← All Leagues</button>
+            <h2 id="detailLeagueTitle" style="margin:0;"></h2>
+            <small id="detailLeagueCity" style="color:var(--muted);"></small>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn-outline" onclick="goToStandingsForActive()">View Standings</button>
+            <button class="btn-outline" onclick="openTeamModal()">+ Add Team</button>
+          </div>
+        </div>
+        <div id="leagueTeamsList"></div>
+        <h2 style="margin-top:16px;">Tournament Fixtures</h2>
+        <div id="leagueFixturesList"></div>
+      </div>
+    </section>
+
+    <section id="photos" class="view">
+      <div class="card">
+        <h2>Tournament Teams & Photos</h2>
+        <div class="gallery-grid">
+          <div class="photo-card"><img src="ALIER%20GENG.jpg" alt="Alier Geng" /><div class="photo-caption"><strong>Alier Geng</strong></div></div>
+          <div class="photo-card"><img src="RIC%20FOOTBALL.jpg" alt="Ric Football" /><div class="photo-caption"><strong>Ric Football</strong></div></div>
+          <div class="photo-card"><img src="ACHUIL%20LITH%20FC.jpg" alt="Achuil Lith FC" /><div class="photo-caption"><strong>Achuil Lith FC</strong></div></div>
+          <div class="photo-card"><img src="KOGGA%20F.F.jpg" alt="Kogga F.F." /><div class="photo-caption"><strong>Kogga F.F.</strong></div></div>
+          <div class="photo-card"><img src="KUECH%20ATONG%20FOOTBALL.jpg" alt="Kuech Atong Football" /><div class="photo-caption"><strong>Kuech Atong Football</strong></div></div>
+          <div class="photo-card"><img src="MUT%20AYIIK%20FOOTBALL.jpg" alt="Mut Ayiik Football" /><div class="photo-caption"><strong>Mut Ayiik Football</strong></div></div>
+          <div class="photo-card"><img src="ALIINY%20CENTRAL%20TEAM.jpg" alt="Aliiny Central Team" /><div class="photo-caption"><strong>Aliiny Central Team</strong></div></div>
+          <div class="photo-card"><img src="JAM%20JANG%20CENTRAL%20TEAM.jpg" alt="Jam Jang Central Team" /><div class="photo-caption"><strong>Jam Jang Central Team</strong></div></div>
+          <div class="photo-card"><img src="JAU%20COUNTY.jpg" alt="Jau County" /><div class="photo-caption"><strong>Jau County</strong></div></div>
+          <div class="photo-card"><img src="LAKE-NO%20COUNTY.jpg" alt="Lake-No County" /><div class="photo-caption"><strong>Lake-No County</strong></div></div>
+          <div class="photo-card"><img src="TUOOC%20COUNTY.jpg" alt="Tuooc County" /><div class="photo-caption"><strong>Tuooc County</strong></div></div>
+          <div class="photo-card"><img src="WUNKUR%20CENTRAL%20TEAM.jpg" alt="Wunkur Central Team" /><div class="photo-caption"><strong>Wunkur Central Team</strong></div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="build-footer" id="buildFooter">Build: loading...</footer>
+
+  <div id="adminModal" class="modal-backdrop">
+    <div class="modal">
+      <h3>Quick Score Update</h3>
+      <label>Tournament</label>
+      <select id="inTournamentSelect" onchange="populateAdminTeamSelects()"></select>
+      <label>Home Team</label>
+      <select id="inHomeSelect" onchange="syncHomeTeamName()"></select>
+      <input id="inHomeName" type="text" value="Kuech Atong Football" style="margin-top:6px;" />
+      <label>Home Score</label><input id="inHomeScore" type="number" min="0" value="0" />
+      <label>Away Team</label>
+      <select id="inAwaySelect" onchange="syncAwayTeamName()"></select>
+      <input id="inAwayName" type="text" value="Mut Ayiik Football" style="margin-top:6px;" />
+      <label>Away Score</label><input id="inAwayScore" type="number" min="0" value="0" />
+      <label>Status (e.g. UPCOMING, LIVE, FT)</label><input id="inStatus" type="text" value="UPCOMING" />
+      <label>Minute (e.g. 67', 90+2', or leave blank for FT)</label><input id="inMinute" type="text" value="" placeholder="e.g. 67'" />
+      <label>Match Time / Note</label><input id="inTime" type="text" value="3:00 PM CAT • USB FIELD" />
+      <label class="checkbox-row">
+        <input id="inUpdateStandings" type="checkbox" checked />
+        <span>Automatically update Standings (P, W, D, L, GD, Pts)</span>
+      </label>
+      <label class="checkbox-row">
+        <input id="inAutoPublish" type="checkbox" checked />
+        <span>Auto-publish scores.json via SCORE_DISPATCH_URL</span>
+      </label>
+      <div class="modal-actions">
+        <button id="btnResetZero" class="btn-outline" type="button" onclick="resetStandingsToZero()">Reset 0-0</button>
+        <button id="btnUndoMatch" class="btn-outline" type="button" onclick="undoLastMatch()" disabled>Undo Last Match</button>
+        <button class="btn-outline" type="button" onclick="closeAdmin()">Cancel</button>
+        <button class="btn-save" type="button" onclick="saveScore()">Update</button>
+      </div>
+
+      <div class="sync-box">
+        <h3>Share With Visitors (scores.json)</h3>
+        <label>Snapshot JSON (paste to Import or copy from Export)</label>
+        <textarea id="syncJsonArea" rows="5" placeholder='{"scoreboard":{...},"tournaments":[...]}'></textarea>
+        <div class="modal-actions">
+          <button class="btn-outline" type="button" onclick="publishScoresToGitHub(true)">Publish to GitHub</button>
+          <button class="btn-outline" type="button" onclick="exportScoresJson(false)">Copy JSON</button>
+          <button class="btn-outline" type="button" onclick="exportScoresJson(true)">Download scores.json</button>
+          <button class="btn-save" type="button" onclick="importScoresJson()">Import JSON</button>
+        </div>
+        <div id="syncStatus" class="sync-status"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="lineupModal" class="modal-backdrop">
+    <div class="modal">
+      <h3>Edit Match Lineups</h3>
+      <label>Tournament</label>
+      <select id="luTournamentSelect" onchange="populateLineupModalTeams()"></select>
+      <label>Home Team</label>
+      <select id="luHomeSelect" onchange="loadLineupTextarea('home')"></select>
+      <textarea id="luHomePlayers" rows="6" placeholder="1 Deng (GK)&#10;2 M. Lual&#10;..."></textarea>
+      <label>Away Team</label>
+      <select id="luAwaySelect" onchange="loadLineupTextarea('away')"></select>
+      <textarea id="luAwayPlayers" rows="6" placeholder="1 Chol (GK)&#10;2 A. Deng&#10;..."></textarea>
+      <div class="modal-actions">
+        <button class="btn-outline" type="button" onclick="closeLineupModal()">Cancel</button>
+        <button class="btn-save" type="button" onclick="saveLineups()">Save Lineups</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="teamModal" class="modal-backdrop">
+    <div class="modal">
+      <h3>Add Team to Tournament</h3>
+      <label>Team Name</label><input id="inTeamName" type="text" placeholder="e.g. Alier Geng" />
+      <label>Short Code (2-3 letters)</label><input id="inTeamCode" type="text" placeholder="e.g. AG" maxlength="3" />
+      <label>Image Filename (optional)</label><input id="inTeamImage" type="text" placeholder="e.g. ALIER GENG.jpg" />
+      <label>Players (one per line, optional)</label><textarea id="inTeamPlayers" rows="4" placeholder="1 Deng (GK)&#10;9 M. Atem"></textarea>
+      <div class="modal-actions">
+        <button class="btn-outline" type="button" onclick="closeTeamModal()">Cancel</button>
+        <button class="btn-save" type="button" onclick="saveTournamentTeam()">Save Team</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="standingsModal" class="modal-backdrop">
+    <div class="modal">
+      <h3>Update Team Standings</h3>
+      <label>Team</label>
+      <select id="stTeamSelect"></select>
+      <div class="grid-2">
+        <div><label>P</label><input id="stP" type="number" min="0" value="0" /></div>
+        <div><label>W</label><input id="stW" type="number" min="0" value="0" /></div>
+        <div><label>D</label><input id="stD" type="number" min="0" value="0" /></div>
+        <div><label>L</label><input id="stL" type="number" min="0" value="0" /></div>
+        <div><label>GD</label><input id="stGD" type="number" value="0" /></div>
+        <div><label>Pts</label><input id="stPts" type="number" min="0" value="0" /></div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-outline" type="button" onclick="closeStandingsModal()">Cancel</button>
+        <button class="btn-save" type="button" onclick="saveStandingsRow()">Save Row</button>
+      </div>
+    </div>
+  </div>
+
+  <nav class="bottom-nav">
+    <button class="bnav-btn active" onclick="showTab('home')"><span class="bnav-icon">🏠</span>All Games</button>
+    <button class="bnav-btn" onclick="showTab('lineups')"><span class="bnav-icon">📋</span>Lineups</button>
+    <button class="bnav-btn" onclick="showTab('standings')"><span class="bnav-icon">📊</span>Standings</button>
+    <button class="bnav-btn" onclick="showTab('leagues')"><span class="bnav-icon">🏆</span>Leagues</button>
+  </nav>
+
+  <script>
+    const FACEBOOK_URL = 'https://www.facebook.com/profile.php?id=61597806163542';
+    const PUBLIC_SCORES_URL = './scores.json';
+    const SCORE_DISPATCH_URL = '';
+    const POSITIONS = ['GK', 'DEF', 'DEF', 'DEF', 'DEF', 'MID', 'MID', 'MID', 'FWD', 'FWD', 'FWD'];
+    const NUMBERS = ['1', '2', '4', '5', '3', '6', '8', '10', '7', '9', '11'];
+
+    const DEFAULT_TOURNAMENTS = [
+      {
+        id: 'luach-akook-yiew',
+        name: 'Luac Akook Yiew Peace Tournament',
+        city: 'USB FIELD • Juba',
+        teams: [
+          {
+            name: 'Alier Geng',
+            code: 'AG',
+            image: 'ALIER GENG.jpg',
+            players: [
+              '1 Deng (GK)', '2 M. Lual', '4 A. Garang', '5 P. Mabior', '3 J. Kuol',
+              '6 D. Akot', '8 S. Mayik', '10 E. Wol', '7 T. Chol', '9 M. Atem', '11 K. Bol'
+            ],
+            stats: { p: 1, w: 1, d: 0, l: 0, gd: 1, pts: 3 }
+          },
+          {
+            name: 'Ric Football',
+            code: 'RC',
+            image: 'RIC FOOTBALL.jpg',
+            players: [
+              '1 Chol (GK)', '2 A. Deng', '4 B. Nhial', '5 R. Majok', '3 G. Mach',
+              '6 L. Gai', '8 N. Kur', '10 S. Dut', '7 M. Ayuel', '9 P. Jok', '11 D. Thon'
+            ],
+            stats: { p: 1, w: 0, d: 0, l: 1, gd: -1, pts: 0 }
+          },
+          { name: 'Achuil Lith FC', code: 'AL', image: 'ACHUIL LITH FC.jpg', players: [], stats: { p: 0, w: 0, d: 0, l: 0, gd: 0, pts: 0 } },
+          { name: 'Kogga F.F.', code: 'KG', image: 'KOGGA F.F.jpg', players: [], stats: { p: 0, w: 0, d: 0, l: 0, gd: 0, pts: 0 } },
+          { name: 'Kuech Atong Football', code: 'KA', image: 'KUECH ATONG FOOTBALL.jpg', players: [], stats: { p: 0, w: 0, d: 0, l: 0, gd: 0, pts: 0 } },
+          { name: 'Mut Ayiik Football', code: 'MA', image: 'MUT AYIIK FOOTBALL.jpg', players: [], stats: { p: 0, w: 0, d: 0, l: 0, gd: 0, pts: 0 } },
+          { name: 'Luac Legends', code: 'LL', image: '', players: [], stats: { p: 0, w: 0, d: 0, l: 0, gd: 0, pts: 0 } }
+        ],
+        fixtures: [
+          { matchNo: '#01', date: '2026-12-26', home: 'Alier Geng', away: 'Ric Football', time: '3:00 PM CAT • USB FIELD', status: 'FT', minute: '', homeScore: 2, awayScore: 1 },
+          { matchNo: '#02', date: '2026-12-29', home: 'Kuech Atong Football', away: 'Mut Ayiik Football', time: '3:00 PM CAT • USB FIELD', status: 'UPCOMING', minute: '', homeScore: 0, awayScore: 0 },
+          { matchNo: '#03', date: '2026-12-30', home: 'Achuil Lith FC', away: 'Kogga F.F.', time: '3:00 PM CAT • USB FIELD', status: 'UPCOMING', minute: '', homeScore: 0, awayScore: 0 },
+          { matchNo: '#04', date: '2026-12-31', home: 'Luac Legends', away: 'Alier Geng', time: '3:00 PM CAT • USB FIELD', status: 'UPCOMING', minute: '', homeScore: 0, awayScore: 0 },
+          { matchNo: '#05', date: '2027-01-01', home: 'Ric Football', away: 'Kogga F.F.', time: '3:00 PM CAT • USB FIELD', status: 'UPCOMING', minute: '', homeScore: 0, awayScore: 0 },
+          { matchNo: '#06', date: '2027-01-02', home: 'Kuech Atong Football', away: 'Achuil Lith FC', time: '3:00 PM CAT • USB FIELD', status: 'UPCOMING', minute: '', homeScore: 0, awayScore: 0 },
+          { matchNo: '#07', date: '2027-01-03', home: 'Luac Legends', away: 'Mut Ayiik Football', time: '3:00 PM CAT • USB FIELD', status: 'UPCOMING', minute: '', homeScore: 0, awayScore: 0 },
+          { matchNo: '#08', date: '2027-01-04', home: 'Alier Geng', away: 'Kogga F.F.', time: '3:00 PM CAT • USB FIELD', status: 'UPCOMING', minute: '', homeScore: 0, awayScore: 0 },
+          { matchNo: '#09', date: '2027-01-05', home: 'Ric Football', away: 'Kuech Atong Football', time: '3:00 PM CAT • USB FIELD', status: 'UPCOMING', minute: '', homeScore: 0, awayScore: 0 },
+          { matchNo: '#10', date: '2027-01-06', home: 'Luac Legends', away: 'Kogga F.F.', time: '3:00 PM CAT • USB FIELD', status: 'UPCOMING', minute: '', homeScore: 0, awayScore: 0 },
+          { matchNo: '#11', date: '2027-01-07', home: 'Mut Ayiik Football', away: 'Achuil Lith FC', time: '3:00 PM CAT • USB FIELD', status: 'UPCOMING', minute: '', homeScore: 0, awayScore: 0 },
+          { matchNo: '#12', date: '2027-01-08', home: 'Alier Geng', away: 'Kuech Atong Football', time: '3:00 PM CAT • USB FIELD', status: 'UPCOMING', minute: '', homeScore: 0, awayScore: 0 },
+          { matchNo: '#13', date: '2027-01-09', home: 'Luac Legends', away: 'Achuil Lith FC', time: '3:00 PM CAT • USB FIELD', status: 'UPCOMING', minute: '', homeScore: 0, awayScore: 0 },
+          { matchNo: '#14', date: '2027-01-10', home: 'Kogga F.F.', away: 'Kuech Atong Football', time: '3:00 PM CAT • USB FIELD', status: 'UPCOMING', minute: '', homeScore: 0, awayScore: 0 },
+          { matchNo: '#15', date: '2027-01-11', home: 'Mut Ayiik Football', away: 'Ric Football', time: '3:00 PM CAT • USB FIELD', status: 'UPCOMING', minute: '', homeScore: 0, awayScore: 0 },
+          { matchNo: '#16', date: '2027-01-13', home: 'Luac Legends', away: 'Kuech Atong Football', time: '3:00 PM CAT • USB FIELD', status: 'UPCOMING', minute: '', homeScore: 0, awayScore: 0 },
+          { matchNo: '#17', date: '2027-01-13', home: 'Achuil Lith FC', away: 'Ric Football', time: '3:00 PM CAT • USB FIELD', status: 'UPCOMING', minute: '', homeScore: 0, awayScore: 0 },
+          { matchNo: '#18', date: '2027-01-14', home: 'Mut Ayiik Football', away: 'Alier Geng', time: '3:00 PM CAT • USB FIELD', status: 'UPCOMING', minute: '', homeScore: 0, awayScore: 0 },
+          { matchNo: '#19', date: '2027-01-15', home: 'Luac Legends', away: 'Ric Football', time: '3:00 PM CAT • USB FIELD', status: 'UPCOMING', minute: '', homeScore: 0, awayScore: 0 },
+          { matchNo: '#20', date: '2027-01-16', home: 'Achuil Lith FC', away: 'Alier Geng', time: '3:00 PM CAT • USB FIELD', status: 'UPCOMING', minute: '', homeScore: 0, awayScore: 0 },
+          { matchNo: '#21', date: '2027-01-17', home: 'Kogga F.F.', away: 'Mut Ayiik Football', time: '3:00 PM CAT • USB FIELD', status: 'UPCOMING', minute: '', homeScore: 0, awayScore: 0 },
+          { matchNo: '#22', date: '2027-01-18', home: '1st Place', away: '4th Place', time: 'Semi-Final 1 • 3:00 PM CAT', status: 'UPCOMING', minute: '', homeScore: 0, awayScore: 0 },
+          { matchNo: '#23', date: '2027-01-19', home: '2nd Place', away: '3rd Place', time: 'Semi-Final 2 • 3:00 PM CAT', status: 'UPCOMING', minute: '', homeScore: 0, awayScore: 0 },
+          { matchNo: '#24', date: '2027-01-20', home: 'Loser SF1', away: 'Loser SF2', time: '3rd-Place • 3:00 PM CAT', status: 'UPCOMING', minute: '', homeScore: 0, awayScore: 0 },
+          { matchNo: '#25', date: '2027-01-21', home: 'Winner SF1', away: 'Winner SF2', time: 'GRAND FINAL • 3:00 PM CAT', status: 'UPCOMING', minute: '', homeScore: 0, awayScore: 0 }
+        ]
+      },
+      { id: 'padang-peace', name: 'Padang Peace Tournament', city: 'Juba', teams: [], fixtures: [] },
+      {
+        id: 'panaruu-peace',
+        name: 'Panaruu Peace Tournament',
+        city: 'Juba',
+        teams: [
+          { name: 'Aliiny Central Team', code: 'AC', image: 'ALIINY CENTRAL TEAM.jpg', players: [], stats: { p: 0, w: 0, d: 0, l: 0, gd: 0, pts: 0 } },
+          { name: 'Jam Jang Central Team', code: 'JJ', image: 'JAM JANG CENTRAL TEAM.jpg', players: [], stats: { p: 0, w: 0, d: 0, l: 0, gd: 0, pts: 0 } },
+          { name: 'Jau County', code: 'JC', image: 'JAU COUNTY.jpg', players: [], stats: { p: 0, w: 0, d: 0, l: 0, gd: 0, pts: 0 } },
+          { name: 'Lake-No County', code: 'LN', image: 'LAKE-NO COUNTY.jpg', players: [], stats: { p: 0, w: 0, d: 0, l: 0, gd: 0, pts: 0 } },
+          { name: 'Tuooc County', code: 'TC', image: 'TUOOC COUNTY.jpg', players: [], stats: { p: 0, w: 0, d: 0, l: 0, gd: 0, pts: 0 } },
+          { name: 'Wunkur Central Team', code: 'WC', image: 'WUNKUR CENTRAL TEAM.jpg', players: [], stats: { p: 0, w: 0, d: 0, l: 0, gd: 0, pts: 0 } }
+        ],
+        fixtures: []
+      }
+    ];
+
+    const STORAGE_KEY = 'atm_tournaments_v16';
+    const MATCH_HISTORY_KEY = 'atm_match_history_v16';
+
+    let tournaments = JSON.parse(localStorage.getItem(STORAGE_KEY)) || DEFAULT_TOURNAMENTS;
+    let matchHistory = JSON.parse(localStorage.getItem(MATCH_HISTORY_KEY)) || [];
+    let activeTournamentId = null;
+    let selectedStandingsId = tournaments[0]?.id || 'luach-akook-yiew';
+    let activeMatchTournamentId = tournaments[0]?.id || 'luach-akook-yiew';
+    let activeHomeTeamName = 'Kuech Atong Football';
+    let activeAwayTeamName = 'Mut Ayiik Football';
+
+    function getTodayIso() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function ensureStats(team) {
+      team.stats = team.stats || { p: 0, w: 0, d: 0, l: 0, gd: 0, pts: 0 };
+      return team.stats;
+    }
+
+    function saveTournaments() { localStorage.setItem(STORAGE_KEY, JSON.stringify(tournaments)); }
+    function saveMatchHistory() { localStorage.setItem(MATCH_HISTORY_KEY, JSON.stringify(matchHistory.slice(-15))); }
+
+    function updateUndoButtonState() {
+      const btn = document.getElementById('btnUndoMatch');
+      if (!btn) return;
+      btn.disabled = matchHistory.length === 0;
+      btn.title = matchHistory.length ? `Undo ${matchHistory[matchHistory.length - 1].label}` : 'No match updates to undo';
+    }
+
+    function applyFacebookLinks() {
+      document.querySelectorAll('[data-fb-link]').forEach(el => { el.href = FACEBOOK_URL; });
+    }
+
+    function formatMatchClock(status, minute) {
+      const st = (status || 'UPCOMING').trim().toUpperCase();
+      const min = (minute || '').trim();
+      if (st === 'FT' || st === 'FULL TIME' || st === 'FULLTIME') return 'FT';
+      if (min) return min.endsWith("'") ? min : `${min}'`;
+      return st;
+    }
+
+    function findTeamWithLogo(tournamentId, name) {
+      const t = tournaments.find(item => item.id === tournamentId) || tournaments[0];
+      const match = t?.teams.find(team => team.name.toLowerCase() === (name || '').toLowerCase());
+      return match || { name, code: (name || 'TM').slice(0, 2).toUpperCase(), image: '' };
+    }
+
+    function logoImgHtml(team, cls = 'mini-logo') {
+      if (team.image) {
+        return `<img class="${cls}" src="${encodeURIComponent(team.image)}" alt="${team.name}" />`;
+      }
+      return `<span class="${cls}" style="display:inline-grid;place-items:center;font-size:11px;font-weight:800;">${team.code || 'TM'}</span>`;
+    }
+
+    function formatFixtureLabel(f) {
+      const clock = formatMatchClock(f.status, f.minute);
+      const tag = f.matchNo ? `${f.matchNo} • ` : '';
+      if (clock === 'FT') return `${tag}FT • ${f.homeScore ?? 0} - ${f.awayScore ?? 0}`;
+      if (f.date) return `${tag}${f.date}`;
+      return `${tag}${f.time}`;
+    }
+
+    function renderHomeSchedule() {
+      const todayEl = document.getElementById('todayMatchesList');
+      const todayIso = getTodayIso();
+      const t = tournaments.find(item => item.id === activeMatchTournamentId) || tournaments[0];
+      const fixtures = t?.fixtures || [];
+
+      const openTodaysFixtures = fixtures.filter(f => f.date === todayIso && f.status !== 'FT');
+      const todaysFixtures = openTodaysFixtures.length
+        ? openTodaysFixtures
+        : fixtures.filter(f => f.date === todayIso);
+
+      const topMatches = todaysFixtures.length
+        ? todaysFixtures
+        : (fixtures.filter(f => f.status !== 'FT').slice(0, 1).length
+            ? fixtures.filter(f => f.status !== 'FT').slice(0, 1)
+            : fixtures.slice(-1));
+
+      const activeTop = topMatches[0];
+      if (activeTop) {
+        activeHomeTeamName = activeTop.home;
+        activeAwayTeamName = activeTop.away;
+        document.getElementById('homeNameDisplay').textContent = activeTop.home;
+        document.getElementById('awayNameDisplay').textContent = activeTop.away;
+        document.getElementById('homeScoreDisplay').textContent = String(activeTop.homeScore ?? 0);
+        document.getElementById('awayScoreDisplay').textContent = String(activeTop.awayScore ?? 0);
+        document.getElementById('minuteDisplay').textContent = activeTop.minute || '';
+        document.getElementById('statusText').textContent = formatMatchClock(activeTop.status, activeTop.minute);
+        document.getElementById('matchTimeDisplay').textContent = activeTop.date ? `${activeTop.time} • ${activeTop.date}` : activeTop.time;
+        document.getElementById('todaySectionLabel').textContent = todaysFixtures.length
+          ? `Today's Match ${activeTop.matchNo || ''} • ${activeTop.date}`
+          : `Next Match ${activeTop.matchNo || ''} • ${activeTop.date || ''}`;
+      }
+
+      if (!topMatches.length) {
+        todayEl.innerHTML = `<p style="color:var(--muted);font-size:13px;text-align:center;">No matches scheduled today.</p>`;
+      } else {
+        todayEl.innerHTML = topMatches.map(m => {
+          const home = findTeamWithLogo(t.id, m.home);
+          const away = findTeamWithLogo(t.id, m.away);
+          const clockLabel = formatMatchClock(m.status, m.minute);
+          return `
+            <div class="today-match-card">
+              <div class="mini-team" style="justify-content:flex-end;">
+                <span>${home.name}</span>${logoImgHtml(home, 'standings-logo')}
+              </div>
+              <div style="text-align:center;">
+                <div style="font-size:24px;font-weight:900;letter-spacing:1px;">${m.homeScore ?? 0} - ${m.awayScore ?? 0}</div>
+                <div style="font-size:11px;color:var(--accent);font-weight:700;">${m.time} • ${clockLabel}</div>
+              </div>
+              <div class="mini-team" style="justify-content:flex-start;">
+                ${logoImgHtml(away, 'standings-logo')}<span>${away.name}</span>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const otherFixtures = fixtures.filter(f => !topMatches.includes(f));
+      document.getElementById('upcomingFixturesList').innerHTML = otherFixtures.length
+        ? otherFixtures.map(f => {
+            const h = findTeamWithLogo(t.id, f.home);
+            const a = findTeamWithLogo(t.id, f.away);
+            return `
+              <div class="fixture-item">
+                <div class="mini-team" style="justify-content:flex-end;">${f.home}${logoImgHtml(h, 'standings-logo')}</div>
+                <div class="fixture-time">${formatFixtureLabel(f)}</div>
+                <div class="mini-team" style="justify-content:flex-start;">${logoImgHtml(a, 'standings-logo')}${f.away}</div>
+              </div>
+            `;
+          }).join('')
+        : `<p style="color:var(--muted);font-size:13px;">No other fixtures.</p>`;
+    }
+
+    function buildSnapshotPayload() {
+      return {
+        version: STORAGE_KEY,
+        updatedAt: new Date().toISOString(),
+        scoreboard: {
+          tournamentId: activeMatchTournamentId,
+          tournamentLabel: document.getElementById('heroTournamentLabel').textContent,
+          homeName: document.getElementById('homeNameDisplay').textContent,
+          homeScore: Number(document.getElementById('homeScoreDisplay').textContent || 0),
+          awayName: document.getElementById('awayNameDisplay').textContent,
+          awayScore: Number(document.getElementById('awayScoreDisplay').textContent || 0),
+          status: document.getElementById('statusText').textContent,
+          minute: document.getElementById('minuteDisplay').textContent.trim(),
+          time: document.getElementById('matchTimeDisplay').textContent
+        },
+        tournaments
+      };
+    }
+
+    async function publishScoresToGitHub(showStatus = false) {
+      const status = document.getElementById('syncStatus');
+      const payload = buildSnapshotPayload();
+      document.getElementById('syncJsonArea').value = JSON.stringify(payload, null, 2);
+      if (!SCORE_DISPATCH_URL) {
+        if (showStatus && status) status.textContent = 'Set SCORE_DISPATCH_URL first, or download scores.json manually.';
+        return false;
+      }
+      try {
+        const res = await fetch(SCORE_DISPATCH_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ event_type: 'update-scores', client_payload: payload })
+        });
+        if (!res.ok) throw new Error(`Dispatch failed (${res.status})`);
+        if (status) status.textContent = 'Published to GitHub Actions (scores.json updating).';
+        return true;
+      } catch (err) {
+        if (status) status.textContent = `Auto-publish failed: ${err.message}`;
+        return false;
+      }
+    }
+
+    function applySnapshotPayload(payload, persistLocal = true) {
+      if (!payload || !Array.isArray(payload.tournaments)) throw new Error('Invalid snapshot format.');
+      tournaments = payload.tournaments;
+      if (persistLocal) saveTournaments();
+
+      const sb = payload.scoreboard || {};
+      const t = tournaments.find(item => item.id === sb.tournamentId) || tournaments[0];
+      activeMatchTournamentId = t?.id || 'luach-akook-yiew';
+      selectedStandingsId = activeMatchTournamentId;
+      if (sb.homeName) activeHomeTeamName = sb.homeName;
+      if (sb.awayName) activeAwayTeamName = sb.awayName;
+
+      document.getElementById('heroTournamentLabel').textContent = sb.tournamentLabel || `${t?.name || 'Tournament'} • ${t?.city || 'Juba'}`;
+
+      renderHomeSchedule();
+      renderLeagues();
+      renderStandings();
+      renderLineupsTab();
+      populateAdminTeamSelects();
+    }
+
+    async function exportScoresJson(downloadFile) {
+      const json = JSON.stringify(buildSnapshotPayload(), null, 2);
+      const area = document.getElementById('syncJsonArea');
+      const status = document.getElementById('syncStatus');
+      area.value = json;
+      if (downloadFile) {
+        const blob = new Blob([json], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'scores.json';
+        a.click();
+        URL.revokeObjectURL(url);
+        status.textContent = 'Downloaded scores.json.';
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(json);
+        status.textContent = 'Copied JSON snapshot to clipboard.';
+      } catch {
+        status.textContent = 'JSON placed in box above.';
+      }
+    }
+
+    function importScoresJson() {
+      const status = document.getElementById('syncStatus');
+      try {
+        applySnapshotPayload(JSON.parse(document.getElementById('syncJsonArea').value), true);
+        status.textContent = 'Imported snapshot.';
+      } catch (err) {
+        status.textContent = `Import failed: ${err.message}`;
+      }
+    }
+
+    async function loadPublicScoresJson() {
+      try {
+        const res = await fetch(`${PUBLIC_SCORES_URL}?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) return;
+        const remote = await res.json();
+        if (!remote?.updatedAt) return;
+        const localCached = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+        const localUpdatedAt = localStorage.getItem(`${STORAGE_KEY}_remote_ts`);
+        if (!localCached || localUpdatedAt !== remote.updatedAt) {
+          applySnapshotPayload(remote, true);
+          localStorage.setItem(`${STORAGE_KEY}_remote_ts`, remote.updatedAt);
+        }
+      } catch {}
+    }
+
+    function showTab(id) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      const view = document.getElementById(id);
+      if (view) view.classList.add('active');
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.getAttribute('onclick').includes(`'${id}'`)));
+      document.querySelectorAll('.bnav-btn').forEach(b => b.classList.toggle('active', b.getAttribute('onclick').includes(`'${id}'`)));
+      if (id === 'home') renderHomeSchedule();
+      if (id === 'leagues') backToLeagues();
+      if (id === 'standings') renderStandings();
+      if (id === 'lineups') renderLineupsTab();
+      window.location.hash = id;
+    }
+
+    function openAdmin() {
+      const tSel = document.getElementById('inTournamentSelect');
+      tSel.innerHTML = tournaments.map(t => `<option value="${t.id}" ${t.id === activeMatchTournamentId ? 'selected' : ''}>${t.name}</option>`).join('');
+      document.getElementById('inHomeName').value = activeHomeTeamName;
+      document.getElementById('inAwayName').value = activeAwayTeamName;
+      document.getElementById('inHomeScore').value = document.getElementById('homeScoreDisplay').textContent || '0';
+      document.getElementById('inAwayScore').value = document.getElementById('awayScoreDisplay').textContent || '0';
+      document.getElementById('inStatus').value = document.getElementById('statusText').textContent || 'UPCOMING';
+      document.getElementById('inMinute').value = document.getElementById('minuteDisplay').textContent || '';
+      document.getElementById('inTime').value = document.getElementById('matchTimeDisplay').textContent || '';
+      populateAdminTeamSelects();
+      updateUndoButtonState();
+      document.getElementById('syncStatus').textContent = '';
+      document.getElementById('adminModal').classList.add('open');
+    }
+
+    function closeAdmin() { document.getElementById('adminModal').classList.remove('open'); }
+
+    function populateAdminTeamSelects() {
+      const tId = document.getElementById('inTournamentSelect').value;
+      const t = tournaments.find(item => item.id === tId) || tournaments[0];
+      const hSel = document.getElementById('inHomeSelect');
+      const aSel = document.getElementById('inAwaySelect');
+      const options = t.teams.map((team, idx) => `<option value="${idx}">${team.name}</option>`).join('');
+      hSel.innerHTML = options || '<option value="">Custom</option>';
+      aSel.innerHTML = options || '<option value="">Custom</option>';
+      const hIdx = t.teams.findIndex(team => team.name.toLowerCase() === activeHomeTeamName.toLowerCase());
+      const aIdx = t.teams.findIndex(team => team.name.toLowerCase() === activeAwayTeamName.toLowerCase());
+      if (hIdx >= 0) hSel.value = String(hIdx);
+      if (aIdx >= 0) aSel.value = String(aIdx);
+    }
+
+    function syncHomeTeamName() {
+      const t = tournaments.find(item => item.id === document.getElementById('inTournamentSelect').value);
+      const team = t?.teams[Number(document.getElementById('inHomeSelect').value)];
+      if (team) document.getElementById('inHomeName').value = team.name;
+    }
+
+    function syncAwayTeamName() {
+      const t = tournaments.find(item => item.id === document.getElementById('inTournamentSelect').value);
+      const team = t?.teams[Number(document.getElementById('inAwaySelect').value)];
+      if (team) document.getElementById('inAwayName').value = team.name;
+    }
+
+    function applyMatchToStandings(tournament, homeName, homeScore, awayName, awayScore) {
+      const homeTeam = tournament.teams.find(t => t.name.toLowerCase() === homeName.toLowerCase());
+      const awayTeam = tournament.teams.find(t => t.name.toLowerCase() === awayName.toLowerCase());
+      if (!homeTeam || !awayTeam || homeTeam === awayTeam) return false;
+      const hs = ensureStats(homeTeam);
+      const as = ensureStats(awayTeam);
+      hs.p += 1; as.p += 1;
+      hs.gd += (homeScore - awayScore);
+      as.gd += (awayScore - homeScore);
+      if (homeScore > awayScore) { hs.w += 1; hs.pts += 3; as.l += 1; }
+      else if (awayScore > homeScore) { as.w += 1; as.pts += 3; hs.l += 1; }
+      else { hs.d += 1; hs.pts += 1; as.d += 1; as.pts += 1; }
+      return true;
+    }
+
+    async function saveScore() {
+      const tId = document.getElementById('inTournamentSelect').value;
+      const tournament = tournaments.find(item => item.id === tId) || tournaments[0];
+      activeMatchTournamentId = tournament.id;
+      selectedStandingsId = tournament.id;
+      const homeName = document.getElementById('inHomeName').value.trim() || 'Home';
+      const awayName = document.getElementById('inAwayName').value.trim() || 'Away';
+      const homeScore = Number(document.getElementById('inHomeScore').value || 0);
+      const awayScore = Number(document.getElementById('inAwayScore').value || 0);
+      const rawStatus = document.getElementById('inStatus').value.trim() || 'UPCOMING';
+      const isFullTime = /^(FT|FULL\s*TIME|FULLTIME)$/i.test(rawStatus);
+      const minuteVal = isFullTime ? '' : document.getElementById('inMinute').value.trim();
+      const didSyncStandings = document.getElementById('inUpdateStandings').checked;
+      const shouldPublish = document.getElementById('inAutoPublish').checked;
+
+      if (didSyncStandings) {
+        matchHistory.push({
+          label: `${homeName} ${homeScore}-${awayScore} ${awayName}`,
+          tournamentId: tournament.id,
+          previousTournaments: JSON.parse(JSON.stringify(tournaments))
+        });
+        saveMatchHistory();
+      }
+
+      const existingFixture = (tournament.fixtures || []).find(
+        f => f.home.toLowerCase() === homeName.toLowerCase() && f.away.toLowerCase() === awayName.toLowerCase()
+      );
+      if (existingFixture) {
+        existingFixture.homeScore = homeScore;
+        existingFixture.awayScore = awayScore;
+        existingFixture.status = isFullTime ? 'FT' : rawStatus.toUpperCase();
+        existingFixture.minute = minuteVal;
+      }
+
+      activeHomeTeamName = homeName;
+      activeAwayTeamName = awayName;
+      document.getElementById('heroTournamentLabel').textContent = `${tournament.name} • ${tournament.city}`;
+
+      if (didSyncStandings) applyMatchToStandings(tournament, homeName, homeScore, awayName, awayScore);
+      saveTournaments();
+      renderHomeSchedule();
+      renderStandings();
+      renderLineupsTab();
+      updateUndoButtonState();
+      if (shouldPublish && SCORE_DISPATCH_URL) await publishScoresToGitHub(true);
+      closeAdmin();
+    }
+
+    function undoLastMatch() {
+      const last = matchHistory.pop();
+      if (!last) return;
+      tournaments = last.previousTournaments;
+      saveTournaments(); saveMatchHistory();
+      selectedStandingsId = last.tournamentId || tournaments[0]?.id;
+      renderHomeSchedule(); renderStandings(); renderLineupsTab(); updateUndoButtonState();
+      closeAdmin();
+    }
+
+    function resetStandingsToZero() {
+      tournaments.forEach(t => {
+        t.teams.forEach(team => { team.stats = { p: 0, w: 0, d: 0, l: 0, gd: 0, pts: 0 }; });
+        (t.fixtures || []).forEach(f => { f.homeScore = 0; f.awayScore = 0; f.status = 'UPCOMING'; f.minute = ''; });
+      });
+      matchHistory = [];
+      saveTournaments(); saveMatchHistory();
+      document.getElementById('syncStatus').textContent = 'Standings and fixtures reset to 0-0.';
+      updateUndoButtonState();
+      renderHomeSchedule(); renderStandings(); renderLineupsTab();
+    }
+
+    function parsePlayerLine(line, index) {
+      const cleaned = (line || '').trim();
+      if (!cleaned) return { num: NUMBERS[index] || String(index + 1), name: POSITIONS[index] || 'PLY', pos: POSITIONS[index] || 'PLY' };
+      const match = cleaned.match(/^(\d+)\s+(.+)$/);
+      const num = match ? match[1] : (NUMBERS[index] || String(index + 1));
+      const rest = match ? match[2] : cleaned;
+      const posMatch = rest.match(/\((GK|DEF|MID|FWD)\)$/i);
+      const pos = posMatch ? posMatch[1].toUpperCase() : (POSITIONS[index] || 'PLY');
+      const name = posMatch ? rest.replace(/\s*\((GK|DEF|MID|FWD)\)$/i, '').trim() : rest;
+      return { num, name, pos, raw: cleaned };
+    }
+
+    function renderPitchRow(players, side, startIdx, count, reverse = false) {
+      const slice = players.slice(startIdx, startIdx + count);
+      const items = reverse ? [...slice].reverse() : slice;
+      return `<div class="pitch-row">${items.map((p, i) => {
+        const realIdx = reverse ? (startIdx + count - 1 - i) : (startIdx + i);
+        const parsed = parsePlayerLine(p, realIdx);
+        return `<div class="player-node"><div class="jersey ${side}">${parsed.num}</div><div class="p-name">${parsed.name}</div></div>`;
+      }).join('')}</div>`;
+    }
+
+    function renderRosterList(elId, team) {
+      const el = document.getElementById(elId);
+      const players = team.players?.length ? team.players : [];
+      if (!players.length) { el.innerHTML = `<li style="color:var(--muted);">No players added yet.</li>`; return; }
+      el.innerHTML = players.map((p, idx) => {
+        const parsed = parsePlayerLine(p, idx);
+        return `<li><span><span class="p-num">${parsed.num}</span>${parsed.name}</span><span>${parsed.pos}</span></li>`;
+      }).join('');
+    }
+
+    function renderLineupsTab() {
+      const sel = document.getElementById('lineupTournamentSelect');
+      sel.innerHTML = tournaments.map(t => `<option value="${t.id}" ${t.id === activeMatchTournamentId ? 'selected' : ''}>${t.name}</option>`).join('');
+      const t = tournaments.find(item => item.id === activeMatchTournamentId) || tournaments[0];
+      const homeTeam = t.teams.find(team => team.name.toLowerCase() === activeHomeTeamName.toLowerCase()) || t.teams[0] || { name: activeHomeTeamName, players: [] };
+      const awayTeam = t.teams.find(team => team.name.toLowerCase() === activeAwayTeamName.toLowerCase()) || t.teams[1] || { name: activeAwayTeamName, players: [] };
+      const hPlayers = homeTeam.players || [];
+      const aPlayers = awayTeam.players || [];
+      document.getElementById('pitchContainer').innerHTML = `
+        ${renderPitchRow(hPlayers, 'home', 0, 1)}${renderPitchRow(hPlayers, 'home', 1, 4)}${renderPitchRow(hPlayers, 'home', 5, 3)}${renderPitchRow(hPlayers, 'home', 8, 3)}
+        <div style="margin-top:14px; display:flex; flex-direction:column; gap:18px;">
+          ${renderPitchRow(aPlayers, 'away', 8, 3, true)}${renderPitchRow(aPlayers, 'away', 5, 3, true)}${renderPitchRow(aPlayers, 'away', 1, 4, true)}${renderPitchRow(aPlayers, 'away', 0, 1)}
+        </div>`;
+      document.getElementById('homeRosterTitle').textContent = `${homeTeam.name} — Squad List`;
+      document.getElementById('awayRosterTitle').textContent = `${awayTeam.name} — Squad List`;
+      renderRosterList('homeRosterList', homeTeam);
+      renderRosterList('awayRosterList', awayTeam);
+    }
+
+    function onLineupTournamentChange() {
+      activeMatchTournamentId = document.getElementById('lineupTournamentSelect').value;
+      const t = tournaments.find(item => item.id === activeMatchTournamentId);
+      if (t?.teams[0]) activeHomeTeamName = t.teams[0].name;
+      if (t?.teams[1]) activeAwayTeamName = t.teams[1].name;
+      renderLineupsTab();
+    }
+
+    function openLineupModal() {
+      const sel = document.getElementById('luTournamentSelect');
+      sel.innerHTML = tournaments.map(t => `<option value="${t.id}" ${t.id === activeMatchTournamentId ? 'selected' : ''}>${t.name}</option>`).join('');
+      populateLineupModalTeams();
+      document.getElementById('lineupModal').classList.add('open');
+    }
+    function closeLineupModal() { document.getElementById('lineupModal').classList.remove('open'); }
+
+    function populateLineupModalTeams() {
+      const t = tournaments.find(item => item.id === document.getElementById('luTournamentSelect').value) || tournaments[0];
+      const opts = t.teams.map((team, idx) => `<option value="${idx}">${team.name}</option>`).join('');
+      document.getElementById('luHomeSelect').innerHTML = opts;
+      document.getElementById('luAwaySelect').innerHTML = opts;
+      const hIdx = Math.max(0, t.teams.findIndex(team => team.name.toLowerCase() === activeHomeTeamName.toLowerCase()));
+      const aIdx = Math.max(0, t.teams.findIndex(team => team.name.toLowerCase() === activeAwayTeamName.toLowerCase()));
+      document.getElementById('luHomeSelect').value = String(hIdx);
+      document.getElementById('luAwaySelect').value = String(aIdx);
+      loadLineupTextarea('home'); loadLineupTextarea('away');
+    }
+
+    function loadLineupTextarea(side) {
+      const t = tournaments.find(item => item.id === document.getElementById('luTournamentSelect').value) || tournaments[0];
+      const idx = Number(document.getElementById(side === 'home' ? 'luHomeSelect' : 'luAwaySelect').value || 0);
+      document.getElementById(side === 'home' ? 'luHomePlayers' : 'luAwayPlayers').value = (t.teams[idx]?.players || []).join('
+');
+    }
+
+    function saveLineups() {
+      const t = tournaments.find(item => item.id === document.getElementById('luTournamentSelect').value) || tournaments[0];
+      const hIdx = Number(document.getElementById('luHomeSelect').value || 0);
+      const aIdx = Number(document.getElementById('luAwaySelect').value || 0);
+      if (t.teams[hIdx]) { t.teams[hIdx].players = document.getElementById('luHomePlayers').value.split('
+').map(s => s.trim()).filter(Boolean); activeHomeTeamName = t.teams[hIdx].name; }
+      if (t.teams[aIdx]) { t.teams[aIdx].players = document.getElementById('luAwayPlayers').value.split('
+').map(s => s.trim()).filter(Boolean); activeAwayTeamName = t.teams[aIdx].name; }
+      activeMatchTournamentId = t.id;
+      saveTournaments(); closeLineupModal(); renderLineupsTab();
+    }
+
+    function renderLeagues() {
+      const container = document.getElementById('leaguesList');
+      if (!container) return;
+      container.innerHTML = tournaments.map(t => `
+        <div class="league-item" onclick="openTournament('${t.id}')">
+          <div><strong>${t.name}</strong><small>${t.city} • ${t.teams.length} ${t.teams.length === 1 ? 'team' : 'teams'}</small></div>
+          <span>›</span>
+        </div>`).join('');
+    }
+
+    function openTournament(id) {
+      const t = tournaments.find(item => item.id === id);
+      if (!t) return;
+      activeTournamentId = id; selectedStandingsId = id;
+      document.getElementById('leaguesListCard').style.display = 'none';
+      document.getElementById('leagueDetailCard').style.display = 'block';
+      document.getElementById('detailLeagueTitle').textContent = t.name;
+      document.getElementById('detailLeagueCity').textContent = `${t.city} • Participating Teams`;
+      document.getElementById('leagueTeamsList').innerHTML = t.teams.length
+        ? t.teams.map((team, idx) => `
+            <div class="card" style="background:var(--card-light); margin-bottom:10px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                <div style="display:flex; align-items:center; gap:10px;">
+                  ${logoImgHtml(team, 'standings-logo')}
+                  <div><strong>${team.name}</strong><div style="font-size:12px; color:var(--muted);">${team.code || 'TEAM'}</div></div>
+                </div>
+                <button class="btn-outline" onclick="loadTeamIntoScoreboard('${t.id}', ${idx})">Set Home</button>
+              </div>
+              ${team.players?.length ? `<div style="margin-top:8px; font-size:12px; color:var(--muted);">${team.players.join(' • ')}</div>` : ''}
+            </div>`).join('')
+        : `<p style="color:var(--muted); font-size:13px;">No teams added yet.</p>`;
+      document.getElementById('leagueFixturesList').innerHTML = t.fixtures.length
+        ? t.fixtures.map(f => `<div class="fixture-item"><div style="text-align:right;">${f.home}</div><div class="fixture-time">${formatFixtureLabel(f)}</div><div>${f.away}</div></div>`).join('')
+        : `<p style="color:var(--muted); font-size:13px;">No fixtures posted yet.</p>`;
+    }
+
+    function backToLeagues() { activeTournamentId = null; document.getElementById('leagueDetailCard').style.display = 'none'; document.getElementById('leaguesListCard').style.display = 'block'; }
+    function goToStandingsForActive() { if (activeTournamentId) selectedStandingsId = activeTournamentId; showTab('standings'); }
+    function selectStandingsTournament(id) { selectedStandingsId = id; renderStandings(); }
+
+    function renderStandings() {
+      const current = tournaments.find(t => t.id === selectedStandingsId) || tournaments[0];
+      if (!current) return;
+      selectedStandingsId = current.id;
+      document.getElementById('standingsTitle').textContent = `${current.name} — Standings`;
+      document.getElementById('standingsPills').innerHTML = tournaments.map(t => `<button class="pill-btn ${t.id === current.id ? 'active' : ''}" onclick="selectStandingsTournament('${t.id}')">${t.name.replace(' Peace Tournament', '')}</button>`).join('');
+      document.getElementById('standingsSelect').innerHTML = tournaments.map(t => `<option value="${t.id}" ${t.id === current.id ? 'selected' : ''}>${t.name}</option>`).join('');
+      const rows = current.teams.map(team => ({ team, s: ensureStats(team) })).sort((a, b) => (b.s.pts - a.s.pts) || (b.s.gd - a.s.gd) || a.team.name.localeCompare(b.team.name));
+      const tbody = document.getElementById('standingsBody');
+      if (!rows.length) { tbody.innerHTML = `<tr><td colspan="8" style="color:var(--muted); padding:14px 4px;">No teams in this tournament yet.</td></tr>`; return; }
+      tbody.innerHTML = rows.map(({ team, s }, i) => `
+        <tr>
+          <td><span class="pos ${i === 0 ? 'top1' : i === 1 ? 'top2' : ''}">${i + 1}</span></td>
+          <td><div class="standings-team">${logoImgHtml(team, 'standings-logo')}<strong>${team.name}</strong></div></td>
+          <td class="num">${s.p}</td><td class="num">${s.w}</td><td class="num">${s.d}</td><td class="num">${s.l}</td><td class="num">${s.gd}</td><td class="num"><strong>${s.pts}</strong></td>
+        </tr>`).join('');
+    }
+
+    function openStandingsModal() {
+      const current = tournaments.find(t => t.id === selectedStandingsId);
+      if (!current || !current.teams.length) return;
+      const select = document.getElementById('stTeamSelect');
+      select.innerHTML = current.teams.map((team, idx) => `<option value="${idx}">${team.name}</option>`).join('');
+      select.onchange = fillStandingsInputs;
+      fillStandingsInputs();
+      document.getElementById('standingsModal').classList.add('open');
+    }
+
+    function fillStandingsInputs() {
+      const current = tournaments.find(t => t.id === selectedStandingsId);
+      const s = ensureStats(current.teams[Number(document.getElementById('stTeamSelect').value || 0)]);
+      document.getElementById('stP').value = s.p; document.getElementById('stW').value = s.w; document.getElementById('stD').value = s.d;
+      document.getElementById('stL').value = s.l; document.getElementById('stGD').value = s.gd; document.getElementById('stPts').value = s.pts;
+    }
+
+    function closeStandingsModal() { document.getElementById('standingsModal').classList.remove('open'); }
+
+    function saveStandingsRow() {
+      const current = tournaments.find(t => t.id === selectedStandingsId);
+      const team = current?.teams[Number(document.getElementById('stTeamSelect').value || 0)];
+      if (!team) return;
+      team.stats = {
+        p: Number(document.getElementById('stP').value || 0), w: Number(document.getElementById('stW').value || 0),
+        d: Number(document.getElementById('stD').value || 0), l: Number(document.getElementById('stL').value || 0),
+        gd: Number(document.getElementById('stGD').value || 0), pts: Number(document.getElementById('stPts').value || 0)
+      };
+      saveTournaments(); closeStandingsModal(); renderStandings();
+    }
+
+    function openTeamModal() { document.getElementById('teamModal').classList.add('open'); }
+    function closeTeamModal() { document.getElementById('teamModal').classList.remove('open'); }
+
+    function saveTournamentTeam() {
+      const t = tournaments.find(item => item.id === activeTournamentId);
+      if (!t) return;
+      const name = document.getElementById('inTeamName').value.trim();
+      if (!name) return;
+      const code = (document.getElementById('inTeamCode').value.trim() || name.slice(0, 2)).toUpperCase();
+      const image = document.getElementById('inTeamImage').value.trim();
+      const players = document.getElementById('inTeamPlayers').value.split('\n').map(s => s.trim()).filter(Boolean);
+      t.teams.push({ name, code, image, players, stats: { p: 0, w: 0, d: 0, l: 0, gd: 0, pts: 0 } });
+      saveTournaments();
+      ['inTeamName', 'inTeamCode', 'inTeamImage', 'inTeamPlayers'].forEach(id => { document.getElementById(id).value = ''; });
+      closeTeamModal(); openTournament(t.id); renderStandings();
+    }
+
+    function loadTeamIntoScoreboard(tournamentId, teamIndex) {
+      const t = tournaments.find(item => item.id === tournamentId);
+      const team = t?.teams[teamIndex];
+      if (!team) return;
+      activeMatchTournamentId = tournamentId;
+      activeHomeTeamName = team.name;
+      document.getElementById('heroTournamentLabel').textContent = `${t.name} • ${t.city}`;
+      document.getElementById('homeNameDisplay').textContent = team.name;
+      document.getElementById('inHomeName').value = team.name;
+      renderHomeSchedule(); renderLineupsTab(); showTab('home');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('admin') === '1') {
+        document.body.classList.add('admin-mode');
+      }
+      applyFacebookLinks();
+      updateUndoButtonState();
+      renderHomeSchedule();
+      renderLeagues();
+      renderStandings();
+      renderLineupsTab();
+      loadPublicScoresJson();
+      const footer = document.getElementById('buildFooter');
+      if (footer) {
+        footer.textContent = `Build: ${STORAGE_KEY} • Local Date: ${getTodayIso()}`;
+      }
+      const hash = window.location.hash.replace('#', '');
+      if (['home', 'lineups', 'standings', 'leagues', 'photos'].includes(hash)) showTab(hash);
+    });
+  </script>
+</body>
+</html>
